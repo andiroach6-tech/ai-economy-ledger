@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andiroach6-tech/ai-economy-ledger/schema/macro.schema.json",
+  "title": "macro",
+  "description": "Context facts with primary sources: PJM, FERC, central banks, rating agencies.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "m<n>"
+      },
+      "track": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "note": {
+        "type": "string",
+        "description": "The fact, with its source type and date"
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary source URL"
+      }
+    },
+    "required": [
+      "id",
+      "note"
+    ],
+    "additionalProperties": true
+  }
+}

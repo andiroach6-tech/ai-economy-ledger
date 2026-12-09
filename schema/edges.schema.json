@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andiroach6-tech/ai-economy-ledger/schema/edges.schema.json",
+  "title": "edges",
+  "description": "One row per disclosed dollar relationship between two companies.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "from-to-type (legacy convention; a pair with two instruments shares one row and records the earlier terms in amount_note)"
+      },
+      "from": {
+        "type": "string",
+        "description": "Node id of the party supplying capital or paying (tenant/payer for a lease)"
+      },
+      "to": {
+        "type": "string",
+        "description": "Node id receiving"
+      },
+      "from_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "to_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "from_zone": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "to_zone": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "equity",
+          "convertible",
+          "warrant",
+          "compute_purchase",
+          "chip_purchase",
+          "equipment_purchase",
+          "cloud_commitment",
+          "loan",
+          "bond_purchase",
+          "lease",
+          "guarantee_backstop",
+          "jv_spv",
+          "project_finance",
+          "ppa_energy",
+          "customer_concentration",
+          "acquisition",
+          "prepayment",
+          "grant_subsidy"
+        ]
+      },
+      "headline": {
+        "type": "string",
+        "description": "One-sentence description with the headline figure"
+      },
+      "amount_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "amount_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Headline vs committed vs drawn; period; earlier terms, newest first"
+      },
+      "announced": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "YYYY-MM-DD"
+      },
+      "last_update": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "YYYY-MM-DD"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "announced",
+          "definitive",
+          "active/drawn",
+          "expanded",
+          "restructured",
+          "disputed",
+          "terminated",
+          "unverified"
+        ]
+      },
+      "disclosed_in_filing": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "yes",
+          "no",
+          null
+        ]
+      },
+      "what_flows_back": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The return leg: chips bought, cloud spend, lease payments, equity"
+      },
+      "circularity_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why this is or is not circular"
+      },
+      "confidence": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          null
+        ],
+        "description": "high = read from a primary source; medium = reputable secondary or primary not fully read; low = single secondary or conflicting reports"
+      },
+      "source_url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "source_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "primary",
+          "secondary",
+          null
+        ]
+      },
+      "sources_json": {
+        "type": "string",
+        "description": "JSON-encoded array of {url, source_type: primary|secondary, supports}. Kept as a string for dashboard compatibility; exports/ carries it parsed."
+      },
+      "track": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "tracks": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "merged_from": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "demand_anchor": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Node id of the end buyer whose demand the commitment rests on; null when no filing names one"
+      },
+      "claim_layer": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "chips",
+          "memory",
+          "foundry",
+          "cloud",
+          "neocloud",
+          "datacenter",
+          "power",
+          null
+        ]
+      },
+      "capacity_gw": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Gigawatts as the source states them; never converted from dollars"
+      },
+      "firmness": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "letter_of_intent",
+          "term_sheet",
+          "conditional",
+          "cancellable",
+          "non_cancellable",
+          "delivered",
+          null
+        ]
+      },
+      "conversion_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What a filing shows the buyer has actually taken, dated"
+      },
+      "rests_on": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "PLANNED: edge id of the commitment this debt/guarantee is sized to"
+      },
+      "recourse": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "full",
+          "limited",
+          "none",
+          "unstated",
+          null
+        ],
+        "description": "PLANNED"
+      },
+      "rate_basis": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "fixed",
+          "floating",
+          "mixed",
+          "unstated",
+          null
+        ],
+        "description": "PLANNED"
+      },
+      "reference_rate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "PLANNED"
+      },
+      "spread_bp": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "PLANNED"
+      },
+      "coupon_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "PLANNED"
+      },
+      "step_ups": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "PLANNED"
+      },
+      "maturity_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "PLANNED: YYYY-MM-DD"
+      },
+      "oid": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "PLANNED"
+      },
+      "rating_trigger": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "PLANNED"
+      },
+      "risks": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string",
+          "enum": [
+            "rate",
+            "refinancing",
+            "counterparty",
+            "demand",
+            "power",
+            "policy",
+            "disclosure",
+            "valuation"
+          ]
+        },
+        "description": "PLANNED"
+      }
+    },
+    "required": [
+      "id",
+      "from",
+      "to",
+      "type",
+      "headline",
+      "status"
+    ],
+    "additionalProperties": true
+  }
+}
