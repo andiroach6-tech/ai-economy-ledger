@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "AI Economy Ledger"
+message: "If you use this data, please cite it as below."
+type: dataset
+authors:
+  - family-names: Roach
+    given-names: Andi
+    affiliation: The Complex Rebel LLC
+license: CC-BY-4.0
+repository-code: "https://github.com/<your-github-username>/ai-economy-ledger"
+url: "https://thecomplexrebel.substack.com"
+date-released: "2026-12-09"
