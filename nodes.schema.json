@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andiroach6-tech/ai-economy-ledger/schema/nodes.schema.json",
+  "title": "nodes",
+  "description": "One row per company in the AI economy: zone, lane, latest reported quarter, cash-flow-statement figures as reported (USD millions), guidance, concentration, highlights, confidence and sources.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Stable short id (e.g. nvda, anthropic)"
+      },
+      "company": {
+        "type": "string",
+        "description": "Display name"
+      },
+      "ticker": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Ticker where listed"
+      },
+      "public": {
+        "type": "boolean"
+      },
+      "zone": {
+        "type": "string",
+        "enum": [
+          "core",
+          "money",
+          "physical",
+          "supply"
+        ]
+      },
+      "zone_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Zone label"
+      },
+      "lane": {
+        "type": "string",
+        "enum": [
+          "lab",
+          "hyperscaler",
+          "chips",
+          "neocloud",
+          "financier",
+          "bank",
+          "energy",
+          "datacenter",
+          "build",
+          "hardware",
+          "foundry",
+          "memory",
+          "equipment",
+          "packaging"
+        ]
+      },
+      "role": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "One-line role in the AI economy"
+      },
+      "legal_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Long-form legal name"
+      },
+      "fiscal_quarter_label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company's own quarter label"
+      },
+      "period_end": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "YYYY-MM-DD"
+      },
+      "reported_on": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "YYYY-MM-DD"
+      },
+      "has_reported_this_season": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "next_report_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "YYYY-MM-DD"
+      },
+      "next_report_confirmed": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "confirmed",
+          "expected",
+          null
+        ]
+      },
+      "revenue": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "revenue_yoy_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "operating_income": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "net_income": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "cash_from_operations": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "capex": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Purchases of property and equipment as reported, USD millions"
+      },
+      "capex_incl_finance_leases": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "capex_yoy_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "fcf_company_defined": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "cash_from_investing_total": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "cash_from_financing_total": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "debt_issued": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "debt_repaid": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "equity_issued": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "buybacks": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "dividends": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "cash_and_securities": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "total_debt": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "backlog_or_rpo": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "purchase_commitments_or_offbalance": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "SUPERSEDED by data/obligations.json once backfilled; kept for dashboard compatibility"
+      },
+      "native_currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Reporting currency if not USD"
+      },
+      "native_notes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Conversion rule and native figures"
+      },
+      "fcf_definition_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The company's own free-cash-flow definition"
+      },
+      "finance_lease_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Finance-lease-financed equipment outside capex, as reported"
+      },
+      "capex_guidance": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Exact guidance language"
+      },
+      "concentration": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Customer/supplier concentration as disclosed"
+      },
+      "highlights": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "2-4 sentences: what the cash flow statement says that the headline does not"
+      },
+      "watch": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What to look for next; newest first, ' | ' separated"
+      },
+      "pv_last_valuation_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "pv_last_round_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "YYYY-MM-DD"
+      },
+      "pv_last_round_size_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "pv_revenue_run_rate_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "pv_burn_or_loss_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "pv_compute_commitments_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD millions as reported; null where the filing does not state it"
+      },
+      "pv_notes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Private-company notes"
+      },
+      "confidence": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          null
+        ],
+        "description": "high = read from a primary source; medium = reputable secondary or primary not fully read; low = single secondary or conflicting reports"
+      },
+      "confidence_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the confidence level"
+      },
+      "source_primary_url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary document URL"
+      },
+      "sources_json": {
+        "type": "string",
+        "description": "JSON-encoded array of {url, source_type: primary|secondary, supports}. Kept as a string for dashboard compatibility; exports/ carries it parsed."
+      },
+      "track": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Editorial track"
+      },
+      "tier": {
+        "type": "string",
+        "enum": [
+          "full",
+          "context"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "company",
+      "public",
+      "zone",
+      "lane",
+      "tier"
+    ],
+    "additionalProperties": true
+  }
+}

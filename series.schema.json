@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andiroach6-tech/ai-economy-ledger/schema/series.schema.json",
+  "title": "series",
+  "description": "Dated observations: reference rates, spreads, deal pricing, supply capacity and prices.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "series-date"
+      },
+      "series": {
+        "type": "string",
+        "description": "e.g. sofr, ust10y, ig_oas, hy_oas, hbm_price, cowos_capacity, tsmc_capex, or a deal id"
+      },
+      "date": {
+        "type": "string",
+        "description": "YYYY-MM-DD"
+      },
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string",
+        "description": "pct, bp, usd_m, wafers_per_month, ..."
+      },
+      "source_url": {
+        "type": "string",
+        "description": ""
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      }
+    },
+    "required": [
+      "id",
+      "series",
+      "date",
+      "value",
+      "unit",
+      "source_url"
+    ],
+    "additionalProperties": true
+  }
+}

@@ -39,6 +39,10 @@ These are the maintainer's terms of art and are used precisely:
 - **Unmetabolized instability** — exposure that has been moved repeatedly and resolved nowhere.
 - **"Real Isn't Realized"** — obligations that are real (suppliers are building and borrowing against them) but not realized as liabilities in any filing.
 
+## Live views
+
+`lenses/index.html` is a page that reads the data files in this repository at load and draws two views: a **disclosure matrix** (every buyer–seller flow as a cell, colored by how many sides have filed it) and a **dollar path** (one anchor buyer's demand followed through the layers, with the return leg drawn). With GitHub Pages enabled it is served at `https://andiroach6-tech.github.io/ai-economy-ledger/lenses/` and updates whenever the data files change.
+
 ## Using the data
 
 ```python
@@ -63,6 +67,7 @@ A GitHub Action runs both on every push.
 
 - `edges.id` follows a `from-to-type` convention; where one pair has two instruments they share a row, with the earlier terms in `amount_note`. A surrogate key is planned.
 - `sources_json` is a JSON string, kept for dashboard compatibility; `exports/sources.csv` carries it parsed.
+- `edges.filed_by` (whose filing a flow appears in) is null until each row is read for it; the lenses page falls back to `disclosed_in_filing`.
 - `nodes.purchase_commitments_or_offbalance` mixes categories and is superseded by `data/obligations.json` once that is backfilled.
 - Private counterparties (SPVs, JVs, project companies) often disclose a facility's existence but not its terms; those cells are `null` on purpose.
 

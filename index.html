@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledger Lenses — AI Economy Ledger</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<style>
+/* Layout: one page, two lenses switched at the top; the matrix is a scrolling grid, the dollar path a wide SVG. */
+:root{
+  --bg:#f7f6f2; --panel:#ffffff; --fg:#1d1c1a; --muted:#6b675f; --rule:#dedbd3; --tint:#efece4;
+  --both:#2f7d5b; --one:#b7791f; --totals:#d9b36a; --unread:#9a948a; --none:#b23b3b; --ink:#1d1c1a;
+  --flow:#5a7fb4; --fin:#b7791f; --ret:#b23b3b;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif; --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --both:#5fb08a; --one:#d8a24a; --totals:#8a7444; --unread:#5b574f; --none:#d86a6a; --ink:#ebe8e0; --flow:#7f9fd0; --fin:#d8a24a; --ret:#d86a6a; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --both:#5fb08a; --one:#d8a24a; --totals:#8a7444; --unread:#5b574f; --none:#d86a6a; --ink:#ebe8e0; --flow:#7f9fd0; --fin:#d8a24a; --ret:#d86a6a; color-scheme:dark }
+html{color-scheme:light dark}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:2px solid var(--fg);padding-bottom:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
+.lead{max-width:70ch;margin:0}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--rule)}
+.tab{background:none;border:none;border-bottom:3px solid transparent;padding:8px 12px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.tab:focus-visible{outline:2px solid var(--one);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
+.controls label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0 0 10px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span.line::before{height:3px;width:18px;border-radius:0;vertical-align:3px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--rule);padding:10px 12px}
+.stat b{display:block;font-family:var(--mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.scroller{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+svg{display:block}
+.axis{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.axis.row{font-family:var(--sans);font-size:11.5px;fill:var(--fg)}
+.zonehead{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase}
+.tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.4;padding:8px 10px;max-width:340px;border-radius:4px;z-index:20;display:none}
+.notes{max-width:76ch;font-size:14px;color:var(--muted);margin-top:18px}
+.notes h2{font-size:14px;color:var(--fg);font-weight:600;margin:16px 0 6px}
+.notes p{margin:0 0 8px}
+[hidden]{display:none!important}
+@media (max-width:640px){ h1{font-size:22px} body{font-size:14px} }
+</style>
+<div class="wrap">
+<header>
+  <div><p class="kicker">AI Economy Ledger · live view · <span id="asof">loading the ledger…</span></p><h1>Ledger Lenses</h1></div>
+  <p class="lead">Two pictures of the same money flows, read live from the ledger's data files. <strong>Where is disclosure</strong> shows every buyer–seller pair as a cell, colored by how many sides have put it on the record. <strong>Where does the dollar go</strong> follows one buyer's demand through the layers that have booked it, with the money that comes back drawn as the return leg.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-lens="matrix">Where is disclosure</button>
+  <button class="tab" role="tab" aria-selected="false" data-lens="path">Where does the dollar go</button>
+</div>
+
+<section id="lens-matrix">
+  <div class="summary" id="mstats"></div>
+  <div class="legend">
+    <span style="--c:var(--both)">Both sides filed</span>
+    <span style="--c:var(--one)">One side filed</span>
+    <span style="--c:var(--totals)">Buyer filed a total, not this relationship</span>
+    <span style="--c:var(--unread)">Filings exist, not yet read into the ledger</span>
+    <span style="--c:var(--none)">Neither side files</span>
+  </div>
+  <div class="controls">
+    <label>Rows</label>
+    <button class="chip" data-f="mz" data-v="all" aria-pressed="true">All buyers</button>
+    <button class="chip" data-f="mz" data-v="core" aria-pressed="false">Core loop</button>
+    <button class="chip" data-f="mz" data-v="money" aria-pressed="false">Money</button>
+    <button class="chip" data-f="mz" data-v="physical" aria-pressed="false">Physical</button>
+    <label style="margin-left:12px">Size</label>
+    <button class="chip" data-f="ms" data-v="amt" aria-pressed="true">By headline amount</button>
+    <button class="chip" data-f="ms" data-v="eq" aria-pressed="false">Equal</button>
+  </div>
+  <div class="scroller"><svg id="matrix"></svg></div>
+  <div class="notes">
+    <h2>Reading the matrix</h2>
+    <p>Rows are the party that pays or supplies capital; columns are the party that receives. Cell size is the headline amount on a log scale (a $500B cell is about twice a $5B one, which is about twice a $50M one); an outlined cell has no filed amount. The status is computed from the data each time the page loads: "both" means an obligations row points at this flow and the flow is marked as disclosed in a primary filing; "totals" means the buyer has obligations rows but none allocated to this counterparty; "unread" means the company files but its commitments note hasn't been read into the ledger yet. The seller-side test uses the flow's <code>filed_by</code> field where the ledger has filled it and falls back to <code>disclosed_in_filing</code> where it has not.</p>
+  </div>
+</section>
+
+<section id="lens-path" hidden>
+  <div class="controls">
+    <label>Anchor</label>
+    <button class="chip" data-f="anchor" data-v="openai" aria-pressed="true">OpenAI</button>
+    <button class="chip" data-f="anchor" data-v="anthropic" aria-pressed="false">Anthropic</button>
+    <button class="chip" data-f="anchor" data-v="meta" aria-pressed="false">Meta</button>
+    <button class="chip" data-f="anchor" data-v="xai" aria-pressed="false">SpaceX (xAI)</button>
+  </div>
+  <div class="legend">
+    <span class="line" style="--c:var(--flow)">Demand flowing out: compute, cloud, chips, leases the anchor and its suppliers have committed to buy</span>
+    <span class="line" style="--c:var(--fin)">Financing resting on it: loans, bonds, guarantees, SPVs behind those suppliers</span>
+    <span class="line" style="--c:var(--ret)">The return leg: equity, notes and warrants flowing back to the anchor from its own suppliers</span>
+  </div>
+  <div class="summary" id="pstats"></div>
+  <div class="scroller"><svg id="path"></svg></div>
+  <div class="notes">
+    <h2>Reading the path</h2>
+    <p>Band width is the headline amount on the ledger row (square-root scale); dashed thin bands have no filed amount. Column one is the anchor; column two is everyone it has committed to pay; column three is what those suppliers in turn pay out and the financing raised on their side; column four is one more hop upstream. The red bands are the circle: money the anchor's suppliers have put into the anchor. Amounts at different layers are different kinds of number (a minimum commitment, an RPO total, a guarantee maximum) and are not summed anywhere on this page.</p>
+  </div>
+</section>
+<p class="notes" style="margin-top:28px">Data: <a href="https://github.com/andiroach6-tech/ai-economy-ledger">AI Economy Ledger</a>, The Complex Rebel (Andi Roach), CC BY 4.0. The page reads <code>data/nodes.json</code>, <code>data/edges.json</code>, <code>data/obligations.json</code> and <code>data/log.json</code> from this repository on every load.</p>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = {nodes:[], edges:[], asof:''};
+async function loadLedger(){
+  const base = '../data/';
+  const [nodes, edges, obl, log] = await Promise.all(['nodes.json','edges.json','obligations.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
+  const N0 = Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const oblByCo = {}; obl.forEach(o=>{ (oblByCo[o.company]=oblByCo[o.company]||[]).push(o); });
+  const linked = new Set(obl.filter(o=>o.rests_on).map(o=>o.rests_on));
+  const named = new Set(obl.filter(o=>o.counterparty).map(o=>o.company+'|'+o.counterparty));
+  const hasFilings = n => !!n.public || ['anthropic','nscale','cbrs'].includes(n.id);
+  const buyerStatus = e => { const b=N0[e.from]; if(linked.has(e.id) || named.has(e.from+'|'+e.to)) return 'named'; if(oblByCo[e.from]) return 'totals'; return hasFilings(b)?'unread':'none'; };
+  const sellerStatus = e => { const s=N0[e.to]; if(e.filed_by==='seller'||e.filed_by==='both') return 'filed'; if(e.filed_by==='buyer') return hasFilings(s)?'unread':'none'; if(e.disclosed_in_filing==='yes') return e.source_type==='primary'?'filed':'filed-sec'; return hasFilings(s)?'unread':'none'; };
+  const cell = (bs,ss) => { const sf = ss==='filed'||ss==='filed-sec'; if(bs==='named'&&sf) return 'both'; if(bs==='named'||sf) return bs==='totals'?'totals':'one'; if(bs==='totals') return 'totals'; if(bs==='unread'||ss==='unread') return 'unread'; return 'none'; };
+  D.nodes = nodes.map(r=>({id:r.id,c:r.company,z:r.zone,l:r.lane,p:!!r.public,ob:!!oblByCo[r.id]}));
+  D.edges = edges.map(e=>{ const bs=buyerStatus(e), ss=sellerStatus(e); return {id:e.id,f:e.from,t:e.to,ty:e.type,a:e.amount_usd_m,st:cell(bs,ss),bs,ss,h:(e.headline||'').slice(0,160),cl:e.claim_layer,da:e.demand_anchor,fi:e.firmness,es:e.status}; });
+  const last = log.length ? log[log.length-1] : null; D.asof = last ? last.date : '';
+  document.getElementById('asof').textContent = D.edges.length+' flows · ledger last updated '+D.asof;
+}
+let N = {};
+const COL = {both:'var(--both)',one:'var(--one)',totals:'var(--totals)',unread:'var(--unread)',none:'var(--none)'};
+const ZONES = ['core','money','physical','supply'];
+const LANE_ORDER = {lab:0,hyperscaler:1,chips:2,neocloud:3,financier:4,bank:5,datacenter:6,energy:7,build:8,hardware:9};
+const tip = document.getElementById('tip');
+function showTip(ev, html){ tip.innerHTML = html; tip.style.display='block'; moveTip(ev); }
+function moveTip(ev){ const x=Math.min(ev.clientX+14, window.innerWidth-360), y=ev.clientY+14; tip.style.left=x+'px'; tip.style.top=y+'px'; }
+function hideTip(){ tip.style.display='none'; }
+const fmt = a => a==null ? 'no filed amount' : (a>=1000 ? '$'+(a/1000).toFixed(a>=10000?0:1)+'B' : '$'+Math.round(a)+'M');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- lens 1: matrix ---------- */
+const mstate = {mz:'all', ms:'amt'};
+function sortNodes(ids){ return ids.sort((a,b)=>{ const A=N[a],B=N[b]; return ZONES.indexOf(A.z)-ZONES.indexOf(B.z) || (LANE_ORDER[A.l]??9)-(LANE_ORDER[B.l]??9) || A.c.localeCompare(B.c); }); }
+function drawMatrix(){
+  const edges = D.edges.filter(e => mstate.mz==='all' || N[e.f].z===mstate.mz);
+  const buyers = sortNodes([...new Set(edges.map(e=>e.f))]);
+  const sellers = sortNodes([...new Set(edges.map(e=>e.t))]);
+  const cell=18, left=150, top=120, W=left+sellers.length*cell+20, H=top+buyers.length*cell+20;
+  const svg=document.getElementById('matrix'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
+  const maxA = Math.max(...edges.map(e=>e.a||0));
+  const lo=2, hi=Math.log10(maxA); const sz = e => mstate.ms==='eq' ? cell-4 : (e.a==null ? cell-4 : Math.max(5, 5 + (cell-9)*Math.min(1,Math.max(0,(Math.log10(Math.max(e.a,100))-lo)/(hi-lo)))));
+  let s='';
+  // zone bands on columns
+  let prevZ=null, zstart=0;
+  sellers.forEach((id,i)=>{ const z=N[id].z; if(z!==prevZ){ if(prevZ) s+=`<text class="zonehead" x="${left+zstart*cell}" y="${top-96}">${prevZ}</text>`; prevZ=z; zstart=i; } });
+  s+=`<text class="zonehead" x="${left+zstart*cell}" y="${top-96}">${prevZ}</text>`;
+  sellers.forEach((id,i)=>{ const x=left+i*cell+cell/2; s+=`<text class="axis" transform="translate(${x+3},${top-6}) rotate(-60)">${esc(N[id].c)}</text>`; });
+  buyers.forEach((id,j)=>{ const y=top+j*cell+cell/2+4; s+=`<text class="axis row" x="${left-8}" y="${y}" text-anchor="end">${esc(N[id].c)}</text>`; s+=`<line x1="${left}" x2="${left+sellers.length*cell}" y1="${top+j*cell}" y2="${top+j*cell}" stroke="var(--rule)" stroke-width="0.5"/>`; });
+  s+=`<line x1="${left}" x2="${left+sellers.length*cell}" y1="${top+buyers.length*cell}" y2="${top+buyers.length*cell}" stroke="var(--rule)" stroke-width="0.5"/>`;
+  sellers.forEach((id,i)=>{ s+=`<line y1="${top}" y2="${top+buyers.length*cell}" x1="${left+i*cell}" x2="${left+i*cell}" stroke="var(--rule)" stroke-width="0.5"/>`; });
+  edges.forEach(e=>{
+    const i=sellers.indexOf(e.t), j=buyers.indexOf(e.f); const w=sz(e); const x=left+i*cell+(cell-w)/2, y=top+j*cell+(cell-w)/2;
+    const fill = e.a==null ? 'none' : COL[e.st]; const stroke = COL[e.st];
+    s+=`<rect data-id="${e.id}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" rx="1.5"/>`;
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll('rect[data-id]').forEach(r=>{ const e=D.edges.find(x=>x.id===r.dataset.id);
+    r.addEventListener('mousemove',ev=>showTip(ev,`<b>${esc(N[e.f].c)} → ${esc(N[e.t].c)}</b> · ${e.ty.replace('_',' ')}<br>${fmt(e.a)} · ${e.st}: buyer ${e.bs}, seller ${e.ss}<br><span style="opacity:.8">${esc(e.h)}</span>`));
+    r.addEventListener('mouseleave',hideTip); });
+  const c={}; edges.forEach(e=>c[e.st]=(c[e.st]||0)+1);
+  document.getElementById('mstats').innerHTML = [['both','both sides filed'],['one','one side filed'],['totals','buyer total only'],['unread','not yet read'],['none','neither files']].map(([k,l])=>`<div class="stat"><b style="color:${COL[k]}">${c[k]||0}</b><span>${l}</span></div>`).join('') + `<div class="stat"><b>${edges.length}</b><span>flows · ${buyers.length} buyers × ${sellers.length} sellers</span></div>`;
+}
+
+/* ---------- lens 2: dollar path ---------- */
+const pstate={anchor:'openai'};
+const OUT = new Set(['compute_purchase','cloud_commitment','chip_purchase','equipment_purchase','lease','prepayment','jv_spv','ppa_energy','acquisition']);
+const FIN = new Set(['loan','bond_purchase','project_finance','guarantee_backstop']);
+const RET = new Set(['equity','convertible','warrant']);
+function drawPath(){
+  const A=pstate.anchor;
+  const byFrom={}, byTo={}; D.edges.forEach(e=>{ (byFrom[e.f]=byFrom[e.f]||[]).push(e); (byTo[e.t]=byTo[e.t]||[]).push(e); });
+  const cols=[[A]]; const used=new Set([A]); const links=[];
+  const l1=(byFrom[A]||[]).filter(e=>OUT.has(e.ty)); l1.forEach(e=>{ if(!used.has(e.t)){used.add(e.t); } links.push({e,c:0,k:'flow'}); });
+  cols.push([...new Set(l1.map(e=>e.t))]);
+  // column 3: suppliers' outflows + financing into them
+  const l2=[]; cols[1].forEach(x=>{ (byFrom[x]||[]).filter(e=>OUT.has(e.ty)&&e.t!==A).forEach(e=>l2.push({e,c:1,k:'flow'})); (byTo[x]||[]).filter(e=>FIN.has(e.ty)&&e.f!==A).forEach(e=>l2.push({e,c:1,k:'fin',rev:true})); });
+  const c2=[...new Set(l2.map(l=>l.rev?l.e.f:l.e.t).filter(n=>n!==A && !cols[1].includes(n)))];
+  cols.push(c2); links.push(...l2.filter(l=>c2.includes(l.rev?l.e.f:l.e.t)));
+  const l3=[]; c2.forEach(x=>{ (byFrom[x]||[]).filter(e=>OUT.has(e.ty)&&e.t!==A&&!cols[1].includes(e.t)&&!c2.includes(e.t)).forEach(e=>l3.push({e,c:2,k:'flow'})); });
+  const c3=[...new Set(l3.map(l=>l.e.t))]; cols.push(c3); links.push(...l3);
+  // return legs: anything flowing into the anchor from nodes on the page
+  const onPage=new Set(cols.flat()); const ret=(byTo[A]||[]).filter(e=>RET.has(e.ty)&&onPage.has(e.f)).map(e=>({e,k:'ret'}));
+  // layout
+  const maxA=Math.max(1,...links.map(l=>l.e.a||0)); const bw=a=>a==null?3:Math.max(3,70*Math.sqrt(a/maxA));
+  const colX=[40,330,640,950], nodeW=10, gap=10, top=170;
+  const pos={};
+  cols.forEach((ids,ci)=>{ // node height = max(sum in, sum out) of bands in this column
+    let y=top; ids.forEach(id=>{
+      const inb=links.filter(l=>l.c===ci-1 && (l.rev?l.e.f:l.e.t)===id).reduce((s,l)=>s+bw(l.e.a)+2,0);
+      const outb=links.filter(l=>l.c===ci && (l.rev?l.e.t:l.e.f)===id).reduce((s,l)=>s+bw(l.e.a)+2,0);
+      const h=Math.max(18,inb,outb); pos[id]={x:colX[ci],y,h,ci,inY:y,outY:y}; y+=h+gap; });
+  });
+  const H=Math.max(...Object.values(pos).map(p=>p.y+p.h))+70, W=1240;
+  const svg=document.getElementById('path'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
+  let s=''; const heads=['Anchor buyer','Committed to pay','Their suppliers and lenders','One hop upstream'];
+  heads.forEach((h,i)=>{ s+=`<text class="zonehead" x="${colX[i]}" y="${top-28}">${h}</text>`; });
+  links.sort((a,b)=>(b.e.a||0)-(a.e.a||0)).forEach(l=>{
+    const from=l.rev?l.e.t:l.e.f, to=l.rev?l.e.f:l.e.t; const P=pos[from], Q=pos[to]; if(!P||!Q) return;
+    const w=bw(l.e.a); const y0=P.outY+w/2, y1=Q.inY+w/2; P.outY+=w+2; Q.inY+=w+2;
+    const x0=P.x+nodeW, x1=Q.x; const mx=(x0+x1)/2;
+    const color=l.k==='fin'?'var(--fin)':'var(--flow)';
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-opacity="0.55" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`;
+  });
+  ret.forEach((l,i)=>{ const P=pos[l.e.f], Q=pos[A]; const w=Math.max(2,bw(l.e.a)*0.6); const y0=P.y+P.h/2, y1=Q.y+Q.h/2+i*4; const x0=P.x, x1=Q.x+nodeW; const arc=top-130+i*16;
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-120} ${arc} ${x1+120} ${arc} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="0.8" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
+  Object.entries(pos).forEach(([id,p])=>{ s+=`<rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${p.h}" fill="var(--ink)" rx="2"/><text class="axis row" x="${p.x+nodeW+6}" y="${p.y+Math.min(p.h/2+4,14)}">${esc(N[id].c)}</text>`; });
+  svg.innerHTML=s;
+  svg.querySelectorAll('path[data-id]').forEach(r=>{ const e=D.edges.find(x=>x.id===r.dataset.id);
+    r.addEventListener('mousemove',ev=>showTip(ev,`<b>${esc(N[e.f].c)} → ${esc(N[e.t].c)}</b> · ${e.ty.replace('_',' ')}<br>${fmt(e.a)} · ${e.es}${e.fi?' · '+e.fi:''}<br><span style="opacity:.8">${esc(e.h)}</span>`));
+    r.addEventListener('mouseleave',hideTip); });
+  const sum=(arr)=>arr.reduce((s,l)=>s+(l.e.a||0),0);
+  document.getElementById('pstats').innerHTML = `<div class="stat"><b>${cols[1].length}</b><span>suppliers the anchor has committed to pay (${l1.filter(e=>e.a!=null).length} with a filed or reported amount)</span></div><div class="stat"><b>${links.filter(l=>l.k==='fin').length}</b><span>financings resting on those suppliers</span></div><div class="stat"><b>${ret.length}</b><span>return legs: suppliers' money in the anchor (${fmt(sum(ret))} headline)</span></div><div class="stat"><b>${cols[3].length}</b><span>companies one more hop upstream</span></div>`;
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false')); document.getElementById('lens-matrix').hidden = t.dataset.lens!=='matrix'; document.getElementById('lens-path').hidden = t.dataset.lens!=='path'; if(t.dataset.lens==='path') drawPath(); else drawMatrix(); }));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ const f=b.dataset.f; document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); if(f==='anchor'){pstate.anchor=b.dataset.v; drawPath();} else {mstate[f]=b.dataset.v; drawMatrix();} }));
+loadLedger().then(()=>{ N = Object.fromEntries(D.nodes.map(n=>[n.id,n])); drawMatrix(); }).catch(err=>{ document.getElementById('asof').textContent = 'could not load the ledger data: '+err.message; });
+</script>
+</body>
+</html>

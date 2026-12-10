@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andiroach6-tech/ai-economy-ledger/schema/log.schema.json",
+  "title": "log",
+  "description": "One row per update to the ledger.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "YYYY-MM-DD-n"
+      },
+      "date": {
+        "type": "string",
+        "description": "YYYY-MM-DD"
+      },
+      "entry": {
+        "type": "string",
+        "description": ""
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "build",
+          "weekly",
+          "correction"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "date",
+      "entry",
+      "kind"
+    ],
+    "additionalProperties": true
+  }
+}
