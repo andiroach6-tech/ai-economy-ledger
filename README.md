@@ -43,6 +43,8 @@ These are the maintainer's terms of art and are used precisely:
 
 `lenses/index.html` is a page that reads the data files in this repository at load and draws two views: a **disclosure matrix** (every buyer–seller flow as a cell, colored by how many sides have filed it) and a **dollar path** (one anchor buyer's demand followed through the layers, with the return leg drawn). With GitHub Pages enabled it is served at `https://andiroach6-tech.github.io/ai-economy-ledger/lenses/` and updates whenever the data files change.
 
+`exposure/index.html` reads the same files and shows **exposure cards**: one row per company with six figures computed from official filings only, and no score — years of operating cash flow already committed (debt + leases not yet commenced + non-cancelable purchase commitments, over annualized operating cash flow), committed ÷ cash on hand, share of obligations off the balance sheet, guarantees at their contractual maximum, largest single counterparty, debt due within two years ÷ cash, and backlog in quarters of revenue. Columns sort; a row opens into its card with the filing sentence and link behind each number. A blank cell is a finding (the company files nothing, or the ledger has not yet read that note), and companies with no filings show what their counterparties have filed against them, within the largest single claim layer only. Served at `https://andiroach6-tech.github.io/ai-economy-ledger/exposure/`. The page's own notes list the method's weak steps: operating cash flow is annualized from the latest reported period, customer prepayments are not stripped out of it, and the near-term debt column fills only where a maturity schedule has been read (Nvidia, as of this writing).
+
 ## Using the data
 
 ```python

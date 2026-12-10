@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exposure Cards — AI Economy Ledger</title>
+<meta name="description" content="One row per company with six filed figures from the AI Economy Ledger: years of operating cash flow already committed, share of obligations off the balance sheet, guarantees at maximum, largest single counterparty, debt due within two years, backlog in quarters of revenue. No score. Sort by any column; open a row for the filing sentence behind each number.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<style>
+/* Layout: a ranked strip — one row per company, six figures across, sortable; a row opens into its card with the filing sentences. */
+:root{
+  --bg:#f7f6f2; --panel:#ffffff; --fg:#1d1c1a; --muted:#6b675f; --rule:#dedbd3; --tint:#efece4;
+  --c-debt:#4a4f6b; --c-lease:#8a5a2b; --c-pc:#b7791f; --c-max:#d9b36a; --ok:#2f7d5b; --warn:#b23b3b; --unf:#9a948a;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif; --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --c-debt:#8d93b8; --c-lease:#d9a066; --c-pc:#d8a24a; --c-max:#8a7444; --ok:#5fb08a; --warn:#d86a6a; --unf:#5b574f; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --c-debt:#8d93b8; --c-lease:#d9a066; --c-pc:#d8a24a; --c-max:#8a7444; --ok:#5fb08a; --warn:#d86a6a; --unf:#5b574f; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14.5px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:2px solid var(--fg);padding-bottom:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
+.lead{max-width:72ch;margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.controls label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.tablewrap{overflow-x:auto;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:1100px;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;padding:10px 8px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom;cursor:pointer;user-select:none;white-space:normal;max-width:130px}
+th:first-child,th.l{text-align:left}
+th[aria-sort="descending"]::after{content:" ▾";color:var(--fg)} th[aria-sort="ascending"]::after{content:" ▴";color:var(--fg)}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right;font-family:var(--mono);font-size:13px}
+td.l{text-align:left;font-family:var(--sans);font-weight:600}
+td.l small{display:block;font-weight:400;color:var(--muted);font-size:12px;font-family:var(--mono)}
+tr.row{cursor:pointer} tr.row:hover td{background:var(--tint)}
+tr.unfiled td{color:var(--muted)}
+.na{color:var(--muted)} .warn{color:var(--warn);font-weight:500}
+.bar{display:flex;height:6px;width:100%;margin-top:5px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.dots{letter-spacing:2px;font-size:11px}
+.dots b{color:var(--ok)} .dots s{color:var(--rule);text-decoration:none}
+tr.card td{text-align:left;font-family:var(--sans);font-size:13.5px;background:var(--panel);padding:14px 12px 16px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 22px}
+.cardgrid h3{font-size:12px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.cardgrid p{margin:0 0 6px}
+.q{border-left:2px solid var(--rule);padding-left:10px;color:var(--muted);font-size:12.5px;margin:4px 0}
+.q a{color:inherit}
+.notes{max-width:78ch;font-size:13.5px;color:var(--muted);margin-top:20px}
+.notes h2{font-size:14px;color:var(--fg);font-weight:600;margin:16px 0 6px}
+.notes p{margin:0 0 8px}
+@media (max-width:640px){ h1{font-size:22px} }
+</style>
+<div class="wrap">
+<header>
+  <div><p class="kicker"><span id="asof">AI Economy Ledger · loading…</span></p><h1>Exposure Cards</h1></div>
+  <p class="lead">Six figures per company, from official filings only, no score. Sort by any column. Open a row for the filing sentence behind each number. A blank is a finding: either the company files nothing, or the ledger has not yet read that note.</p>
+</header>
+<div class="controls">
+  <label>Show</label>
+  <button class="chip" data-f="z" data-v="all" aria-pressed="true">All</button>
+  <button class="chip" data-f="z" data-v="core" aria-pressed="false">Core loop</button>
+  <button class="chip" data-f="z" data-v="money" aria-pressed="false">Money</button>
+  <button class="chip" data-f="z" data-v="physical" aria-pressed="false">Physical</button>
+  <button class="chip" data-f="f" data-v="filed" aria-pressed="false" style="margin-left:12px">Only companies with figures</button>
+</div>
+<div class="legend">
+  <span style="--c:var(--c-debt)">Debt</span>
+  <span style="--c:var(--c-lease)">Leases not yet commenced</span>
+  <span style="--c:var(--c-pc)">Non-cancelable purchase commitments</span>
+  <span style="--c:var(--c-max)">Contractual maximum (ceiling, not minimum)</span>
+</div>
+<p id="err" class="lead" style="color:var(--warn);display:none"></p>
+<div class="tablewrap">
+<table id="t">
+<thead><tr>
+  <th class="l" data-k="name">Company</th>
+  <th data-k="carry" aria-sort="descending">Years of cash flow already committed</th>
+  <th data-k="carryCash">Committed ÷ cash on hand</th>
+  <th data-k="disp">Share of obligations off balance sheet</th>
+  <th data-k="guar">Guarantees at maximum</th>
+  <th data-k="dep">Largest single counterparty</th>
+  <th data-k="near">Debt due within 2 years ÷ cash</th>
+  <th data-k="backlog">Backlog in quarters of revenue</th>
+  <th data-k="complete">Figures filled</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="notes">
+  <h2>How the figures are built</h2>
+  <p><b>Years of cash flow already committed</b> = (debt + leases not yet commenced + non-cancelable purchase commitments) ÷ operating cash flow annualized from the latest reported period (a quarter × 4, nine months × 4/3, a fiscal year × 1). The annualization is the weakest step on this page; customer prepayments inside operating cash flow (Oracle, Nebius, IREN, CoreWeave) are not stripped out here because the ledger does not yet carry them as a field. Where a company's latest figure is a contractual maximum rather than a minimum (Alphabet's $802.1B), it is drawn in the lighter color and included — the row's card says so. Where the filing gives one all-in total that already contains debt and leases (Amazon's $883.6B, Meta's $454.5B), that total is used alone and nothing is added to it; the off-balance-sheet share is then left blank rather than guessed.</p>
+  <p><b>Share off balance sheet</b> = (leases not yet commenced + purchase commitments) ÷ (debt + commenced leases + leases not yet commenced + purchase commitments). Guarantees are excluded from both sides and shown on their own. <b>Largest single counterparty</b> is the largest percentage in the company's filed concentration disclosure (revenue or receivables, as the filing states it); the card shows the sentence, and where the disclosure is geographic rather than by customer (TSMC's 79% North America) the number should be read with it. <b>Debt due within 2 years</b> uses the filing's own maturity buckets where the ledger has them (Nvidia; Super Micro's 2031 bucket counts as zero; Core Scientific's bridge). <b>Backlog in quarters of revenue</b> = reported backlog or RPO ÷ latest quarterly revenue, for companies that report a backlog.</p>
+  <p><b>Prior quarter and direction</b> are not shown yet: the ledger holds one as-of date per figure. They appear once the backfill reads the prior quarter's filing for each company. <b>Paper gains on investees</b> and <b>prepayment-funded share of cash flow</b> are agreed figures the ledger does not carry as fields yet; both are on the schema list.</p>
+  <p>Unfiled companies (muted rows) show what their counterparties have filed against them, within the largest single layer only, so nothing is stacked across layers.</p>
+</div>
+</div>
+
+<script>
+// Reads the ledger's data files from this repository at load. Nothing on this page is typed in by hand:
+// every figure is computed from data/nodes.json, data/obligations.json and data/edges.json, and the
+// kicker date comes from data/log.json. See README.md for the rules of evidence.
+const D = {nodes:[], obligations:[], edges:[]};
+let N = {}, ALL = [];
+async function loadLedger(){
+  const base = '../data/';
+  const [nodes, obligations, edges, log] = await Promise.all(['nodes.json','obligations.json','edges.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
+  D.nodes = nodes; D.obligations = obligations; D.edges = edges;
+  N = Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const last = log.length ? log[log.length-1] : null;
+  const asofs = [...new Set(obligations.map(o=>o.as_of))].sort();
+  document.getElementById('asof').textContent = 'AI Economy Ledger · '+obligations.length+' obligation rows across '+new Set(obligations.map(o=>o.company)).size+' companies · latest as-of '+(asofs[asofs.length-1]||'—')+' · ledger last updated '+(last?last.date:'—');
+}
+const fmtB = a => a==null ? '—' : (Math.abs(a)>=1000 ? '$'+(a/1000).toFixed(a>=100000?0:1)+'B' : '$'+Math.round(a)+'M');
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function annual(n){ const l=(n.fiscal_quarter_label||''); const c=n.cash_from_operations; if(c==null) return null;
+  if(/9M|nine/i.test(l)) return c*4/3; if(/FY20|fiscal year|full year|FY26 \(|FY2026$/i.test(l) && !/Q\d/i.test(l)) return c; if(/Q\d/i.test(l)) return c*4; return null; }
+function latestByCat(rows, pe){ const keep=rows.filter(o=>!/LESSOR/.test(o.confidence_note||'')); const dates=[...new Set(keep.map(o=>o.as_of))].sort(); const base = (pe && dates.includes(pe)) ? pe : dates[dates.length-1]; return keep.filter(o=>o.as_of===base); }
+function build(n){
+  const allRows = D.obligations.filter(o=>o.company===n.id && !/LESSOR/.test(o.confidence_note||''));
+  const rows = latestByCat(allRows, n.period_end);
+  const later = allRows.filter(o=>!rows.includes(o));
+  const sum = cat => rows.filter(o=>o.category===cat).reduce((s,o)=>s+(o.amount_usd_m||0),0);
+  const has = cat => rows.some(o=>o.category===cat);
+  const debt = has('debt')?sum('debt'):(n.total_debt!=null?n.total_debt:null);
+  const lnc = has('lease_not_commenced')?sum('lease_not_commenced'):null;
+  const pc = has('purchase_commitment')?sum('purchase_commitment'):null;
+  const isMax = rows.some(o=>o.category==='purchase_commitment' && /maximum/i.test(o.filing_quote||''));
+  const ol = has('operating_lease')?sum('operating_lease'):0, fl = has('finance_lease')?sum('finance_lease'):0;
+  const totalRow = rows.find(o=>o.category==='purchase_commitment' && /total commitments|contractual commitments of/i.test(o.filing_quote||''));
+  const committed = totalRow ? totalRow.amount_usd_m : ((lnc!=null||pc!=null) ? (debt||0)+(lnc||0)+(pc||0) : null);
+  const cfo = annual(n);
+  const carry = (committed!=null && cfo!=null && cfo>0) ? committed/cfo : null;
+  const carryCash = (committed!=null && n.cash_and_securities) ? committed/n.cash_and_securities : null;
+  const disp = totalRow ? null : ((lnc!=null||pc!=null) ? ((lnc||0)+(pc||0)) / ((debt||0)+ol+fl+(lnc||0)+(pc||0)) : null);
+  const guar = has('guarantee')?sum('guarantee'):null;
+  let dep=null, depText=null; if(n.concentration && (n.public || D.obligations.some(o=>o.company===n.id))){ const m=[...n.concentration.matchAll(/(\d{1,2}(?:\.\d)?)\s?%/g)].map(x=>parseFloat(x[1])).filter(v=>v<100); if(m.length){ dep=Math.max(...m); depText=n.concentration; } }
+  let near=null, nearText=null; const sched=allRows.filter(o=>o.category==='debt'&&o.maturity_schedule); if(n.maturities_usd_m){ const m=n.maturities_usd_m; near=(m.within_1y||0)+ (m['1_to_5y']? m['1_to_5y']*0.5 : 0); nearText='Filing buckets: within 1y '+fmtB(m.within_1y||0)+', 1–5y '+fmtB(m['1_to_5y']||0)+' (half of the 1–5y bucket counted as within two years — an assumption, flagged).'; }
+  else if(sched.length){ near=0; sched.forEach(o=>{ Object.entries(o.maturity_schedule).forEach(([k,v])=>{ if(/within_12m|within_1y|^2026$|^2027$|^2028$/.test(k)) near+=v; }); }); nearText='From obligations rows with a maturity schedule.'; }
+  const nearRatio = (near!=null && n.cash_and_securities) ? near/n.cash_and_securities : null;
+  const backlog = (n.backlog_or_rpo && n.revenue) ? n.backlog_or_rpo/n.revenue : null;
+  const figs=[carry!=null||carryCash!=null, disp!=null, guar!=null, dep!=null, nearRatio!=null, backlog!=null];
+  const complete=figs.filter(Boolean).length;
+  const filed = rows.length>0;
+  // counterparties' claims on an unfiled company, within the largest single layer
+  let claims=null; if(!filed){ const by={}; D.edges.filter(e=>e.from===n.id && e.disclosed_in_filing==='yes' && e.amount_usd_m).forEach(e=>{ const k=e.claim_layer||'unlayered'; by[k]=(by[k]||0)+e.amount_usd_m; }); const best=Object.entries(by).sort((a,b)=>b[1]-a[1])[0]; const cnt=D.edges.filter(e=>e.from===n.id && e.disclosed_in_filing==='yes').length; if(cnt) claims={cnt, layer:best?best[0]:null, amt:best?best[1]:null}; }
+  return {n, rows, later, totalRow, debt, lnc, pc, isMax, ol, fl, committed, cfo, carry, carryCash, disp, guar, dep, depText, near, nearText, nearRatio, backlog, complete, filed, claims};
+}
+const state={z:'all', f:false, sortK:'carry', dir:-1, open:null};
+const num=(v)=>v==null?'<span class="na">—</span>':v;
+function fmtY(v){ return v==null?null:(v>=100?Math.round(v)+'y':v.toFixed(1)+'y'); }
+function fmtX(v){ return v==null?null:(v>=10?Math.round(v)+'×':v.toFixed(1)+'×'); }
+function pct(v){ return v==null?null:Math.round(v*100)+'%'; }
+function bar(r){ if(r.committed==null||r.committed===0||r.totalRow) return r.totalRow?'<div class="bar"><i style="width:100%;background:var(--c-max)"></i></div>':''; const t=r.committed; const seg=(v,c)=>v?`<i style="width:${(100*v/t).toFixed(1)}%;background:${c}"></i>`:''; return `<div class="bar">${seg(r.debt,'var(--c-debt)')}${seg(r.lnc,'var(--c-lease)')}${seg(r.pc,r.isMax?'var(--c-max)':'var(--c-pc)')}</div>`; }
+function render(){
+  let list=ALL.filter(r=> (state.z==='all'||r.n.zone===state.z) && (!state.f || r.complete>0));
+  const k=state.sortK; list.sort((a,b)=>{ if(k==='name') return a.n.company.localeCompare(b.n.company)*state.dir; const av=a[k], bv=b[k]; if(av==null&&bv==null) return 0; if(av==null) return 1; if(bv==null) return -1; return (bv-av)*state.dir*-1*-1; });
+  if(k!=='name') list.sort((a,b)=>{ const av=a[k], bv=b[k]; if(av==null&&bv==null) return 0; if(av==null) return 1; if(bv==null) return -1; return state.dir===-1? bv-av : av-bv; });
+  const tb=document.getElementById('rows'); tb.innerHTML='';
+  list.forEach(r=>{
+    const tr=document.createElement('tr'); tr.className='row'+(r.filed?'':' unfiled'); tr.dataset.id=r.n.id;
+    const sub = r.filed ? `${r.n.fiscal_quarter_label||''}${r.committed!=null?' · committed '+fmtB(r.committed):''}` : (r.claims ? `${r.n.public?'obligations note not yet read':'no filings'} · counterparties filed ${r.claims.cnt} flows; largest layer ${r.claims.layer}: ${fmtB(r.claims.amt)}` : (r.n.public?'obligations note not yet read':'no filings'));
+    tr.innerHTML=`<td class="l">${esc(r.n.company)}<small>${esc(sub)}</small>${bar(r)}</td>
+      <td>${num(fmtY(r.carry))}</td><td>${num(fmtX(r.carryCash))}</td><td>${num(pct(r.disp))}</td><td>${num(r.guar!=null?fmtB(r.guar):null)}</td>
+      <td>${num(r.dep!=null?r.dep+'%':null)}</td><td>${num(r.nearRatio!=null?(r.nearRatio>=1?'<span class="warn">'+fmtX(r.nearRatio)+'</span>':fmtX(r.nearRatio)):null)}</td><td>${num(r.backlog!=null?r.backlog.toFixed(0)+'q':null)}</td>
+      <td class="dots">${'<b>●</b>'.repeat(r.complete)}${'<s>●</s>'.repeat(6-r.complete)}</td>`;
+    tr.addEventListener('click',()=>{ state.open = state.open===r.n.id?null:r.n.id; render(); });
+    tb.appendChild(tr);
+    if(state.open===r.n.id){ const c=document.createElement('tr'); c.className='card'; c.innerHTML=`<td colspan="9">${card(r)}</td>`; tb.appendChild(c); }
+  });
+}
+function card(r){
+  const q = rows => rows.map(o=>`<div class="q">${esc(o.category)} · ${fmtB(o.amount_usd_m)} · as of ${o.as_of} · ${o.confidence}${o.cancellable?' · cancellable: '+o.cancellable:''}<br>“${esc(o.filing_quote)}” <a href="${o.filing_url}" target="_blank" rel="noopener">filing</a></div>`).join('');
+  const cf = r.cfo!=null ? `${fmtB(r.n.cash_from_operations)} reported for ${esc(r.n.fiscal_quarter_label||'latest period')} → ${fmtB(r.cfo)} annualized; cash and securities ${fmtB(r.n.cash_and_securities)}` : 'no operating cash flow figure on the node';
+  const by=cat=>r.rows.filter(o=>o.category===cat);
+  return `<div class="cardgrid">
+   <div><h3>Committed</h3><p>${r.totalRow ? fmtB(r.committed)+' = the filing\'s own total commitments figure, used alone because it already contains debt and lease commitments (leases not commenced '+fmtB(r.lnc)+' and debt '+fmtB(r.debt)+' are not added); the off-balance-sheet share is left blank for the same reason' : (r.committed!=null?fmtB(r.committed)+' = debt '+fmtB(r.debt)+' + leases not commenced '+fmtB(r.lnc)+' + purchase commitments '+fmtB(r.pc)+(r.isMax?' (contractual maximum)':''):'not filled — obligations note not yet read')}</p>${q([...by('debt'),...by('lease_not_commenced'),...by('purchase_commitment')])}</div>
+   <div><h3>Denominators</h3><p>${cf}</p><h3 style="margin-top:10px">Guarantees</h3>${r.guar!=null?q(by('guarantee')):'<p>none filed or not yet read</p>'}</div>
+   <div><h3>Largest counterparty</h3><p>${r.depText?esc(r.depText):'no concentration disclosure read'}</p><h3 style="margin-top:10px">Debt due within two years</h3><p>${r.near!=null?fmtB(r.near)+' — '+esc(r.nearText):'no maturity schedule read'}</p><h3 style="margin-top:10px">Backlog</h3><p>${r.n.backlog_or_rpo?fmtB(r.n.backlog_or_rpo)+' against quarterly revenue '+fmtB(r.n.revenue):'no backlog reported'}</p>${[...r.rows.filter(o=>['outside_table','announced'].includes(o.category)),...r.later].length?'<h3 style="margin-top:10px">Outside the table, announced, or after the balance-sheet date (not in any figure)</h3>'+q([...r.rows.filter(o=>['outside_table','announced'].includes(o.category)),...r.later]):''}</div>
+  </div>`;
+}
+document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{ const k=th.dataset.k; if(state.sortK===k) state.dir*=-1; else { state.sortK=k; state.dir = k==='name'?1:-1; } document.querySelectorAll('th[data-k]').forEach(x=>x.removeAttribute('aria-sort')); th.setAttribute('aria-sort', state.dir===-1?'descending':'ascending'); render(); }));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ const f=b.dataset.f; if(f==='f'){ state.f=!state.f; b.setAttribute('aria-pressed',state.f?'true':'false'); } else { state.z=b.dataset.v; document.querySelectorAll('.chip[data-f="z"]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); } render(); }));
+
+loadLedger().then(()=>{ ALL = D.nodes.map(build); render(); }).catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });
+</script>
+</body>
+</html>
