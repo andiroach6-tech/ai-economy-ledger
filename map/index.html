@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who pays whom — AI Economy Ledger</title>
+<meta name="description" content="The AI Economy Ledger's money-flow map, drawn live from the ledger's data files: every disclosed dollar relationship between the money layer, the core loop and the physical layer, one line per flow, colored by what the money is for, sized by amount, dashed where unverified. Hover a line for the filing; click a company to isolate its flows.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800&display=swap">
+</head>
+<body>
+<style>
+/* Layout: one wide SVG, three columns (money · core loop · physical), lanes stacked inside each column, flows drawn as ribbons between them. Legend doubles as the filter. */
+:root{
+  --bg:#000000; --fg:#ffffff; --muted:#8a8a8a; --dim:#3a3a3a; --panel:#111111;
+  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --yellow:#FFFF00;
+  --sans:'Montserrat',system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:dark;
+}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.4}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1500px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:10px}
+h1{font-weight:800;font-size:22px;margin:0;letter-spacing:-.01em}
+.kicker{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:6px 0 10px;font-size:12.5px;color:var(--muted)}
+.legend button{background:none;border:0;color:var(--fg);font:inherit;cursor:pointer;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+.legend button[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+.legend button i{display:inline-block;width:26px;height:0;border-top:3px solid var(--c)}
+.legend button i.dash{border-top-style:dashed;border-top-width:2px}
+.legend button i.faint{opacity:.45}
+.legend .sep{width:1px;height:16px;background:var(--dim)}
+.scroller{overflow-x:auto;border-top:1px solid var(--dim);padding-top:8px}
+svg{display:block;min-width:1180px;width:100%;height:auto;font-family:var(--sans)}
+.lane{fill:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.zone{fill:var(--fg);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.node circle{fill:var(--fg);stroke:var(--bg);stroke-width:1.5;cursor:pointer}
+.node.ctx circle{fill:var(--muted)}
+.node text,.lane{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.node text{fill:var(--fg);font-size:13px;cursor:pointer}
+.node.ctx text{fill:var(--muted)}
+.node.sel circle{fill:var(--yellow)} .node.sel text{fill:var(--yellow);font-weight:800}
+.node.off circle,.node.off text{opacity:.25}
+path.flow{fill:none;stroke-linecap:round;cursor:pointer;transition:opacity .12s}
+path.flow.off{opacity:.04 !important}
+path.flow.hi{opacity:1 !important}
+.tip{position:fixed;z-index:9;max-width:380px;background:var(--panel);border:1px solid var(--dim);padding:10px 12px;font-size:12.5px;pointer-events:none;display:none;color:var(--fg)}
+.tip b{font-weight:800} .tip .m{color:var(--muted)} .tip a{color:var(--cyan)}
+.err{color:var(--pink);display:none}
+.foot{color:var(--muted);font-size:12px;max-width:80ch;margin-top:12px}
+.foot a{color:inherit}
+@media (max-width:640px){ h1{font-size:19px} }
+</style>
+<div class="wrap">
+<header>
+  <h1>Who pays whom</h1>
+  <p class="kicker" id="asof">AI Economy Ledger · loading…</p>
+</header>
+<div class="legend" id="legend">
+  <button data-f="cyan" aria-pressed="true"><i style="--c:var(--cyan)"></i>Chips, compute, cloud, power</button>
+  <button data-f="pink" aria-pressed="true"><i style="--c:var(--pink)"></i>Equity, warrants, convertibles</button>
+  <button data-f="purple" aria-pressed="true"><i style="--c:var(--purple)"></i>Debt, leases, guarantees, JVs</button>
+  <span class="sep"></span>
+  <button data-f="unfiled" aria-pressed="true"><i class="faint" style="--c:var(--fg)"></i>Fainter: not in a filing</button>
+  <button data-f="unverified" aria-pressed="true"><i class="dash" style="--c:var(--fg)"></i>Dashed: unverified or terminated</button>
+  <span class="sep"></span>
+  <span>Width = amount. Arrow = direction the money goes. Click a company to isolate it.</span>
+</div>
+<p class="err" id="err"></p>
+<div class="scroller"><svg id="map" role="img" aria-label="Money-flow map of the AI economy"></svg></div>
+<div class="tip" id="tip"></div>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+// Everything drawn here comes from data/nodes.json, data/edges.json and data/log.json in this repository.
+// Columns are the ledger's zones; lanes are the ledger's lanes; one path per edge row. No position or figure is typed in.
+const FAMILY = {
+  chip_purchase:'cyan', compute_purchase:'cyan', cloud_commitment:'cyan', ppa_energy:'cyan', equipment_purchase:'cyan', customer_concentration:'cyan',
+  equity:'pink', warrant:'pink', convertible:'pink', acquisition:'pink',
+  loan:'purple', bond_purchase:'purple', project_finance:'purple', lease:'purple', guarantee_backstop:'purple', jv_spv:'purple'
+};
+const COLOR = {cyan:'#00FFFF', pink:'#FF2E83', purple:'#CC00FF'};
+const ZONES = [
+  {id:'money', name:'Money', lanes:[['financier','Asset managers & funds'],['bank','Banks']], side:'left'},
+  {id:'core', name:'Core loop', lanes:[['lab','Frontier labs'],['hyperscaler','Hyperscalers'],['chips','Chips'],['neocloud','Neoclouds']], side:'right'},
+  {id:'physical', name:'Physical layer', lanes:[['energy','Power'],['datacenter','Data centers'],['build','Construction & equipment'],['hardware','Hardware']], side:'left'}
+];
+const fmtB = a => a==null ? 'amount not disclosed' : (Math.abs(a)>=1000 ? '$'+(a/1000).toFixed(a>=100000?0:1)+'B' : '$'+Math.round(a)+'M');
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const state = {on:{cyan:true,pink:true,purple:true,unfiled:true,unverified:true}, sel:null};
+let D = {nodes:[], edges:[]}, POS = {}, PATHS = [];
+
+async function load(){
+  const base='../data/';
+  const [nodes, edges, log] = await Promise.all(['nodes.json','edges.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
+  D.nodes = nodes; D.edges = edges;
+  const last = log.length ? log[log.length-1].date : '—';
+  const filed = edges.filter(e=>e.disclosed_in_filing==='yes').length;
+  document.getElementById('asof').textContent = nodes.length+' companies · '+edges.length+' flows ('+filed+' in a filing) · ledger last updated '+last;
+  document.getElementById('foot').innerHTML = 'Drawn from the ledger\'s <a href="../data/edges.json">edges.json</a> and <a href="../data/nodes.json">nodes.json</a> at load; figures in US dollars as reported, never estimated or summed across companies. Companies in grey are context rows (tracked for one disclosed relationship, not for their own cash flows). Data CC BY 4.0 — <a href="../">The Complex Rebel AI Economy Ledger</a>.';
+}
+
+function layout(){
+  const deg = {}; D.edges.forEach(e=>{ deg[e.from]=(deg[e.from]||0)+1; deg[e.to]=(deg[e.to]||0)+1; });
+  const W=1500, colX={money:300, core:750, physical:1200}, top=70, laneGap=34, rowH=38, pad=18;
+  let maxH=0; const cols={};
+  ZONES.forEach(z=>{
+    let y=top; const items=[];
+    z.lanes.forEach(([lane,label])=>{
+      const ns = D.nodes.filter(n=>n.zone===z.id && n.lane===lane).sort((a,b)=>(deg[b.id]||0)-(deg[a.id]||0) || a.company.localeCompare(b.company));
+      if(!ns.length) return;
+      items.push({lane:true,label,y:y+pad}); y+=pad+laneGap-12;
+      ns.forEach(n=>{ items.push({n, y, r: 4+Math.min(10, Math.sqrt(deg[n.id]||0)*1.6)}); POS[n.id]={x:colX[z.id], y, zone:z.id, side:z.side}; y+=rowH; });
+      y+=8;
+    });
+    // nodes not matching any listed lane (schema growth) go at the bottom of their zone
+    const extra = D.nodes.filter(n=>n.zone===z.id && !z.lanes.some(([l])=>l===n.lane));
+    if(extra.length){ items.push({lane:true,label:'Other',y:y+pad}); y+=pad+laneGap-12; extra.forEach(n=>{ items.push({n,y,r:5}); POS[n.id]={x:colX[z.id],y,zone:z.id,side:z.side}; y+=rowH; }); }
+    cols[z.id]={items, x:colX[z.id], h:y}; maxH=Math.max(maxH,y);
+  });
+  // any node in an unknown zone: park in core column
+  D.nodes.filter(n=>!POS[n.id]).forEach(n=>{ POS[n.id]={x:colX.core,y:maxH, zone:'core', side:'right'}; maxH+=rowH; });
+  return {W, H:maxH+30, cols};
+}
+
+function pathFor(e){
+  const a=POS[e.from], b=POS[e.to]; if(!a||!b) return null;
+  const ra=5, rb=5;
+  if(a.zone!==b.zone){
+    const dir = b.x>a.x ? 1 : -1;
+    const x1=a.x+dir*ra, x2=b.x-dir*rb, dx=Math.abs(x2-x1)*0.45;
+    return `M${x1},${a.y} C${x1+dir*dx},${a.y} ${x2-dir*dx},${b.y} ${x2},${b.y}`;
+  }
+  // same column: bow out to the column's free side, bigger bow for longer hops
+  const dir = a.side==='right' ? 1 : -1;
+  const span = Math.abs(b.y-a.y), bow = 40 + Math.min(260, span*0.55);
+  const x1=a.x+dir*ra, x2=b.x+dir*rb;
+  return `M${x1},${a.y} C${x1+dir*bow},${a.y} ${x2+dir*bow},${b.y} ${x2},${b.y}`;
+}
+const widthFor = e => e.amount_usd_m==null ? 1 : Math.max(1, 1 + 1.9*Math.log10(Math.max(100, e.amount_usd_m)/100));
+const fam = e => FAMILY[e.type] || 'purple';
+const unverified = e => e.status==='unverified' || e.status==='terminated' || e.status==='disputed';
+const unfiled = e => e.disclosed_in_filing!=='yes';
+
+function draw(){
+  const L = layout();
+  const svg = document.getElementById('map'); svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);
+  const defs = Object.entries(COLOR).map(([k,c])=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')
+    ;
+  // edges: longest/biggest first so small ones sit on top
+  const edges = [...D.edges].filter(e=>POS[e.from]&&POS[e.to]).sort((a,b)=>widthFor(b)-widthFor(a));
+  const paths = edges.map((e,i)=>{ const d=pathFor(e); if(!d) return ''; const f=fam(e);
+    return `<path class="flow" data-i="${i}" d="${d}" stroke="${COLOR[f]}" stroke-width="${widthFor(e).toFixed(2)}" stroke-opacity="${unfiled(e)?0.3:0.72}" ${unverified(e)?'stroke-dasharray="6 5"':''} marker-end="url(#m-${f})"/>`; }).join('');
+  const headers = ZONES.map(z=>`<text class="zone" x="${L.cols[z.id].x}" y="40" text-anchor="middle">${z.name}</text>`).join('');
+  const nodes = ZONES.map(z=>L.cols[z.id].items.map(it=>{
+    if(it.lane) return `<text class="lane" x="${L.cols[z.id].x}" y="${it.y}" text-anchor="middle">${esc(it.label)}</text>`;
+    const n=it.n, lbl = z.side==='right' ? `x="${it.x||L.cols[z.id].x+ (it.r+8)}" text-anchor="start"` : `x="${L.cols[z.id].x-(it.r+8)}" text-anchor="end"`;
+    return `<g class="node${n.tier==='context'?' ctx':''}" data-id="${n.id}"><circle cx="${L.cols[z.id].x}" cy="${it.y}" r="${it.r.toFixed(1)}"/><text ${lbl} y="${it.y+4.5}">${esc(n.company)}</text></g>`;
+  }).join('')).join('');
+  svg.innerHTML = `<defs>${defs}</defs>${paths}${headers}${nodes}`;
+  PATHS = edges;
+  svg.querySelectorAll('path.flow').forEach(p=>{ p.addEventListener('mousemove',ev=>tip(ev, PATHS[+p.dataset.i])); p.addEventListener('mouseleave',hideTip); p.addEventListener('click',ev=>{ ev.stopPropagation(); tip(ev, PATHS[+p.dataset.i], true); }); });
+  svg.querySelectorAll('g.node').forEach(g=>g.addEventListener('click',ev=>{ ev.stopPropagation(); state.sel = state.sel===g.dataset.id ? null : g.dataset.id; apply(); }));
+  document.body.addEventListener('click',()=>{ if(state.sel){ state.sel=null; apply(); } hideTip(); });
+  apply();
+}
+
+function apply(){
+  const svg=document.getElementById('map');
+  svg.querySelectorAll('path.flow').forEach(p=>{ const e=PATHS[+p.dataset.i];
+    const shown = state.on[fam(e)] && (state.on.unfiled || !unfiled(e)) && (state.on.unverified || !unverified(e));
+    const touches = !state.sel || e.from===state.sel || e.to===state.sel;
+    p.classList.toggle('off', !(shown && touches)); p.classList.toggle('hi', !!state.sel && shown && touches);
+    p.style.strokeOpacity = (state.sel && shown && touches) ? '0.95' : '';
+  });
+  const nbrs = new Set(); if(state.sel){ PATHS.forEach(e=>{ if(e.from===state.sel) nbrs.add(e.to); if(e.to===state.sel) nbrs.add(e.from); }); }
+  svg.querySelectorAll('g.node').forEach(g=>{ g.classList.toggle('sel', g.dataset.id===state.sel); g.classList.toggle('off', !!state.sel && g.dataset.id!==state.sel && !nbrs.has(g.dataset.id)); });
+}
+
+function tip(ev, e, pin){
+  const t=document.getElementById('tip'); const N=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+  const src = e.source_url ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener">${e.source_type==='primary'?'filing / release':'source'}</a>` : '';
+  t.innerHTML = `<b>${esc(N[e.from]?.company||e.from)} → ${esc(N[e.to]?.company||e.to)}</b> <span class="m">· ${esc(e.type.replace(/_/g,' '))}</span><br>${esc(e.headline||'')}<br><span class="m">${fmtB(e.amount_usd_m)} · ${esc(e.status||'')} · ${e.disclosed_in_filing==='yes'?'in a filing':'not in a filing'} · ${esc(e.confidence||'')}</span>${e.what_flows_back?`<br><span class="m">Flows back: ${esc(e.what_flows_back).slice(0,220)}</span>`:''}${src?'<br>'+src:''}`;
+  t.style.display='block'; const x=Math.min(ev.clientX+14, window.innerWidth-400), y=Math.min(ev.clientY+14, window.innerHeight-160); t.style.left=x+'px'; t.style.top=y+'px';
+  if(pin) t.style.pointerEvents='auto';
+}
+function hideTip(){ const t=document.getElementById('tip'); t.style.display='none'; t.style.pointerEvents='none'; }
+
+document.querySelectorAll('#legend button').forEach(b=>b.addEventListener('click',ev=>{ ev.stopPropagation(); const f=b.dataset.f; state.on[f]=!state.on[f]; b.setAttribute('aria-pressed', state.on[f]?'true':'false'); apply(); }));
+
+load().then(draw).catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });
+</script>
+</body>
+</html>
