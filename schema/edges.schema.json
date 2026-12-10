@@ -352,6 +352,20 @@
           ]
         },
         "description": "PLANNED"
+      },
+      "filed_by": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "buyer",
+          "seller",
+          "both",
+          "guarantor",
+          null
+        ],
+        "description": "Whose filing the flow appears in: buyer (the payer's commitments/lease note), seller (the recipient's RPO/backlog/concentration), both, or guarantor (a third party's guarantee note). Null until read; the lenses page then falls back to disclosed_in_filing."
       }
     },
     "required": [

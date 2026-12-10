@@ -55,7 +55,18 @@
   "sources_json": "[{\"url\": \"https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release (Nov 3, 2026), company IR copy: revenue 13,377 (+45%), segments, GAAP operating income 2,832, net income 2,428, other expense -902, full cash flow statement (CFO 1,202; PP&E 648; investing -1,243; debt issued 4,726; repaid 875; financing 2,348), FCF 554, balance sheet (cash 7,404; ST investments 8,372; LT debt 7,079; AR 9,209; inventories 11,463), non-GAAP warrant adjustment 1,097, Q4 outlook ~$17B +/-3%, Helios customers\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm\", \"source_type\": \"primary\", \"supports\": \"EDGAR 8-K Exhibit 99.1 of the same release (identified by search; not fetched because sec.gov was blocked)\"}, {\"url\": \"https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm\", \"source_type\": \"primary\", \"supports\": \"10-Q for quarter ended 2026-09-26 (IR-site mirror, read in full): warrants to OpenAI OpCo and Meta (320M shares, $0.01, none vested, liability $1.2B, $14.25 vs $178.58/share, $4.5B unrecognized to be recorded as revenue reduction, accounting policy); lease guarantees $7.7B and debt guarantees $750M (total $8.5B); $13.3B data center leases not commenced to be assigned/subleased to partners; cloud compute commitments $6,175M; unconditional purchase commitments $48,761M; equity commitments up to $5.1B; $1.0B Oct 2026 public-company investment; senior notes tranches; CP program $5.5B; revolver $5.0B; repurchase authorization $9.2B; concentration language; related-party purchases; Sanmina earn-out\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000191/amd-20260926.htm\", \"source_type\": \"primary\", \"supports\": \"EDGAR copy of the 10-Q (identified by search; not fetched because sec.gov was blocked)\"}, {\"url\": \"https://fourweekmba.com/ai-amds-openai-and-meta-warrants-rose-12-5x-to-178-58-a-share/\", \"source_type\": \"secondary\", \"supports\": \"Corroborates 10-Q warrant disclosures (320M shares, Oct 2025 and Feb 2026 issuance, $14.25 vs $178.58, $1.2B liability, $4.5B unrecognized, 10-Q filed Nov 3, 2026)\"}, {\"url\": \"https://ir.amd.com/financial-information/sec-filings/content/0001193125-26-472370/d171551ds3asr.htm\", \"source_type\": \"primary\", \"supports\": \"S-3ASR Nov 23 2026 (IR mirror of EDGAR accession 0001193125-26-472370): 336,934,324 resale shares; OpenAI and Meta warrants 160M each at $0.01; issuance/expiry dates; 6 GW vesting; 1 GW first Meta tranche; $600 final-tranche price target; not exercisable within 60 days of Nov 18 2026; selling stockholders incl. Meta, OpenAI OpCo, Nvidia\"}, {\"url\": \"https://www.gurufocus.com/news/9217488/amd-stocks-fall-908-after-filing-registers-337-million-shares-for-resale\", \"source_type\": \"secondary\", \"supports\": \"AMD shares fell ~9% after the resale registration (Nov 24 2026)\"}]",
   "track": "chips",
   "legal_name": "AMD",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "avgo",
@@ -113,7 +124,18 @@
   "sources_json": "[{\"url\": \"https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026\", \"source_type\": \"primary\", \"supports\": \"Broadcom to announce Q4 and FY2026 results on Wednesday Dec 9 2026\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 FY26 press release: revenue 29,591 (+86%), AI semiconductor revenue 16.7B, GAAP operating income 15,955, net income 13,088, CFO 14,197, PP&E 532, FCF 13,665, investing -1,113, dividends 3,103, debt repaid 5,628, financing -8,737, cash 23,975, debt 59,419, Q4 guidance ($34.8B revenue; $21.7B AI)\"}, {\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Automated transcript of Broadcom Q3 FY26 earnings call (Sept 2026): six XPU customers; Anthropic 1 GW 2026 / ~5 GW 2027 / +10 GW 2028; OpenAI 1.3 GW 2027 / >5 GW 2028; Google LTA 'multi tens of billions annually'; Meta 3 GW MTIA through 2028; FY26 AI ~$58B, FY27 ~$115B, FY28 ~$230B; XPV platform with Apollo and Blackstone, first $35B tranche closed June 2026 for Anthropic 1 GW; residual value guarantees; Q4 capex ~$1.4B; $59.6B gross debt\"}, {\"url\": \"https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom/\", \"source_type\": \"secondary\", \"supports\": \"Headline only (Dec 2025; not read in full): Anthropic placed a ~$21B order for Google TPUs via Broadcom\"}, {\"url\": \"https://www.thestar.com.my/news/world/2026/09/03/broadcom-q3-revenue-jumps-86-pct-on-strong-ai-demand\", \"source_type\": \"secondary\", \"supports\": \"Dating of the Q3 FY26 release (Sept 3, 2026 coverage; not read in full)\"}]",
   "track": "chips",
   "legal_name": "Broadcom",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "nvda",
@@ -155,9 +177,9 @@
   "fcf_definition_note": "Release: 'Free cash flow is calculated as GAAP net cash provided by operating activities less both purchases related to property and equipment and intangible assets and principal payments on property and equipment and intangible assets.' Q3: 48,253 - 4,422 - 54 = 43,777; nine months 113,672.",
   "finance_lease_note": "Principal payments on property and equipment and intangible assets were $54M in Q3 ($147M nine months). CFO commentary: data center leases not yet commenced $74B (up from $25B at Q2 FY27, when ~$20B was for third parties) with terms up to twenty years, commencement expected between Q4 FY2027 and FY2033, plus cloud service agreements $28B; combined $102B vs $74B a quarter earlier. No 'capex including finance leases' figure is given.",
   "capex_guidance": "None given. Q4 FY27 outlook (CFO commentary, includes an additional week): 'Revenue is expected to be $130.0 billion, plus or minus 3%'; 'NVIDIA is not assuming any Data Center compute revenue from China in its outlook'; 'GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%' (down from 74.8%/74.9% in Q3); 'GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion'; FY27 tax rate 16-18%. Call (Kress, per third-party transcript, secondary): about 75% revenue growth in fiscal 2028.",
-  "concentration": "Not in the release or CFO commentary (the Q3 10-Q, due within weeks, will carry direct-customer percentages; Q2 was one direct customer 16%, three at 16/15/13% for the half). CFO commentary: Data Center $107.6B of which hyperscale $60.1B (56%) and AI clouds, industrial & enterprise $47.5B; Hopper shipments to China $2.4B in Q3 and 'we are no longer shipping licensed Hopper Data Center products to China' (call); Q4 outlook assumes no China data center compute revenue. Call (secondary transcript): frontier labs ~15% of data center revenue this year. Accounts receivable $81.0B, DSO 64 days (60 at Q2), 'driven by shipment linearity from our Rubin launch' and extended payment terms on large multi-quarter agreements with certain investment-grade customers.",
-  "highlights": "Revenue of $115.8B (+103%) and net income of $65.3B were matched by $48.3B of operating cash flow (74% conversion, better than Q2's 40%), but receivables grew another $18.1B in the quarter to $81.0B (DSO 64 days vs 60) and inventories rose $8.1B to $39.7B, so $26B of the quarter's earnings sit in working capital that Nvidia is extending to customers and holding for Rubin. Capex was $4.4B and company-defined FCF $43.8B, against which Nvidia spent $22.1B on buybacks, $6.0B on dividends, $15.7B buying equity securities and $2.7B on acquisitions, i.e. ~$46.5B of discretionary outflows on $48.3B of CFO, with no new debt this quarter (debt stays at $32.4B after $1.0B repaid). Non-marketable securities reached $65.5B (from $51.2B at Q2 and $22.3B at year-end), nine-month equity-security purchases are $58.1B (47% of nine-month CFO), equity-security gains are $25.5B of nine-month pre-tax income, and Q3 included a $1.8B impairment on an unnamed non-marketable holding; equity investment commitments fell to $20B from $25B. Off balance sheet the exposures jumped again: supply commitments $390B (from $279B; 'primarily related to the multi-year procurement of memory supply'), data center leases not commenced $74B plus cloud agreements $28B ($102B vs $74B), neocloud commitments $32B that 'take effect only if the neoclouds secure financing' (formerly 'AI cloud agreements', $36B at Q2), and total maximum gross guarantee exposure of $118.0B: $105.0B SB Energy credit support for the PORTS-Pike campus leased to OpenAI (phase by phase, first in FY2029, nothing paid), $9.5B of 'power and systems credit support guarantees' (a new category since Q2's $108.5B table) and $3.5B of neocloud land/power/shell guarantees. Supply commitments alone are now 3.4x quarterly revenue. Governance: Kress presented as interim CEO and CFO; Chair Harvey Jones said the board 'does not intend to reinstate Jensen as CEO', has retained Heidrick & Struggles, and would not take questions on 'the circumstances of Jensen's resignation and the ongoing investigation' by an independent board committee; the Hugging Face acquisition is pending.",
-  "watch": "Dec 3 2026 (Senate Banking hearing, ~4 hours; CBS live coverage, secondary): Huang said 'I do believe that computers are being smuggled with our chips in it' via 'leakages' downstream of direct customers; Nvidia put Megaspeed on its no-ship list; he denied Trump 'got no deal' for his reinstatement; Sen. Scott asked for a full accounting of chip sales to Singapore, Thailand and other Southeast Asian countries, which Huang agreed to provide; the committee authorized a subpoena for Commerce Secretary Lutnick (hearing Dec 17) and will decide on board subpoenas 'in the next few weeks'; Warren is expected to chair from January. Huang testified behind closed doors to two House committees on Dec 1. Q3 FY27 10-Q still not on EDGAR as of Dec 3 (CIK 0001045810: Form 3 on Dec 2, Form 4/8-K Nov 23 are the latest), so concentration, investee and OpenAI-related detail remain carried from Q2; the 40-day deadline for the Oct 25 quarter falls on Dec 4. | Nov 22-23 2026 (8-K Item 5.02 and Ex. 99.1, primary): the Board reinstated Jensen Huang as President, CEO and director effective Nov 22; Colette Kress continues as EVP and CFO; the independent-director committee's investigation into reported foreign-intelligence targeting of Huang continues; a new National Security and Export Control Committee of independent directors will oversee trade compliance; a Chief Compliance Officer search is under way; the Board said it received input from senior U.S. government levels and found no national-security risk in the reinstatement. Shares rose ~31% on Nov 23 (secondary). Nov 24 (NY Post interview, secondary): Trump said a government stake in Nvidia is 'probably not too late' - no proposal, no Nvidia response. Huang is reported to appear before House Foreign Affairs (Dec 1, closed) and Senate Banking (Dec 3) (secondary). Nov 19 2026 BIS interim final rule 'Addressing Remote Access to Advanced Semiconductors' (primary): licenses required for advanced chips to Indonesia, Malaysia, Singapore, Thailand and Brazil with TPP counted across linked data centers, due diligence on D:5-headquartered customers, AI Diffusion Rule rescinded; Bloomberg (secondary) reports ~$7.8B of Asian data-center loans paused or under review; WSJ (Nov 26-27, secondary, not read) reports Nvidia told Dell and Super Micro to pause server shipments to four Southeast Asian countries. No Q3 FY27 10-Q filed as of Nov 26 2026 (EDGAR submissions checked). | Q3 FY27 10-Q (due within weeks): direct-customer and AR concentration percentages, the non-marketable securities roll-forward (which investees account for the +$14.4B in the quarter and the $1.8B impairment), the guarantee table and the new $9.5B 'power and systems credit support' counterparties, named neocloud commitments, whether the $10B Anthropic Class N placement has funded. Q4 FY27 report (late Feb 2027 expected; date not announced): gross margin landing in the 71-72% guide, DSO direction, whether supply commitments keep compounding past $390B, equity-securities marks on SpaceX and Intel, any definitive agreements under the $500B capital-partner MOUs, CEO appointment and the independent committee's findings.",
+  "concentration": "Q3 FY27 10-Q (filed Dec 9 2026, read Dec 9; primary): three direct customers were 14%, 11% and 11% of Q3 revenue (four at 13%, 12%, 12% and 11% for the nine months), all primarily Compute & Networking; two direct customers were 18% and 17% of accounts receivable at Oct 25 (three at 25%, 18%, 13% at Jan 25). Customers are not named. Direct customers include AIBs, distributors, ODMs, OEMs, CSPs, frontier labs and system integrators; indirect customers include CSPs, neoclouds, frontier labs, enterprises and public sector. Revenue from customers headquartered outside the US was 37% of Q3; US-headquartered $72,899M, Taiwan $30,295M, China incl. Hong Kong $11,050M.",
+  "highlights": "Q3 FY27 10-Q (signed Dec 9 2026 after a Form 12b-25 late-filing notice on Dec 4; primary): the commitments note puts total future purchase and other commitments at $518B - supply and capacity $390B ($203B due within twelve months, 'primarily memory and manufacturing facilities'), data-center leases not commenced $74B (commencing Q4 FY27 to FY33, terms up to twenty years), cloud service agreements $28B, neocloud cloud service agreements $32B 'subject to contingencies', equity investment commitments $20B, prepaid supplier assets $8B. Guarantees: maximum exposure $118.0B ($105.0B SB Energy credit support covering ~4.25 GW of leases to a customer affiliated with OpenAI at the PORTS campus, with an option on ~3.8 GW more; $9.5B power and systems credit support; $3.5B neocloud land, power and shell, against which partners placed $712M in escrow); 'To date, we have not made any payments related to our guarantees'; Nvidia has 'agreed to purchase neocloud capacity if neoclouds cannot sell it to third parties'. Nine-month cash flow: operating $122,675M, PP&E and intangibles $8,856M, purchases of equity securities $58,100M, debt proceeds $24,896M, buybacks $61,166M, dividends $12,316M. Non-marketable securities $65,528M at Oct 25 (equity-method stakes of $3.9B in 'infrastructure financiers'; net additions $15,431M in Q3, $46,436M in nine months; MD&A cites equity investments of $114B and $11B of new investments purchased or committed between quarter-end and Dec 7); 'In November 2026, one of our non-marketable equity securities had an estimated unrealized gain of $12.7 billion' (investee unnamed). No investee is named anywhere in the filing: OpenAI appears only in the PORTS guarantee language ('If OpenAI does not perform its obligations or becomes subject to an insolvency event'); Anthropic and xAI do not appear. Governance: the board's independent investigation identified material weaknesses in the control environment and in escalation of information; SEC, DOJ, Commerce and state investigations are open; Nvidia 'continue[s] to review certain Taiwan deliveries of controlled products involving one customer' with fines that 'could be material'; Poolside license $6.6B (Aug 2026; $4.0B payable through Nov 2027); Hugging Face ~$11.9B pending; buybacks $22.2B in Q3 with $227.3B authorization remaining; Huang testifies to the House Intelligence Committee Dec 10. | Revenue of $115.8B (+103%) and net income of $65.3B were matched by $48.3B of operating cash flow (74% conversion, better than Q2's 40%), but receivables grew another $18.1B in the quarter to $81.0B (DSO 64 days vs 60) and inventories rose $8.1B to $39.7B, so $26B of the quarter's earnings sit in working capital that Nvidia is extending to customers and holding for Rubin. Capex was $4.4B and company-defined FCF $43.8B, against which Nvidia spent $22.1B on buybacks, $6.0B on dividends, $15.7B buying equity securities and $2.7B on acquisitions, i.e. ~$46.5B of discretionary outflows on $48.3B of CFO, with no new debt this quarter (debt stays at $32.4B after $1.0B repaid). Non-marketable securities reached $65.5B (from $51.2B at Q2 and $22.3B at year-end), nine-month equity-security purchases are $58.1B (47% of nine-month CFO), equity-security gains are $25.5B of nine-month pre-tax income, and Q3 included a $1.8B impairment on an unnamed non-marketable holding; equity investment commitments fell to $20B from $25B. Off balance sheet the exposures jumped again: supply commitments $390B (from $279B; 'primarily related to the multi-year procurement of memory supply'), data center leases not commenced $74B plus cloud agreements $28B ($102B vs $74B), neocloud commitments $32B that 'take effect only if the neoclouds secure financing' (formerly 'AI cloud agreements', $36B at Q2), and total maximum gross guarantee exposure of $118.0B: $105.0B SB Energy credit support for the PORTS-Pike campus leased to OpenAI (phase by phase, first in FY2029, nothing paid), $9.5B of 'power and systems credit support guarantees' (a new category since Q2's $108.5B table) and $3.5B of neocloud land/power/shell guarantees. Supply commitments alone are now 3.4x quarterly revenue. Governance: Kress presented as interim CEO and CFO; Chair Harvey Jones said the board 'does not intend to reinstate Jensen as CEO', has retained Heidrick & Struggles, and would not take questions on 'the circumstances of Jensen's resignation and the ongoing investigation' by an independent board committee; the Hugging Face acquisition is pending.",
+  "watch": "Q3 FY27 10-Q now read (Dec 9). Still open: which investee carried the $12.7B November unrealized gain (the filing does not say); the identity of the Taiwan-delivery customer; the Groq payment terms; whether the $32B of neocloud agreements' contingencies are capacity-delivery conditions. | Dec 3 2026 (Senate Banking hearing, ~4 hours; CBS live coverage, secondary): Huang said 'I do believe that computers are being smuggled with our chips in it' via 'leakages' downstream of direct customers; Nvidia put Megaspeed on its no-ship list; he denied Trump 'got no deal' for his reinstatement; Sen. Scott asked for a full accounting of chip sales to Singapore, Thailand and other Southeast Asian countries, which Huang agreed to provide; the committee authorized a subpoena for Commerce Secretary Lutnick (hearing Dec 17) and will decide on board subpoenas 'in the next few weeks'; Warren is expected to chair from January. Huang testified behind closed doors to two House committees on Dec 1. Q3 FY27 10-Q still not on EDGAR as of Dec 3 (CIK 0001045810: Form 3 on Dec 2, Form 4/8-K Nov 23 are the latest), so concentration, investee and OpenAI-related detail remain carried from Q2; the 40-day deadline for the Oct 25 quarter falls on Dec 4. | Nov 22-23 2026 (8-K Item 5.02 and Ex. 99.1, primary): the Board reinstated Jensen Huang as President, CEO and director effective Nov 22; Colette Kress continues as EVP and CFO; the independent-director committee's investigation into reported foreign-intelligence targeting of Huang continues; a new National Security and Export Control Committee of independent directors will oversee trade compliance; a Chief Compliance Officer search is under way; the Board said it received input from senior U.S. government levels and found no national-security risk in the reinstatement. Shares rose ~31% on Nov 23 (secondary). Nov 24 (NY Post interview, secondary): Trump said a government stake in Nvidia is 'probably not too late' - no proposal, no Nvidia response. Huang is reported to appear before House Foreign Affairs (Dec 1, closed) and Senate Banking (Dec 3) (secondary). Nov 19 2026 BIS interim final rule 'Addressing Remote Access to Advanced Semiconductors' (primary): licenses required for advanced chips to Indonesia, Malaysia, Singapore, Thailand and Brazil with TPP counted across linked data centers, due diligence on D:5-headquartered customers, AI Diffusion Rule rescinded; Bloomberg (secondary) reports ~$7.8B of Asian data-center loans paused or under review; WSJ (Nov 26-27, secondary, not read) reports Nvidia told Dell and Super Micro to pause server shipments to four Southeast Asian countries. No Q3 FY27 10-Q filed as of Nov 26 2026 (EDGAR submissions checked). | Q3 FY27 10-Q (due within weeks): direct-customer and AR concentration percentages, the non-marketable securities roll-forward (which investees account for the +$14.4B in the quarter and the $1.8B impairment), the guarantee table and the new $9.5B 'power and systems credit support' counterparties, named neocloud commitments, whether the $10B Anthropic Class N placement has funded. Q4 FY27 report (late Feb 2027 expected; date not announced): gross margin landing in the 71-72% guide, DSO direction, whether supply commitments keep compounding past $390B, equity-securities marks on SpaceX and Intel, any definitive agreements under the $500B capital-partner MOUs, CEO appointment and the independent committee's findings.",
   "pv_last_valuation_usd_m": null,
   "pv_last_round_date": null,
   "pv_last_round_size_usd_m": null,
@@ -166,12 +188,32 @@
   "pv_compute_commitments_usd_m": null,
   "pv_notes": null,
   "confidence": "high",
-  "confidence_note": "Q3 FY27 press release (8-K Ex. 99.1, q3fy27pr.htm) and CFO commentary (q3fy27cfocommentary.htm) read directly from sec.gov: income statement, full condensed cash flow statement (quarter and nine months), balance sheet, FCF, Q4 outlook, supply/lease/cloud/neocloud/equity commitments, guarantee table, AR/DSO, inventory, China, capital return. Call quotes (Jones on the CEO search and investigation; Kress on 75% FY28 growth, frontier-lab share, neocloud guarantee timing) are from third-party transcripts (Nasdaq/Motley Fool; secondary) and are not used for any figure except the ~15% frontier-lab share and the FY28 growth remark, both tagged secondary. Q3 10-Q not yet filed; concentration percentages and investee detail therefore carry forward from Q2. Nov 23 2026 8-K (Huang reinstatement) read directly on sec.gov. Q3 FY27 10-Q still not filed as of Nov 26 2026.",
-  "source_primary_url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm",
-  "sources_json": "[{\"url\": \"https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/\", \"source_type\": \"secondary\", \"supports\": \"Dec 3 2026 Senate Banking hearing: smuggling admission, Megaspeed, Southeast Asia sales accounting, Lutnick subpoena, board subpoena decision pending\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 press release (8-K Ex. 99.1, Nov 17 2026): revenue 115,844 (+103%); Data Center $107.6B; gross margin 74.8%; operating income 77,520; net income 65,287; cash flow statement Q3 and 9M (CFO 48,253/122,675; PP&E 4,422/8,856; equity securities purchases 15,696/58,100; acquisitions 2,718/3,031; buybacks 22,122/61,166; dividends 6,026/12,316; debt repaid 1,000; FCF 43,777/113,672 and definition); balance sheet (cash 29,089; marketable debt 24,423; marketable equity 44,219; non-marketable 65,528; AR 81,033; inventories 39,724; debt 32,371); Q4 outlook $130.0B +/-3%, GM 71-72%; $150B buyback increase, $227.3B remaining; Hugging Face acquisition pending; independent committee investigation referenced; Kress interim CEO\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27cfocommentary.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 CFO commentary (8-K exhibit): supply commitments $390B (from $279B, memory procurement); data center leases not commenced $74B + cloud service agreements $28B = $102B (from $74B); neocloud commitments $32B by year (FY28 6, FY29 7, FY30 6, FY31 5, 2032+ 8), effective only if neoclouds secure financing; equity investment commitments $20B ($5B remainder of FY27); guarantees table $118.0B = $3.5B neocloud land/power/shell + $105.0B SB Energy credit support (PORTS-Pike Technology Campus, Ohio, ~4.25 GW, nine buildings, 20-year leases to OpenAI, phase by phase, first FY2029, no payments to date) + $9.5B power and systems credit support; AR $81.0B, DSO 64 vs 60, extended payment terms to IG customers; inventory $39.7B; Q3 equity gains $1.8B = $2.8B public gains less $1.0B net loss on non-marketable incl. $1.8B impairment; hyperscale $60.1B / AI clouds, industrial & enterprise $47.5B; China Hopper $2.4B; Q4 outlook\"}, {\"url\": \"https://www.nasdaq.com/articles/nvidia-nvda-q3-2027-earnings-call-transcript\", \"source_type\": \"secondary\", \"supports\": \"Third-party transcript of the Nov 17 2026 call: Jones (Chair) on no reinstatement of Huang, Heidrick & Struggles search, no questions on the investigation; Kress on ~75% FY28 growth, frontier labs ~15% of data center revenue, Rubin ~$20B first-quarter revenue, neocloud guarantees start when financing secured ('Did we change anything? No'), no longer shipping licensed Hopper to China\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000073/q2fy27pr.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 FY27 press release (8-K Ex. 99.1): revenue, Data Center revenue, GAAP operating/net income, cash flow statement (CFO 24,077; PP&E 2,677; FCF 21,341; equity securities purchases 15,822; Groq payment 2,944; buybacks 19,732; dividends 6,047; investing -8,695; financing -6,176), balance sheet (cash 22,443; marketable debt 34,143; marketable equity 42,783; non-marketable 51,157; debt 33,366), Q3 outlook, $99.0B remaining buyback authorization, $500B capital-partner MOUs with Apollo/BlackRock/Blackstone/Brookfield/Goldman/KKR\"}, {\"url\": \"https://www.opencapital.sh/filings/0001045810-26-000075.md\", \"source_type\": \"primary\", \"supports\": \"Text mirror of Nvidia 10-Q for quarter ended 2026-07-26: six-month cash flow; non-marketable equity roll-forward (22,251 -> 47,898; net additions 31,005); equity-method 3.3B; total equity investments ~99B; $25B equity investment commitments (18B in rest of FY27); customer concentration (16%/15%/13%; AR 22/14/13/11/10%); commitments (supply & capacity 279B vs 119B; cloud 29B; AI cloud 36B; DC leases 25B; total 366B; additional 56B); SB Energy guarantees capped at $105B for ~4.25 GW, first phase FY2029; Groq accrued consideration 986 (from 3,921) and 2,944 payment; $25B June 2026 senior notes; buybacks 203M shares/$39.8B; $99.3B authorization; extended payment terms affecting CFO; China revenue; lock-ups on marketable equity\"}, {\"url\": \"https://nvidianews.nvidia.com/news/nvidia-sets-conference-call-for-third-quarter-financial-results-6928873\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 (quarter ended Oct 25, 2026) results call set for Tuesday Nov 17, 2026, 2 p.m. PT; announced Oct 28, 2026\"}, {\"url\": \"https://www.webull.com/news/15572315739341824\", \"source_type\": \"secondary\", \"supports\": \"Motley Fool (Sept 2026) breakdown of Nvidia's ~$99B portfolio citing the 13F and Q2 call: OpenAI $30B, Anthropic up to $10B, SSI $5B, Intel $5B, SpaceX (from xAI), CoreWeave, Coherent $2B, Lumentum $2B pref, Marvell $2B pref; public $47.7B / non-marketable $47.9B / equity-method $3.3B; $12.9B Hugging Face acquisition announced after quarter end\"}, {\"url\": \"https://parameter.io/nvidia-nvda-reveals-massive-17b-spacex-investment-in-latest-sec-filing/\", \"source_type\": \"secondary\", \"supports\": \"13F coverage (Aug 15, 2026): SpaceX 122.8M Class A shares worth ~$21B at quarter end (from $10B Jan 2026 xAI investment; SpaceX acquired xAI Feb 2026; SpaceX public debut June 2026); Intel holding ~$30B at quarter end; CoreWeave $4.7B; Nokia $2.2B; Synopsys $2.1B; Nebius $329M\"}, {\"url\": \"https://www.investing.com/news/stock-market-news/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal-4863156\", \"source_type\": \"secondary\", \"supports\": \"Reuters (Aug 17, 2026): Nvidia $1.5B equity investment in SB Energy; guarantee of up to $105B covering a portion of OpenAI's lease and power payments and a minimum site value at the Pike County, Ohio campus (up to 8 GW; 4.25 GW initial; first 800 MW in 2028; 20-year OpenAI lease); Nvidia exclusive chip provider; Huang: up to $200B revenue from the site and $600B from OpenAI by 2030; 'not circular financing'\"}, {\"url\": \"https://www.roic.ai/news/nvidia-finalizes-30-billion-openai-investment-shifting-from-deferred-infrastructure-deal-to-direct-equity-stake-03-04-2026\", \"source_type\": \"secondary\", \"supports\": \"March 2026: Nvidia $30B direct equity investment in OpenAI replacing the Sept 2025 up-to-$100B infrastructure-linked commitment; round >$100B at $730B pre-money with SoftBank $30B, Amazon up to $50B, Microsoft, MGX; original 10 GW target 'failed to materialize as agreed' (sources unnamed)\"}, {\"url\": \"https://www.nextplatform.com/ai/2026/01/27/nvidias-2-billion-investment-in-coreweave-is-a-drop-in-a-250-billion-bucket/4092118\", \"source_type\": \"secondary\", \"supports\": \"Jan 27, 2026: Nvidia $2B for 22.94M newly issued CoreWeave Class A shares, stake ~13% worth ~$4.72B; fall-2025 $6.3B MSA expansion under which Nvidia buys any unsold CoreWeave capacity through 2032\"}, {\"url\": \"https://w.media/nvidia-licenses-groqs-tech-for-ai-inference-in-us-20-billion-deal/\", \"source_type\": \"secondary\", \"supports\": \"Headline only (not read in full): Nvidia licenses Groq's inference technology in a ~$20B deal (Dec 2025); 10-Q confirms a 'Groq, Inc. non-exclusive license agreement' with accrued purchase consideration\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 12 2026 8-K exhibit: Huang resignation effective immediately, Kress interim CEO, Jones Chair, Q3 FY27 report Nov 17 unchanged\"}, {\"url\": \"https://www.pbs.org/newshour/nation/what-we-know-after-jensen-huangs-resignation-as-nvidias-ceo\", \"source_type\": \"secondary\", \"supports\": \"AP account of the reported circumstances and the >4% share-price fall on Nov 12\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nvda-20261122.htm\", \"source_type\": \"primary\", \"supports\": \"8-K Nov 23 2026, Item 5.02: Board reinstated Jen-Hsun Huang as President, CEO and director effective Nov 22 2026; Kress continues as CFO\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm\", \"source_type\": \"primary\", \"supports\": \"Ex. 99.1 press release Nov 23 2026: reinstatement rationale, independent committee investigation continues, new National Security and Export Control Committee, CCO search, cooperation with government inquiries\"}, {\"url\": \"https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors\", \"source_type\": \"primary\", \"supports\": \"BIS interim final rule published Nov 19 2026 (doc 2026-23529): license requirements for overseas data centers serving D:5/Macau-headquartered firms; licenses for Indonesia, Malaysia, Singapore, Thailand, Brazil; AI Diffusion Rule rescinded\"}, {\"url\": \"https://247wallst.com/investing/2026/11/25/trump-floats-an-intel-style-nvidia-stake-10-would-cost-the-government-375-billion/\", \"source_type\": \"secondary\", \"supports\": \"Trump NY Post interview Nov 24 2026 ('probably not too late'); shares +31.48% to $165.05 on reinstatement day; Huang congressional appearances Dec 1 and Dec 3\"}, {\"url\": \"https://www.techtimes.com/articles/331661/20261127/asia-data-center-lenders-slow-78b-loans-after-us-chip-rule-targets-chinese-tenants.htm\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg via TechTimes: BIS rule released Nov 16, effective Nov 19; comments due Jan 18 2027; existing data centers have until Feb 17 2027 for licenses; ~$7.8B of Asian data-center loans paused/under review (Bridge $6.6B, Aolani $480M, Digital Halo $372M, GMI $300M)\"}]",
+  "confidence_note": "Dec 9 2026: Q3 FY27 10-Q (accession 0001045810-26-000101, nvda-20261025.htm) read on sec.gov in four chunks - cash flow statement (nine months), balance sheet, Notes 6, 7, 9, 10, 13, 15, 16, MD&A liquidity, risk factors, Part II. Concentration, commitments, guarantees, debt maturities and investigations are primary and high. The $11B of post-quarter investments and the $114B equity-investment figure are MD&A statements read in summary form. | Q3 FY27 press release (8-K Ex. 99.1, q3fy27pr.htm) and CFO commentary (q3fy27cfocommentary.htm) read directly from sec.gov: income statement, full condensed cash flow statement (quarter and nine months), balance sheet, FCF, Q4 outlook, supply/lease/cloud/neocloud/equity commitments, guarantee table, AR/DSO, inventory, China, capital return. Call quotes (Jones on the CEO search and investigation; Kress on 75% FY28 growth, frontier-lab share, neocloud guarantee timing) are from third-party transcripts (Nasdaq/Motley Fool; secondary) and are not used for any figure except the ~15% frontier-lab share and the FY28 growth remark, both tagged secondary. Q3 10-Q not yet filed; concentration percentages and investee detail therefore carry forward from Q2. Nov 23 2026 8-K (Huang reinstatement) read directly on sec.gov. Q3 FY27 10-Q still not filed as of Nov 26 2026.",
+  "source_primary_url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 10-Q: 9M cash flow; concentration 14/11/11% (AR 18/17%); commitments $518B total ($390B supply, $74B leases not commenced, $28B cloud, $32B neocloud, $20B equity commitments); guarantees $118.0B max, $712M escrow, no payments; debt $32,371M and maturity ladder; $25B June notes tranches; non-marketable securities $65,528M; $12.7B unrealized gain Nov 2026; Poolside $6.6B; Hugging Face $11.9B; investigations; material weaknesses; 12b-25 filed Dec 4\"}, {\"url\": \"https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/\", \"source_type\": \"secondary\", \"supports\": \"Dec 3 2026 Senate Banking hearing: smuggling admission, Megaspeed, Southeast Asia sales accounting, Lutnick subpoena, board subpoena decision pending\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 press release (8-K Ex. 99.1, Nov 17 2026): revenue 115,844 (+103%); Data Center $107.6B; gross margin 74.8%; operating income 77,520; net income 65,287; cash flow statement Q3 and 9M (CFO 48,253/122,675; PP&E 4,422/8,856; equity securities purchases 15,696/58,100; acquisitions 2,718/3,031; buybacks 22,122/61,166; dividends 6,026/12,316; debt repaid 1,000; FCF 43,777/113,672 and definition); balance sheet (cash 29,089; marketable debt 24,423; marketable equity 44,219; non-marketable 65,528; AR 81,033; inventories 39,724; debt 32,371); Q4 outlook $130.0B +/-3%, GM 71-72%; $150B buyback increase, $227.3B remaining; Hugging Face acquisition pending; independent committee investigation referenced; Kress interim CEO\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27cfocommentary.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 CFO commentary (8-K exhibit): supply commitments $390B (from $279B, memory procurement); data center leases not commenced $74B + cloud service agreements $28B = $102B (from $74B); neocloud commitments $32B by year (FY28 6, FY29 7, FY30 6, FY31 5, 2032+ 8), effective only if neoclouds secure financing; equity investment commitments $20B ($5B remainder of FY27); guarantees table $118.0B = $3.5B neocloud land/power/shell + $105.0B SB Energy credit support (PORTS-Pike Technology Campus, Ohio, ~4.25 GW, nine buildings, 20-year leases to OpenAI, phase by phase, first FY2029, no payments to date) + $9.5B power and systems credit support; AR $81.0B, DSO 64 vs 60, extended payment terms to IG customers; inventory $39.7B; Q3 equity gains $1.8B = $2.8B public gains less $1.0B net loss on non-marketable incl. $1.8B impairment; hyperscale $60.1B / AI clouds, industrial & enterprise $47.5B; China Hopper $2.4B; Q4 outlook\"}, {\"url\": \"https://www.nasdaq.com/articles/nvidia-nvda-q3-2027-earnings-call-transcript\", \"source_type\": \"secondary\", \"supports\": \"Third-party transcript of the Nov 17 2026 call: Jones (Chair) on no reinstatement of Huang, Heidrick & Struggles search, no questions on the investigation; Kress on ~75% FY28 growth, frontier labs ~15% of data center revenue, Rubin ~$20B first-quarter revenue, neocloud guarantees start when financing secured ('Did we change anything? No'), no longer shipping licensed Hopper to China\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000073/q2fy27pr.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 FY27 press release (8-K Ex. 99.1): revenue, Data Center revenue, GAAP operating/net income, cash flow statement (CFO 24,077; PP&E 2,677; FCF 21,341; equity securities purchases 15,822; Groq payment 2,944; buybacks 19,732; dividends 6,047; investing -8,695; financing -6,176), balance sheet (cash 22,443; marketable debt 34,143; marketable equity 42,783; non-marketable 51,157; debt 33,366), Q3 outlook, $99.0B remaining buyback authorization, $500B capital-partner MOUs with Apollo/BlackRock/Blackstone/Brookfield/Goldman/KKR\"}, {\"url\": \"https://www.opencapital.sh/filings/0001045810-26-000075.md\", \"source_type\": \"primary\", \"supports\": \"Text mirror of Nvidia 10-Q for quarter ended 2026-07-26: six-month cash flow; non-marketable equity roll-forward (22,251 -> 47,898; net additions 31,005); equity-method 3.3B; total equity investments ~99B; $25B equity investment commitments (18B in rest of FY27); customer concentration (16%/15%/13%; AR 22/14/13/11/10%); commitments (supply & capacity 279B vs 119B; cloud 29B; AI cloud 36B; DC leases 25B; total 366B; additional 56B); SB Energy guarantees capped at $105B for ~4.25 GW, first phase FY2029; Groq accrued consideration 986 (from 3,921) and 2,944 payment; $25B June 2026 senior notes; buybacks 203M shares/$39.8B; $99.3B authorization; extended payment terms affecting CFO; China revenue; lock-ups on marketable equity\"}, {\"url\": \"https://nvidianews.nvidia.com/news/nvidia-sets-conference-call-for-third-quarter-financial-results-6928873\", \"source_type\": \"primary\", \"supports\": \"Q3 FY27 (quarter ended Oct 25, 2026) results call set for Tuesday Nov 17, 2026, 2 p.m. PT; announced Oct 28, 2026\"}, {\"url\": \"https://www.webull.com/news/15572315739341824\", \"source_type\": \"secondary\", \"supports\": \"Motley Fool (Sept 2026) breakdown of Nvidia's ~$99B portfolio citing the 13F and Q2 call: OpenAI $30B, Anthropic up to $10B, SSI $5B, Intel $5B, SpaceX (from xAI), CoreWeave, Coherent $2B, Lumentum $2B pref, Marvell $2B pref; public $47.7B / non-marketable $47.9B / equity-method $3.3B; $12.9B Hugging Face acquisition announced after quarter end\"}, {\"url\": \"https://parameter.io/nvidia-nvda-reveals-massive-17b-spacex-investment-in-latest-sec-filing/\", \"source_type\": \"secondary\", \"supports\": \"13F coverage (Aug 15, 2026): SpaceX 122.8M Class A shares worth ~$21B at quarter end (from $10B Jan 2026 xAI investment; SpaceX acquired xAI Feb 2026; SpaceX public debut June 2026); Intel holding ~$30B at quarter end; CoreWeave $4.7B; Nokia $2.2B; Synopsys $2.1B; Nebius $329M\"}, {\"url\": \"https://www.investing.com/news/stock-market-news/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal-4863156\", \"source_type\": \"secondary\", \"supports\": \"Reuters (Aug 17, 2026): Nvidia $1.5B equity investment in SB Energy; guarantee of up to $105B covering a portion of OpenAI's lease and power payments and a minimum site value at the Pike County, Ohio campus (up to 8 GW; 4.25 GW initial; first 800 MW in 2028; 20-year OpenAI lease); Nvidia exclusive chip provider; Huang: up to $200B revenue from the site and $600B from OpenAI by 2030; 'not circular financing'\"}, {\"url\": \"https://www.roic.ai/news/nvidia-finalizes-30-billion-openai-investment-shifting-from-deferred-infrastructure-deal-to-direct-equity-stake-03-04-2026\", \"source_type\": \"secondary\", \"supports\": \"March 2026: Nvidia $30B direct equity investment in OpenAI replacing the Sept 2025 up-to-$100B infrastructure-linked commitment; round >$100B at $730B pre-money with SoftBank $30B, Amazon up to $50B, Microsoft, MGX; original 10 GW target 'failed to materialize as agreed' (sources unnamed)\"}, {\"url\": \"https://www.nextplatform.com/ai/2026/01/27/nvidias-2-billion-investment-in-coreweave-is-a-drop-in-a-250-billion-bucket/4092118\", \"source_type\": \"secondary\", \"supports\": \"Jan 27, 2026: Nvidia $2B for 22.94M newly issued CoreWeave Class A shares, stake ~13% worth ~$4.72B; fall-2025 $6.3B MSA expansion under which Nvidia buys any unsold CoreWeave capacity through 2032\"}, {\"url\": \"https://w.media/nvidia-licenses-groqs-tech-for-ai-inference-in-us-20-billion-deal/\", \"source_type\": \"secondary\", \"supports\": \"Headline only (not read in full): Nvidia licenses Groq's inference technology in a ~$20B deal (Dec 2025); 10-Q confirms a 'Groq, Inc. non-exclusive license agreement' with accrued purchase consideration\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 12 2026 8-K exhibit: Huang resignation effective immediately, Kress interim CEO, Jones Chair, Q3 FY27 report Nov 17 unchanged\"}, {\"url\": \"https://www.pbs.org/newshour/nation/what-we-know-after-jensen-huangs-resignation-as-nvidias-ceo\", \"source_type\": \"secondary\", \"supports\": \"AP account of the reported circumstances and the >4% share-price fall on Nov 12\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nvda-20261122.htm\", \"source_type\": \"primary\", \"supports\": \"8-K Nov 23 2026, Item 5.02: Board reinstated Jen-Hsun Huang as President, CEO and director effective Nov 22 2026; Kress continues as CFO\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm\", \"source_type\": \"primary\", \"supports\": \"Ex. 99.1 press release Nov 23 2026: reinstatement rationale, independent committee investigation continues, new National Security and Export Control Committee, CCO search, cooperation with government inquiries\"}, {\"url\": \"https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors\", \"source_type\": \"primary\", \"supports\": \"BIS interim final rule published Nov 19 2026 (doc 2026-23529): license requirements for overseas data centers serving D:5/Macau-headquartered firms; licenses for Indonesia, Malaysia, Singapore, Thailand, Brazil; AI Diffusion Rule rescinded\"}, {\"url\": \"https://247wallst.com/investing/2026/11/25/trump-floats-an-intel-style-nvidia-stake-10-would-cost-the-government-375-billion/\", \"source_type\": \"secondary\", \"supports\": \"Trump NY Post interview Nov 24 2026 ('probably not too late'); shares +31.48% to $165.05 on reinstatement day; Huang congressional appearances Dec 1 and Dec 3\"}, {\"url\": \"https://www.techtimes.com/articles/331661/20261127/asia-data-center-lenders-slow-78b-loans-after-us-chip-rule-targets-chinese-tenants.htm\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg via TechTimes: BIS rule released Nov 16, effective Nov 19; comments due Jan 18 2027; existing data centers have until Feb 17 2027 for licenses; ~$7.8B of Asian data-center loans paused/under review (Bridge $6.6B, Aolani $480M, Digital Halo $372M, GMI $300M)\"}]",
   "track": "chips",
   "legal_name": "Nvidia",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": 32371.0,
+  "debt_floating_usd_m": 0.0,
+  "floating_share_pct": 0.0,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": {
+   "within_1y": 0,
+   "1_to_5y": 15000,
+   "5_to_10y": 7500,
+   "after_10y": 10000
+  },
+  "undrawn_facilities_usd_m": 25000.0,
+  "rate_hedges_note": "10-Q: all debt is fixed-rate senior unsecured notes (June 2026 tranches 4.25%-5.625%; earlier notes); 3.20% notes due 2026 repaid in Q3; $25.0B commercial paper program with nothing outstanding; fair value of debt $29.4B.",
+  "rate_sensitivity_100bp_usd_m": 0.0,
+  "risks": [
+   "counterparty",
+   "policy",
+   "valuation"
+  ]
  },
  {
   "id": "tsm",
@@ -229,7 +271,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm\", \"source_type\": \"primary\", \"supports\": \"3Q26 earnings release (6-K): revenue NT$1,494.24B / US$46.72B, growth rates, gross/operating/net margins, net income NT$763.06B, EPS, node mix, 4Q26 guidance (US$52.3-54.3B), board-approval footnote\"}, {\"url\": \"https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/f83780000ddc0c3b48e57a87eab6814c4ab35058/3Q26%20ManagementReport.pdf\", \"source_type\": \"primary\", \"supports\": \"3Q26 Management Report: CFO NT$919.77B, capex NT$443.21B (US$13.84B), FCF NT$476.56B, dividends paid NT$155.59B, cash & marketable securities NT$4,016.98B, interest-bearing debt NT$1,031.58B, capex YTD US$40.64B, platform/geography/node mix, days of inventory\"}, {\"url\": \"https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf\", \"source_type\": \"primary\", \"supports\": \"3Q26 call transcript: 2026 capex reiterated US$60-64B; 2027 capex not yet given; 2026-2028 capex 'even more significantly higher'; full-year 2026 growth ~44%; Arizona fab 2 volume production 3Q27; Texas site; overseas margin dilution ~2 pts 2026; AI accelerator CAGR 'probably will be higher' than high-50s%\"}, {\"url\": \"https://investor.tsmc.com/english/quarterly-results/2026/q3\", \"source_type\": \"primary\", \"supports\": \"Index of 3Q26 documents and guidance-vs-actual table (3Q26 actual US$46.72B vs guidance US$44.6-45.8B)\"}, {\"url\": \"https://focustaiwan.tw/business/202610150018\", \"source_type\": \"secondary\", \"supports\": \"Dating of the 3Q26 release (Oct 15, 2026 coverage; not read in full)\"}, {\"url\": \"https://commercialsearch.com/news/tsmc-advances-165b-investment-plan-with-new-capital-injection\", \"source_type\": \"secondary\", \"supports\": \"Headline only (not read in full): TSMC's US$165B Arizona investment plan advancing with new capital injection\"}]",
   "track": "chips",
   "legal_name": "TSMC",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "googl",
@@ -287,7 +340,18 @@
   "sources_json": "[{\"url\": \"https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue $127,577M, OI $40,576M, NI $26,468M, EPS $2.12, Cloud $30,709M/+103%/OI $11,121M, OI&E $(8,221)M, loss on equity securities $(8,664)M, CFO $42,290M, capex $51,355M, FCF $(9,065)M, TTM FCF $19,747M, buybacks 0, dividends $2,936M, debt issued $28,996M, repaid $3,626M, investing $(71,349)M, financing $29,437M, cash+MS $265,098M, non-marketable securities $135,230M, LT debt $125,102M, total assets $1,003,312M, PP&E $372,827M, depreciation $8,369M, headcount 204,757, TPU systems sales statement\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm\", \"source_type\": \"primary\", \"supports\": \"Same release as 8-K Ex. 99.1 (sec.gov copy not readable this session)\"}, {\"url\": \"https://wdez.com/?p=970621\", \"source_type\": \"secondary\", \"supports\": \"Reuters Jul 22 2026: 2026 capex raised to $195-205B from $180-190B; 'another significant increase' in 2027 (reporter paraphrase of Ashkenazi); Q2 2026 FCF -$5.9B first negative quarter; TPU direct sales revenue began Q2; Ashkenazi: 'The demand still outpaces that investment.'\"}, {\"url\": \"https://www.xtb.com/en/market-analysis/alphabet-disappoints-wall-street-despite-record-results-shares-plunge-over-8-and-test-300\", \"source_type\": \"secondary\", \"supports\": \"Q3 2026: capex $51.4B +114%, FCF -$9.1B, ~$28.7B bonds, $8.7B equity loss not attributed by company, shares -8% after hours, implied Q4 capex $63-73B\"}, {\"url\": \"https://aiweekly.co/alerts/alphabet-posts-1276b-q3-with-google-cloud-up-103-to-307b-as-2027-capex-set-to\", \"source_type\": \"secondary\", \"supports\": \"Claim that Alphabet 'signaled 2027 capex will top $300B' (unattributed; low confidence)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm\", \"source_type\": \"primary\", \"supports\": \"8-K Nov 24 2026: closed C$6B Canadian-dollar senior notes, four tranches (4.100% 2029 C$2.0B; 4.800% 2034 C$1.25B; 5.325% 2038 C$1.5B; 6.000% 2066 C$1.25B)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1652044/000119312526470750/d115240d424b2.htm\", \"source_type\": \"primary\", \"supports\": \"424B2 (Nov 19 2026): net proceeds ~C$5.97B; general corporate purposes incl. possible debt repayment; RBC/Scotiabank/TD joint books; leases not yet commenced $130.5B at Sept 30 2026; Google LLC ~$3.7B finance lease obligations, no long-term debt\"}]",
   "track": "hyperscalers",
   "legal_name": "Alphabet",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "amzn",
@@ -345,7 +409,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: net sales $201,944M +12%, OI $28,076M, NI $20,685M, AWS $45,984M +39%/OI $17,773M, CFO Q3 $42,422M/TTM $168,300M, capex Q3 $77,259M/TTM $215,192M, incentives $1,381M/$4,535M, TTM FCF $(42,357)M, finance leases acquired $1,472M/$4,543M, LT debt proceeds $48,102M/$130,027M, repayments $7M/$4,021M, ST debt $5,307M/$(3,927)M, financing $48,935M, investing $(113,642)M, cash $55,783M, MS $58,443M, LT debt $173,125M, lease liabilities $98,824M, total assets $1,243,390M, OI&E $(703)M, Q3 2025 Anthropic gains $9.5B, Q4 guide $240-247B / $28.5-33.5B, 2026 capex ~$220B, AWS agreements with Meta/NVIDIA/OpenAI/Salesforce\"}, {\"url\": \"https://www.boerse-express.com/news/articles/amazon-aktie-aws-backlog-steigt-auf-496-milliarden-dollar-934327\", \"source_type\": \"secondary\", \"supports\": \"Q2 2026 (Aug 1 2026): AWS backlog $496B (from $364B), Q2 net income $62.6B incl. $53.4B non-operating Anthropic gain, 2026 capex raised $200B->$220B, TTM FCF -$7.6B vs +$18.2B, Jassy: most 2027 capacity and parts of 2028 reserved\"}, {\"url\": \"https://startupmap.iamsterdam.com/news/feed/amazon-s-aws-backlog-hits-496b-as-demand-outstrips-capacity-through-2027\", \"source_type\": \"secondary\", \"supports\": \"AWS backlog $496B ~3 years of revenue; $220B 2026 capex; Jassy: cannot meet demand in 2026 or 2027\"}]",
   "track": "hyperscalers",
   "legal_name": "Amazon",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "meta",
@@ -403,7 +478,18 @@
   "sources_json": "[{\"url\": \"https://finance.yahoo.com/technology/ai/articles/meta-nears-ai-chip-deals-194825234.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg (Dec 2 2026): Meta near two TPU deals (Crux AI ~375 MW five-year lease; Google Cloud), each tens of billions; Crux loan $22B to $29B request; Blackstone $5B equity\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000119312526431040/d94886d424b5.htm\", \"source_type\": \"primary\", \"supports\": \"Oct 26 2026 424B5: forward-sale common offering and mandatory convertible preferred; Nvidia/AMD/Broadcom non-binding interest up to $5.0B\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000119312526458525/d177728d8k.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 12 2026 8-K: EUR 9.0B six-tranche euro notes\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue $64,601M +26%, costs $51,613M incl. $9,890M legal charge, OI $12,988M, NI $9,860M, EPS $3.83, capex incl. finance leases $34.91B (PP&E $33,942M + finance leases $964M), FCF $(2,120)M and definition, CFO $32,786M (9M $96,873M), investing $(30,978)M, financing $(6,733)M, buybacks 0, dividends $1,361M, debt proceeds 9M $24,910M, cash+MS $82,449M, LT debt $80,922M, total assets $478,836M, 2026 capex $135-145B, expenses $175-179B, Q4 revenue $73-76B, RL loss $(4,129)M, headcount 66,775, 'proceeds from data center venture distribution' $1,037M\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 10-Q notes: $25.00B senior notes May 2026 (six series), notes outstanding $84,000M face, current LT debt $2,747M, contractual commitments $454.52B ($45.85B 2026 / $121.41B 2027), contingent cloud capacity obligations up to $14.72B over 5 years, restricted cash $10.80B escrow (2028-2030), leases not yet commenced ~$355.73B (2026-2036, up to 30 years), Louisiana Venture (Oct 2025) and Texas Venture (Jul 2026) 20% each equity method not consolidated, Texas contribution $2.26B / distribution $1.04B, max RVG $41,493M no liability recorded, max exposure $68,404M, non-marketable equity investments $32,624M, finance lease ROU $11,704M\"}, {\"url\": \"https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/\", \"source_type\": \"primary\", \"supports\": \"Hyperion JV Oct 21 2025: Blue Owl funds 80% / Meta 20%, ~$27B development cost, Blue Owl ~$7B cash contribution, Meta ~$3B one-time distribution, Meta contributed land/CIP held-for-sale assets, operating leases with four-year initial term plus options, residual value guarantee for first 16 years, debt sold to PIMCO and other bond investors, Morgan Stanley sole bookrunner, Richland Parish LA\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/meta-signs-21bn-ai-infrastructure-contract-with-coreweave/\", \"source_type\": \"secondary\", \"supports\": \"Apr 9 2026: Meta-CoreWeave ~$21B contract through Dec 2032 (Vera Rubin), builds on $14.2B Sept 2025 deal through Dec 2031; Bloomberg: $14.2B contract increased by $5B in late March 2026; Meta-Nebius March 2026 agreement up to $27B\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm\", \"source_type\": \"primary\", \"supports\": \"8-K filed Nov 23 2026 (Item 8.01): no Class C issuance pending Delaware litigation (trial Apr 19 2027); Zuckerberg waiver of Founder Alignment Agreement dividend timing, lapsing by June 30 2027; ATM program not to launch until Class C trades\"}]",
   "track": "hyperscalers",
   "legal_name": "Meta Platforms",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "msft",
@@ -461,7 +547,18 @@
   "sources_json": "[{\"url\": \"https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/microsoft-prices-25-bln-senior-unsecured-notes-offering\", \"source_type\": \"secondary\", \"supports\": \"$25B ten-tranche senior notes priced Oct 30 2026\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/0001193125-26-436122.txt\", \"source_type\": \"primary\", \"supports\": \"8-K Ex. 99.1 Q1 FY27 press release (complete submission text): income statement, cash flow statement (CFO 58,000; PP&E 39,367; investing -41,965; financing -16,640; debt repaid 4,850; buybacks 4,379; dividends 6,757; stock issued 598), balance sheet (cash+ST inv 64,509; current LTD 4,391; LTD 31,090), commercial RPO $677B +73%, $10.2B returned to shareholders, OpenAI +$207M/+$0.03\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm\", \"source_type\": \"primary\", \"supports\": \"Same exhibit; still not fetchable (client error) this session \\u2014 listed for the record\"}, {\"url\": \"https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast\", \"source_type\": \"primary\", \"supports\": \"Microsoft IR copy of the release: segment/business highlights, non-GAAP EPS $4.89, OpenAI impact paragraph, $10.2B shareholder returns, Azure +48%, Microsoft Cloud $63.9B\"}, {\"url\": \"https://microsoft.gcs-web.com/node/35416/html\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 10-Q (accession 0001193125-26-436133, Microsoft IR mirror): OpenAI ~24% as-converted, $272M net gains, $10.0B revenue, $7.2B AR, $13.0B/$12.0B funding; restricted investments $12.6B; RPO $683B total/$677B commercial, 2.3-year duration, ~30% in 12 months; leases not yet commenced $364.6B; finance lease ROU obtained 5,192, operating 6,523; finance lease liabilities 70,973, operating 27,477; debt face value 41,269; equity-method investments $12.4B; depreciation $11.1B; buybacks 6.49M shares/$2.9B, dividends declared $7.3B, $37.7B authorization remaining; segments; PP&E composition; MD&A cash-flow explanations\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436133/msft-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Same 10-Q on sec.gov; not fetchable this session (client error) \\u2014 listed for the record\"}, {\"url\": \"https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 earnings call text on Microsoft IR: capex incl. finance leases $45.2B, finance leases $7.4B, cash PP&E $39.4B, third-party capacity delays, Q2 capex 'over $50 billion', calendar-year 'approximately $170 billion', H2 acceleration, FCF $18.6B, CFO $58B +29%, bookings -12%, RPO duration/12-month share, Q2 OI&E outlook ~-$300M ex-OpenAI, funding/leasing/debt-market remarks, Anthropic mentions; transcript Word doc at https://aka.ms/transcriptfy27q1\"}, {\"url\": \"https://investinglive.com/stocks/microsoft-sees-170bn-capex-in-fiscal-2027-but-says-it-will-stay-cash-flow-positive/\", \"source_type\": \"secondary\", \"supports\": \"Corroborates ~$45B Q1 capex, >$50B Q2, ~$170B calendar year, FCF-positive FY27, Azure Q2 guide 49-50%\"}, {\"url\": \"https://www.metirai.com/blog/microsoft-q1-fy2027-azure-48-percent-capex-lease-shift-2026\", \"source_type\": \"secondary\", \"supports\": \"Corroborates $45.2B capex incl. finance leases vs >$50B outlook; cites $329.1B leases-not-yet-commenced at June 30 2026 (not verified against the FY26 10-K this session)\"}, {\"url\": \"https://www.tipranks.com/stocks/msft/earnings\", \"source_type\": \"secondary\", \"supports\": \"Next report date estimate 2027-01-26 'TBA (Not Confirmed)'\"}]",
   "track": "hyperscalers",
   "legal_name": "Microsoft",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "orcl",
@@ -519,7 +616,18 @@
   "sources_json": "[{\"url\": \"https://www.aol.com/articles/oracle-says-openai-infrastructure-deal-221104000.html\", \"source_type\": \"secondary\", \"supports\": \"Reuters Nov 20 2026: Oracle X post, OpenAI contract 'fully funded', vendor financing in place, 4.5 GW plan, Abilene nearly complete, Shackelford permitted, Vera Rubin handover 'in the coming weeks'\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 release (Sept 10 2026): revenue $19,345M +30%, cloud $11,607M +62%, IaaS $7,388M +121%, SaaS $4,219M +10%, GAAP OI $6,728M, non-GAAP OI $8,151M, GAAP NI $4,760M, non-GAAP NI $5,839M, EPS $1.56/$1.92, RPO $664B +$209B YoY, >$30B AI contracts booked, CFO $23,103M +184%, capex $28,499M, FCF $(5,396)M, TTM capex $75,660M / FCF $(28,720)M, ATM proceeds $19,909M, dividends $(1,565)M, repayments $(4,202)M, capex ST financing $(830)M, customer prepayments with financing component $11,363M, financing $13,111M, investing $(28,580)M, cash $36,369M, MS $708M, borrowings $7,625M + $117,712M, total assets $303,259M, PP&E $127,845M, deferred revenue $14,686M, interest expense $1,428M +55%, dividend $0.50, 'no incremental impact on its plans to raise capital'\"}, {\"url\": \"https://s23.q4cdn.com/440135859/files/content_files/Q1-FY27-Oracle-Earnings-Slides.pdf\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 slides: RPO $664B +$26B QoQ, majority of RPO growth via pre-pay or bring-your-own-hardware, OCF $23B, capex $28B, net cash outlay $18B, FCF -$5B, FCF definition, $20B ATM completed in Q1, FY27 revenue $90B+ / EPS $8.10, Q2 FY27 guidance, Investor Day Oct 28 2026\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001341439/000119312526265848/orcl-ex99_1.htm\", \"source_type\": \"primary\", \"supports\": \"Q4/FY26 release (June 10 2026): FY26 CFO $31,977M, capex $(55,663)M, FCF $(23,686)M, RPO $638B +363%, $75B prepaid/customer-supplied hardware in RPO, borrowings proceeds $46,093M / repayments $(6,942)M, customer prepayments $4,592M, capex ST financing $3,345M, cash $31,289M, debt $7,199M + $122,342M, Q4 interest expense $1,438M, planned $20B ATM for FY27\"}, {\"url\": \"https://kfgo.com/2026/10/28/oracle-expects-to-turn-cash-flow-positive-in-second-half-of-fiscal-2028/\", \"source_type\": \"secondary\", \"supports\": \"Reuters Oct 28 2026 Investor Day: FCF positive H2 FY28, >$30B FY29, capex peaks FY27-FY28, no more than $20B additional financing through FY30 split evenly debt/equity (CFO Hilary Maxson quote), earlier plan to raise $40B this fiscal year incl. $20B stock sale, borrowings $125.34B and cash $36.37B at Aug 31, 5y CDS 287.2bp, FY27 reaffirmed >$90B / $8.10, FY30 revenue >$225B / margin >40% / EPS >$21, OpenAI added 'hundreds of billions' to backlog\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/oracle-to-raise-up-to-50bn-in-debt-and-equity-in-2026\", \"source_type\": \"secondary\", \"supports\": \"2026 plan to raise $45-50B roughly half equity / half bonds; customers OpenAI, AMD, xAI, Meta, TikTok, Nvidia; prior $18B bond and $38B debt offer (Oct 2025); bondholder lawsuit over $300bn OpenAI deal; Blue Owl declined to fund $10bn Michigan project Dec 2025; Magouyrk quote on needing 'substantially less' than $100B\"}, {\"url\": \"https://startupmap.iamsterdam.com/news/note/oracle-taps-25b-bond-as-debt-hits-130b-and-rating-slips-to-junk-s-edge\", \"source_type\": \"secondary\", \"supports\": \"Feb 2 2026 $25B bond as first tranche of $45-50B plan; same-day $20B ATM and mandatory convertible preferred (100M depositary shares, 6.50%); S&P cut to BBB- July 9 2026 citing 'uncertain path to profitability'; FY26 capex ~$56B, FCF -$24B; ~21,000 job cuts\"}, {\"url\": \"https://www.sherwood.news/tech/banks-prepare-record-usd38-billion-debt-financing-to-fund-oracle-tied-data\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Oct 23 2025 via Sherwood: JPMorgan and MUFG preparing $38B debt for Vantage-built Oracle-tied data centers \\u2014 Texas $23.25B, Wisconsin $14.75B, ~4-year maturity, ~250bp over benchmark, supports Oracle's $500B Stargate push with OpenAI and Nvidia; Oracle targets $166B OCI revenue by FY30\"}, {\"url\": \"https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/\", \"source_type\": \"primary\", \"supports\": \"Oracle Statement, Nov 20 2026: all funding secured for the OpenAI contract; Investor Day financing incl. vendor financing in place; >$30B FCF target FY2029\"}, {\"url\": \"https://www.roic.ai/news/banks-offload-ai-data-center-loans-as-construction-risks-mount-11-25-2026\", \"source_type\": \"secondary\", \"supports\": \"Nov 25 2026: SocGen seeking buyers for ~$300M Oracle-related project debt (>90c); HSBC sold ~$300M of the $18B Project Jupiter package (mid-80s); ING BWIC failed to clear by Nov 19; MUFG's Thumser on selectivity (Bloomberg Nov 24); ECB: data centers ~1.2% of bank corporate exposures\"}]",
   "track": "hyperscalers",
   "legal_name": "Oracle",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "anthropic",
@@ -577,7 +685,18 @@
   "sources_json": "[{\"url\": \"https://www.implicator.ai/anthropic-ipo-closes-93-5-billion-shares-slide/\", \"source_type\": \"secondary\", \"supports\": \"Day-1 open $111.50 / close $97.17, day-2 open $88.17; ~$1.8T fully diluted at Thursday close; lock-up first release Dec 15, up to 1.61B shares by Feb 2; greenshoe ~$12.2B\"}, {\"url\": \"https://www.anthropic.com/news/anthropic-prices-initial-public-offering\", \"source_type\": \"primary\", \"supports\": \"Nov 18 2026 pricing announcement: $83.00 per share; 980,000,000 shares (956,351,354 by Anthropic, 23,648,646 by selling stockholders); 30-day option 147,000,000; Nasdaq 'ANT'; trading Nov 19; closing Nov 20; registration statement effective Nov 18 2026\"}, {\"url\": \"https://www.anthropic.com/news/ipo-close\", \"source_type\": \"primary\", \"supports\": \"Nov 20 2026 closing announcement: 1,127,000,000 Class A shares at $83.00 incl. full 147,000,000 option; 1,103,351,354 by Anthropic and 23,648,646 by selling stockholders; ~$93.5B gross, ~$91.6B to Anthropic; concurrent private placement 313,253,007 Class N shares at $83.00 (~$26.0B) to AMD, Broadcom, Google, Micron, Microsoft, Nvidia, TSMC Partners; ~$119.5B combined; Goldman Sachs and Morgan Stanley lead bookrunners\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002130357/000162828026072484/anthropicpbc-sx1ax2.htm\", \"source_type\": \"primary\", \"supports\": \"S-1/A No. 2 (Nov 10 2026): $70-78 range, 825.0M shares (801.35M primary), 123.75M option, Nasdaq ANT, $26.0B Class N concurrent private placement by Google/Nvidia/AMD/Broadcom/Micron/Microsoft/TSMC with share counts and conditions, committed spend $900.9B / $451.6B by 2030 / $70.7B next 12 months, Q3 revenue $17.0B, cash $95.6B + ST investments $36.3B\"}, {\"url\": \"https://techcrunch.com/2026/11/10/anthropic-sets-ipo-price-range-of-70-to-78-per-share-to-reach-an-implied-valuation-of-1-404-trillion/\", \"source_type\": \"secondary\", \"supports\": \"Implied valuation $1.404T at top of range, Goldman/Morgan Stanley lead, founders selling ~3.4M shares each, retail allocation up to 20%, Nov 19 trading target (via CNBC)\"}, {\"url\": \"https://www.cloudcomputing-news.net/news/anthropic-microsoft-cloud-deal/\", \"source_type\": \"secondary\", \"supports\": \"Microsoft commitment raised by up to $4.3B to $47.2-49.2B (Nov 2026-Jun 2033); Google $121.3B restated; $900.9B total; compute expense $9.9B Q3 / $18.8B 9M\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm\", \"source_type\": \"primary\", \"supports\": \"S-1 filed 2026-10-26: revenue, operating loss, net loss, fair-value change on convertible notes/derivatives/SAFEs, compute & infrastructure expense, cash and short-term investments $131,651M, $141.1B raised, Nasdaq 'ANT', LTBT, Class F/Class N, blank aggregate commitment amounts in risk factors\"}, {\"url\": \"https://fortune.com/2026/10/26/anthropics-s-1/\", \"source_type\": \"secondary\", \"supports\": \"Operating cash flow +$3.9B H1 2026 vs -$1.5B; top five customers ~25% of 9M 2026 revenue; ~5,300 employees; Thanksgiving-week IPO target; Q2 2026 compute spend $5.6B; reported valuation range $1.5-2T\"}, {\"url\": \"https://www.mostlymetrics.com/p/anthropic-ipo-s1-breakdown\", \"source_type\": \"secondary\", \"supports\": \"H1 2026 capex $482M; operating cash flow +$3.9B; Amazon ~$6.2B notes; Google 14.99% cap and $10B IPO option; undrawn financing Google $20B/Amazon $15B/Broadcom $42B; Nscale $44.6B, Lambda $41.3B, AMD >$20B; 48% of revenue via cloud marketplaces; Series H $65B at $965B; run-rate figures\"}, {\"url\": \"https://www.stocktitan.net/articles/anthropic-ipo-s1-2026-guide\", \"source_type\": \"secondary\", \"supports\": \"Counterparty commitments (Amazon >= $110B May 2026-Apr 2036; Google >= $114.5B Apr 2026-Jul 2033; Microsoft >= $44.9B Nov 2026-May 2033; Broadcom ~$161.2B lease rent; SpaceXAI up to $120.5B; TPU providers $125-150B 2028-2031); Amazon notes $8.0B issued / $6.2B outstanding / 12% cap; Google ~$20B preferred 2026; $15B revolver undrawn; Series H-1 ~$45.7B; customer concentration history; governance; underwriters\"}, {\"url\": \"https://www.tradingkey.com/analysis/stocks/us-stocks/262239768-anthropic-ipo-s1-loss-80-billion-amazon-what-reasons-caused-the-losses-tradinkey\", \"source_type\": \"secondary\", \"supports\": \"Amazon notes principal $6.203B, conversion prices $2.0928 and $5.0478, ~1.84B shares, carrying value $108.566B at June 30 2026 vs $41.677B at end-2025, $5.499B converted in H1 2026, 12% contractual cap\"}, {\"url\": \"https://gizmodo.com/anthropics-deal-with-elon-musks-spacexai-is-even-bigger-than-we-knew-ipo-filing-shows-2000830618\", \"source_type\": \"secondary\", \"supports\": \"SpaceXAI up to $120.5B into 2029, ~$3.1B/month, 90-day cancellation after early 2027; Google $114.5B; Microsoft $44.9B; Amazon $110B\"}, {\"url\": \"https://www.businessday.co.za/world/international-companies/2026-09-29-anthropic-plans-518bn-ai-infrastructure-spend-80-non-cancellable/\", \"source_type\": \"secondary\", \"supports\": \"Reuters 2026-09-29 on confidential filing: >= $518B over a decade with six partners, ~80% non-cancellable; Google >= $111.1B; Amazon $110B; Microsoft $31.4B; Broadcom ~$161.2B leases; SpaceXAI up to $84.5B; AMD up to $5B stock purchase and >$20B compute\"}, {\"url\": \"https://seekingalpha.com/news/4551396-anthropic-raises-30b-at-380b-valuation-includes-money-from-microsoft-nvidia-others\", \"source_type\": \"secondary\", \"supports\": \"Series G $30B at $380B closed 2026-02-12, including Microsoft and Nvidia\"}, {\"url\": \"https://builtin.com/articles/anthropic-raises-65b-series-h-965b-valuation-20260601\", \"source_type\": \"secondary\", \"supports\": \"Series H $65B at $965B valuation (June 2026) \\u2014 title only, not read\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"Nov 2025: Anthropic to buy $30B of Azure compute, Microsoft to invest up to $5B, Nvidia up to $10B; Oct 2025: up to 1M Google TPUs worth 'tens of billions'\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm\", \"source_type\": \"primary\", \"supports\": \"8-K filed Nov 25 2026: IPO closed Nov 20 (1,127,000,000 Class A at $83; option exercised in full); Class N placement 313,253,007 shares, ~$26.0B, to AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, TSMC Partners; aggregate gross ~$119.5B; Stockholders' Agreement with Founders LLC and LTBT; Class F share\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm\", \"source_type\": \"primary\", \"supports\": \"424B4 final prospectus (Nov 19 2026) - identified from EDGAR submissions; not read this session\"}]",
   "track": "labs",
   "legal_name": "Anthropic, PBC",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "openai",
@@ -635,7 +754,20 @@
   "sources_json": "[{\"url\": \"https://finance.yahoo.com/technology/ai/articles/openai-struggles-close-20b-funding-180924903.html\", \"source_type\": \"secondary\", \"supports\": \"FT (Dec 1 2026): $20B round at $1.25T struggling; window extended; Q3 operating loss ~$13.5B; IPO to 1H 2027; revenue run-rate +70% in Q3; $35B 2026 / $105B 2027\"}, {\"url\": \"https://247wallst.com/investing/2026/12/02/openai-is-burning-45-billion-this-year-80-more-than-it-planned/\", \"source_type\": \"secondary\", \"supports\": \"The Information (Dec 1 2026): ~$45B 2026 burn vs $25B plan; $11B of $20B secured; cash >$100B; named expected investors\"}, {\"url\": \"https://finance.yahoo.com/technology/ai/articles/openai-closes-11-billion-funding-213757127.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg-sourced report: $11B initial close Nov 6 2026 at $1.25T; may grow to $20B; prior target $30B+ at $1.4T\"}, {\"url\": \"https://openai.com/index/scaling-ai-for-everyone/\", \"source_type\": \"primary\", \"supports\": \"2026-02-27: $110B new investment at $730B pre-money; SoftBank $30B, Nvidia $30B, Amazon $50B; 3 GW inference + 2 GW training on Vera Rubin; Foundation stake >$180B; 900M WAU, 9M business users, 50M subscribers\"}, {\"url\": \"https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round\", \"source_type\": \"secondary\", \"supports\": \"Round completed 2026-03-31 at $122B, $852B valuation (headline)\"}, {\"url\": \"https://www.cnbc.com/2026/03/31/openai-funding-round-ipo.html\", \"source_type\": \"secondary\", \"supports\": \"Round closed at $852B valuation (headline; page did not load)\"}, {\"url\": \"https://www.revenuememo.com/p/openai-funding\", \"source_type\": \"secondary\", \"supports\": \"Round composition and tail investors; Microsoft ~27%/Foundation ~26%; SoftBank ~13% expected; revenue 2024 $3.7B, 2025 $13.1B, run-rate nearing $70B; The Information burn projections; ~$4.7B undrawn revolver; confidential IPO filing June 2026; $1.2-1.4T bridge talks; employee tenders\"}, {\"url\": \"https://www.saastr.com/openais-122b-vc-round-is-vendor-deals-contingent-capital-and-a-guaranteed-return-it-arguably-cant-afford/\", \"source_type\": \"secondary\", \"supports\": \"Amazon $15B upfront / $35B contingent on IPO or AGI, bundled with $100B AWS spend over eight years; SoftBank three $10B tranches; Nvidia $30B characterised as compute capacity; ~$2B/month revenue; 2026 loss projections (opinion piece)\"}, {\"url\": \"https://www.thestar.com.my/tech/tech-news/2026/06/17/openai-burned-37-billion-in-first-quarter-of-2026-the-information-reports\", \"source_type\": \"secondary\", \"supports\": \"Q1 2026 cash burn $3.7B, revenue $5.7B (The Information via Reuters); confidential IPO filing\"}, {\"url\": \"https://www.thestar.com.my/tech/tech-news/2026/09/19/openai-forecasts-cash-burn-near-280-billion-by-2030-ft-reports\", \"source_type\": \"secondary\", \"supports\": \"FT via Reuters 2026-09-18: $278B negative FCF 2026-2030; 2026 revenue ~$36B; 2030 revenue $350B; compute spend ~$856B through 2030; March cash exhausted by 2028; $1.2T talks; no 2026 IPO\"}, {\"url\": \"https://www.techzine.eu/news/infrastructure/135837/openai-completes-restructure-microsoft-continues-to-play-a-role\", \"source_type\": \"secondary\", \"supports\": \"Oct 2025 recapitalization: OpenAI Group PBC; Microsoft ~27% worth ~$135B; Foundation ~$130B; $250B incremental Azure commitment; IP rights to 2032; Microsoft loses compute right of first refusal; Azure API exclusivity until AGI\"}, {\"url\": \"https://safeguard.sh/resources/blog/openai-compute-commitments-stargate-and-26-gigawatts-explained\", \"source_type\": \"secondary\", \"supports\": \"2026-10-19 status table: Azure $250B; Oracle $300B/4.5 GW; Nvidia LOI not finalised; AMD first 1 GW late 2026; Broadcom 10 GW late 2026-2029; AWS $38B in progress; CoreWeave $22.4B; Stargate ~7 GW active; Argentina stalled; analyst total ~$1.15T\"}, {\"url\": \"https://measuredai.substack.com/p/stargate-site-by-site-status\", \"source_type\": \"secondary\", \"supports\": \"2026-03-31 site-by-site Stargate status and financing (Abilene, Milam, Shackelford, Port Washington, Saline, Dona Ana); Oracle RPO $553B, borrowings $134.6B, $50B debt+equity program; 1.9 GW end-2025; missed 10 GW goal\"}, {\"url\": \"https://presenc.ai/research/openai-compute-commitments-tracker-2026\", \"source_type\": \"secondary\", \"supports\": \"May 2026 tracker: Stargate delayed/'largely intact, shifted in timeline'; ~$400B+ active; 2026 compute spend $50B (Brockman)\"}, {\"url\": \"https://finance.yahoo.com/news/nvidias-plan-invest-100-billion-235951874.html\", \"source_type\": \"secondary\", \"supports\": \"WSJ, 2026-01-31: Nvidia's plan to invest up to $100B in OpenAI stalled\"}, {\"url\": \"https://www.business-standard.com/amp/world-news/softbank-raises-11-billion-bond-sale-to-fund-openai-investment-126092100332_1.html\", \"source_type\": \"secondary\", \"supports\": \"SoftBank 2026-09-21 $10B + EUR1B bond sale funding third $10B OpenAI tranche (close Oct 1); $40B bridge loan (Mar 2026, $25.9B repaid); $10B two-year loan secured by OpenAI stake with Apollo; Arm margin loan raised to $25B; ~$65B committed\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"2025 deal terms: CoreWeave ~$22.4B (three contracts); Oracle >$300B/5 years; Nvidia up to $100B/10 GW; AMD 6 GW + warrant for up to 160M shares; Broadcom 10 GW from 2H 2026; AWS $38B (Nov 2025)\"}]",
   "track": "labs",
   "legal_name": "OpenAI (OpenAI Group PBC, controlled by the OpenAI Foundation)",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": [
+   "disclosure"
+  ]
  },
  {
   "id": "xai",
@@ -693,7 +825,18 @@
   "sources_json": "[{\"url\": \"https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-reportedly-aim-announce-192515923.html\", \"source_type\": \"secondary\", \"supports\": \"CNBC (Dec 3 2026): Tesla-SpaceX merger terms targeted before Christmas; stock swap; valuations; no deal yet\"}, {\"url\": \"https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 results: revenue $14,575M (+161%), segment revenue, operating income $2,791M, net income $4,404M, 9M CFO $13,097M, 9M capex $48,069M, Q3 capex $19,593M (SI $16,444M), cash $51,294M + securities $38,561M, debt and finance leases $38,844M incl. $12,897M related parties, shares, 1.7 GW nameplate compute, Cursor $60B\"}, {\"url\": \"https://s21.q4cdn.com/184289198/files/doc_financials/2026/q3/Q3-2026-8-K-Earnings-Release-2026-10-20-13-10.pdf\", \"source_type\": \"primary\", \"supports\": \"8-K earnings release dated 2026-10-20 (located, not read)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001181412/000162828026052535/spcx-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"SpaceX Form 10-Q for quarter ended 2026-06-30 (located, not read)\"}, {\"url\": \"https://www.revenuememo.com/p/xai-funding\", \"source_type\": \"secondary\", \"supports\": \"xAI funding history; Series E $20B at ~$230B (2026-01-06); Nvidia in Series C/E and Valor vehicle; Tesla $2B (2026-01-16, SpaceX shares Mar 2026); HUMAIN $3B + 500 MW; merger 2026-02-02 all-stock at $250B, 0.1433 ratio, $2.9B cash option; $20B bridge loan repaid $18.9B of xAI/X debt; IPO 2026-06-12 $75B at ~$1.77T; Valor leases ~$20B; Apollo $3.5B financing for $5.4B GB200 servers; Memphis turbine lawsuit Apr 2026\"}, {\"url\": \"https://www.streetinsider.com/Reuters/Musks+SpaceX+raises+%2475+billion+in+largest+IPO+ever/26636993.html\", \"source_type\": \"secondary\", \"supports\": \"Reuters: SpaceX raised $75B in the largest IPO ever (June 2026)\"}, {\"url\": \"https://thedailyrecord.com/2026/06/12/spacex-prices-record-ipo/\", \"source_type\": \"secondary\", \"supports\": \"IPO priced at $135 per share, $75B (headline)\"}, {\"url\": \"https://www.technobezz.com/news/spacex-merges-with-xai-in-a-125-trillion-deal-that-lifts-spa-2026-02-03-3uzg\", \"source_type\": \"secondary\", \"supports\": \"SpaceX-xAI merger announced 2026-02-02/03 creating a $1.25T combined company (headline)\"}, {\"url\": \"https://fortune.com/2026/10/26/anthropics-s-1/\", \"source_type\": \"secondary\", \"supports\": \"SpaceX valued at $1.77T in its June IPO\"}, {\"url\": \"https://www.bloomberg.com/news/articles/2025-11-07/tesla-shareholders-didn-t-approve-authorizing-investment-in-xai\", \"source_type\": \"secondary\", \"supports\": \"Tesla shareholders did not approve the advisory proposal to authorize an xAI investment (2025-11-06 meeting)\"}, {\"url\": \"https://driveteslacanada.ca/news/tesla-announces-2-billion-investment-in-xai-heres-how-it-differs-from-the-shareholder-vote/\", \"source_type\": \"secondary\", \"supports\": \"Tesla board announced $2B investment in xAI despite the vote outcome (headline)\"}, {\"url\": \"https://www.roic.ai/news/xai-pursues-20-billion-lease-to-own-deal-for-nvidia-gpus-through-spv-structure-10-16-2025\", \"source_type\": \"secondary\", \"supports\": \"Oct 2025: xAI ~$20B GPU lease-to-own SPV (Valor/Apollo) for Colossus 2 (headline)\"}, {\"url\": \"https://convergedigest.com/nvidia-reportedly-invests-up-to-2b-in-xai-to-power-colossus-2/\", \"source_type\": \"secondary\", \"supports\": \"Nvidia reportedly investing up to $2B in xAI for Colossus 2 (headline)\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"Nov 2025: HUMAIN-xAI agreement for GPU data centers starting with a 500 MW+ facility\"}]",
   "track": "labs",
   "legal_name": "SpaceX (Space Exploration Technologies Corp.) — includes xAI, acquired 2026-02-02 and reported as the 'SI' segment (formerly 'Artificial Intelligence'); counterparties refer to it as 'SpaceXAI'",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "crwv",
@@ -751,7 +894,18 @@
   "sources_json": "[{\"url\": \"https://fourweekmba.com/ai-coreweave-launches-4-3b-meta-gpu-loan-at-sofr-plus-3-25/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg (Nov 30 2026) via Investing.com: $4.3B, SOFR+325, OID 98.5-99, six years, escrow to Sept 30 2027, 90% LTC, DSCR tests, Dalton GA\"}, {\"url\": \"https://www.tikr.com/blog/coreweave-rises-5-on-cheaper-4-3-billion-loan-backed-by-its-meta-contract\", \"source_type\": \"secondary\", \"supports\": \"Nov 30 2026: sale started; orders close Thursday; 2032 notes <75 cents (~16.7%)\"}, {\"url\": \"https://fourweekmba.com/ai-coreweave-plans-4b-investment-grade-loan-bonds-yield-14/\", \"source_type\": \"secondary\", \"supports\": \"Planned $4B IG loan; 14-15% yields on unsecured notes (Nov 11 2026)\"}, {\"url\": \"https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue, operating income, interest expense, net loss, adjusted EBITDA/operating income, full cash flow statement (Q3 and 9M), balance sheet cash/debt/leases, backlog ~$132.5B, 1.7 GW active / 4.6 GW contracted, FY2026 guidance, Q4 interest guide, $4.2B converts, ATM program, DDTL 5.5\"}, {\"url\": \"https://www.stocktitan.net/sec-filings/CRWV/8-k-core-weave-inc-reports-material-event-d9367aabcf7e.html\", \"source_type\": \"primary\", \"supports\": \"Same release as filed (8-K accession 0001769628-26-000461): cash flow comparatives Q3 2025 and 9M 2025, exact guidance wording\"}, {\"url\": \"https://www.stocktitan.net/sec-filings/CRWV/10-q-core-weave-inc-quarterly-earnings-report-f12417e8443a.html\", \"source_type\": \"primary\", \"supports\": \"10-Q Q3 2026 (filed Nov 12): Customer A/B/C/D shares, RPO $132.3B and timing, deferred revenue $10.0B and $1.9B reclassified as cancellable, OEM-financed additions $11,833M, $1,469M reclassified to debt, operating-lease ROU additions, VIE commitments, DDTL 5.5 $1,555M outstanding, cash interest paid $1,339M\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000366/crwv-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 2026 10-Q comparatives (Customer A 36%/B 26%, debt 35,068 at June 30)\"}, {\"url\": \"https://stockanalysis.com/news/coreweave-meta-backed-loan-7-percent/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 25 2026 via StockAnalysis (Nov 26): $4.5B DDTL, MS/MUFG, 7-7.5% talk, IG expected, Dalton GA GPUs for Meta, launch week of Nov 30; 9% 2031 notes at 18% yield; March MUFG chip loan 7% effective; other chip loans 9-15%; no parent unsecured bonds through 2027 at current yields (Agrawal)\"}, {\"url\": \"https://247wallst.com/investing/2026/11/26/coreweave-can-now-borrow-at-7-with-metas-name-on-the-loan/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 25 2026 via 24/7 Wall St.: $4.5B (Quick Read says $5B); 9% 2031 bond 76.6 cents Nov 24, 18% yield; Sept 25 2025 Meta order up to ~$14.2B through Dec 14 2031 cited as existing order\"}]",
   "track": "neoclouds",
   "legal_name": "CoreWeave",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "crusoe",
@@ -809,7 +963,20 @@
   "sources_json": "[]",
   "track": "neoclouds",
   "legal_name": "Crusoe",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": [
+   "disclosure"
+  ]
  },
  {
   "id": "fluidstack",
@@ -867,7 +1034,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000028/cifr-20260331.htm\", \"source_type\": \"primary\", \"supports\": \"Barber Lake built for Fluidstack USA II Inc.; $544.5M asset for Google agreeing to make Fluidstack's lease payments\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000162/a_wulfearningsreleaseq22026.htm\", \"source_type\": \"primary\", \"supports\": \"Google $600M credit support for Fluidstack lease obligations at Lake Mariner; Fluidstack-led group buying Abernathy JV stake\"}]",
   "track": "neoclouds",
   "legal_name": "Fluidstack",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "lambda",
@@ -925,7 +1103,20 @@
   "sources_json": "[]",
   "track": "neoclouds",
   "legal_name": "Lambda",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": [
+   "disclosure"
+  ]
  },
  {
   "id": "nbis",
@@ -983,7 +1174,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001513845/000110465926126008/tm2629571d1_ex99-1.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 6-K Ex. 99.1: revenue, operating income, net loss, adjusted EBITDA, full cash flow statement Q3 and 9M, deferred revenue and receivables changes, cash 7,425.6, restricted cash, debt 14,190.8, shares outstanding\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001513845/000110465926126008/tm2629571d1_ex99-2.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 shareholder letter: 2026 revenue to low end, capex ~$27B, 2027 revenue $12-13B and capex $40-45B, ARR shift, RPO $38.7B, prepayments $10B (2026) and $17-20B (2027), Microsoft NJ tranches to 2Q27, $5.75B August converts, ~$1.0B ATM, $775M facility, $3.5B Citi facility, 75-85% funding plan\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001513845/000110465925109806/tm2530882d1_ex99-2.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2025 letter: Microsoft $17.4-19.4B and Meta ~$3B contract values\"}]",
   "track": "neoclouds",
   "legal_name": "Nebius Group",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "nscale",
@@ -1041,7 +1243,20 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm\", \"source_type\": \"primary\", \"supports\": \"S-1/A Nov 12 2026: preliminary 9M 2026 revenue $307.5M, operating loss $(837.5)M, net loss $(1,691.9)M, cash $3,575.9M, debt $5,516.3M; Microsoft up to ~$43.8B and $3.22B SOW terminated (Loughton); Anthropic up to ~$44.6B, Building 2 option exercised Sept 29 2026, per-tranche termination for delay, no binding financing commitments; active and contracted ~$105.8B / ~461,000 GPUs / ~1.37 GW; facilities list; Dell DFS ~$2.54B; convertible loan notes $3.36B incl. $1.0B NVIDIA\"}, {\"url\": \"https://www.gurufocus.com/news/9238428/crwv-nbis-nscale-delays-ipo-to-next-year-amid-ai-funding-pressure\", \"source_type\": \"secondary\", \"supports\": \"Dec 3 2026: IPO delayed to 2027; needs at least $30B of debt and equity for the Anthropic campus; Anthropic termination right\"}, {\"url\": \"https://www.mostlymetrics.com/p/anthropic-ipo-s1-breakdown\", \"source_type\": \"secondary\", \"supports\": \"Anthropic commitment to Nscale up to $44.6B through 2033\"}]",
   "track": "labs",
   "legal_name": "Nscale plc (formerly NSCALE Ltd)",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": [
+   "disclosure"
+  ]
  },
  {
   "id": "jpm",
@@ -1099,7 +1314,18 @@
   "sources_json": "[{\"url\": \"https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/3q26-earnings-transcript.pdf\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 call (Oct 13 2026): net income USD 15.3bn, EPS USD 5.57, revenue USD 50.9bn, IB fees +14%, Barnum on modest AI exposure/revolvers/stress, Dimon on loose credit terms and tightening\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 earnings release 8-K Exhibit 99.1 (URL located; not read)\"}, {\"url\": \"https://finance.yahoo.com/technology/ai/articles/banks-arranged-38-billion-ai-152113770.html\", \"source_type\": \"secondary\", \"supports\": \"JPMorgan and MUFG lead ~USD 38bn Vantage construction loans (USD 23.25bn Texas, USD 14.75bn Wisconsin) linked to Oracle; ~2.5pt spread; months-long syndication to 24+ institutions; risk-transfer talks among JPM, MUFG, Morgan Stanley, SMBC\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/jpmorgan-chase-and-mitsubishi-ufj-lead-38bn-debt-package-for-oracle-linked-data-centers-report/\", \"source_type\": \"secondary\", \"supports\": \"JPMorgan and MUFG lead USD 38bn Oracle-linked data center debt package (headline only)\"}]",
   "track": "money",
   "legal_name": "JPMorgan Chase & Co.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "ms",
@@ -1157,7 +1383,18 @@
   "sources_json": "[{\"url\": \"https://www.investing.com/news/transcripts/earnings-call-transcript-morgan-stanley-beats-q3-2026-estimates-shares-fall-93CH-4949662\", \"source_type\": \"secondary\", \"supports\": \"Transcript of Q3 2026 call (Oct 14 2026): revenue USD 20.34bn, EPS USD 3.03, IB USD 2.2bn, FI underwriting USD 747m, provisions, NCOs, RWA; Pick on trillion-a-year capex, overbuilding, double overweight, loans turning to equity, mistakes\"}, {\"url\": \"https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-turned-ai-wall-191356743.html\", \"source_type\": \"secondary\", \"supports\": \"Morgan Stanley arranged USD 27bn Hyperion financing; led USD 65bn AI bond deals late 2025 (Bloomberg); USD 2.3bn fees in six months (LSEG), second to JPMorgan; forecasts USD 570bn AI bond issuance in 2026 and USD 2.9tn need through 2028; bond cover fell from ~5x to <2x\"}, {\"url\": \"https://finance.yahoo.com/technology/ai/articles/banks-arranged-38-billion-ai-152113770.html\", \"source_type\": \"secondary\", \"supports\": \"Morgan Stanley among banks exploring risk-transfer deals on the USD 38bn Vantage/Oracle loans\"}]",
   "track": "money",
   "legal_name": "Morgan Stanley",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "apollo",
@@ -1215,7 +1452,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001858681/000185868126000063/agmearningsrelease3q2026.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 financial results exhibit: GAAP revenues and net loss, ANI, FRE, SRE, PII, AUM, FGAUM, credit AUM, inflows, origination $114B, deployment, dry powder, Athene flows/net invested assets/net spread, buybacks $143M, HoldCo cash and debt, Intel prepayment outflow\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001858681/000185868126000063/erex9913q2026.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 3, 2026 press release: AUM ~$1.07T, $270B LTM inflows, $114B origination, dividend $0.5625/share; no AI/data-center language\"}, {\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/11/03/apollo-apo-q3-2026-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Call: '$40 billion GPU financing for SpaceX'; Broadcom financing fee timing; chip financing structure and 8.5-9% yields; AI exposure 2.5-3% (Apollo) / ~3% (Athene); $98B debt origination >80% IG; Athene 1/3 vs ADIP 2/3; 2026/2027 FRE/SRE outlook; $350M market-structure spend\"}, {\"url\": \"https://alternativecreditinvestor.com/2026/11/03/apollo-posts-record-q3-origination-and-strong-inflows/\", \"source_type\": \"secondary\", \"supports\": \"AUM $1.07T +18%, credit AUM $723B to $870B, GAAP net loss attributed to Athene mark-to-market, Rowan quotes\"}]",
   "track": "money",
   "legal_name": "Apollo Global Management, Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "blackrock",
@@ -1273,7 +1521,18 @@
   "sources_json": "[{\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/10/14/blackrock-blk-q3-2026-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Transcript of Q3 2026 call: revenue, operating income, EPS, inflows, AUM, HPS private credit, AIP first deployment (Aligned), Meta USD 14bn Texas data-center financing via GIP and HPS, Fink MBS analogy and cost estimates\"}, {\"url\": \"https://www.businesswire.com/news/home/20260720395324/en/AIP-MGX-and-BlackRocks-GIP-Close-Acquisition-of-Aligned-Data-Centers\", \"source_type\": \"primary\", \"supports\": \"July 20 2026 close of ~USD 40bn Aligned acquisition by AIP (lead), MGX and GIP from Macquarie; 51 campuses, 6.4 GW; AIP targets USD 30bn equity / USD 100bn incl. debt; additional USD 5bn growth capital\"}, {\"url\": \"https://ir.blackrock.com/news-and-events/press-releases/press-releases-details/2025/MGX-BlackRock-Global-Infrastructure-Partners-and-Microsoft-Welcome-Kuwait-Investment-Authority-KIA-to-the-AI-Infrastructure-Partnership/default.aspx\", \"source_type\": \"primary\", \"supports\": \"KIA joined AIP (2025) alongside MGX, BlackRock/GIP and Microsoft (headline only)\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/kuwait-wealth-fund-joins-microsoft-and-blackrocks-30bn-ai-infrastructure-partnership/\", \"source_type\": \"secondary\", \"supports\": \"AIP described as a USD 30bn partnership; KIA joined (headline only)\"}, {\"url\": \"https://www.forbes.com/sites/mayrarodriguezvalladares/2026/10/22/the-half-trillion-dollar-silicon-gamble-inside-the-ai-debt-boom/\", \"source_type\": \"secondary\", \"supports\": \"BlackRock bought over USD 3bn of the USD 27.3bn Meta Hyperion bond\"}, {\"url\": \"https://www.techtimes.com/articles/329522/20261027/spacex-signs-record-40b-apollo-gpu-financing-nvidia-vera-rubin-chips-topping-anthropics-deal.htm\", \"source_type\": \"secondary\", \"supports\": \"BlackRock affiliates among co-commitment providers on the ~USD 40bn Apollo-SpaceX GPU lease\"}]",
   "track": "money",
   "legal_name": "BlackRock, Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "blackstone",
@@ -1331,7 +1590,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0002100161/000119312526461954/d115778dex991.htm\", \"source_type\": \"primary\", \"supports\": \"BXDC Nov 16 2026 release: ~$5B, 75% of two AWS JVs, 13 powered shells, triple-net, 12-year initial / 32-year fully extended, 7.0% cap rate, Q4 2026 close, IPO proceeds\"}, {\"url\": \"https://finance.yahoo.com/real-estate/articles/blackstone-plans-720-million-cmbs-003937953.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg (Dec 1 2026): ~$720M CMBS via Morgan Stanley on 13 AWS-leased shells in northern Indiana and Mississippi; Blue Owl marketing a $400M CMBS on a Northern Virginia Amazon-leased facility\"}, {\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/10/22/blackstone-bx-q3-2026-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Transcript of Q3 2026 call: AUM, FEAUM, inflows, deployment, DE/FRE, dry powder, 7% AI exposure, 96% IG counterparties, 6 GW leasing, USD 97bn infrastructure platform, USD 150bn IG private credit, Nvidia USD 500bn GPU-financing mention, risk commentary\"}, {\"url\": \"https://finance.yahoo.com/markets/stocks/articles/apollo-blackstone-arrange-36b-debt-121848717.html\", \"source_type\": \"secondary\", \"supports\": \"Apollo and Blackstone arranging ~USD 36bn SPV debt to buy Google TPUs leased to Anthropic; tranches A1 ~USD 6bn, A2 ~USD 25bn, B ~USD 4.5bn; Broadcom residual value support; Anthropic USD 65bn raise at USD 965bn post-money (citing Bloomberg May 28 2026)\"}, {\"url\": \"https://www.bloomberg.com/news/articles/2026-05-28/apollo-shops-36-billion-debt-deal-to-buy-google-chips-for-anthropic\", \"source_type\": \"secondary\", \"supports\": \"Original Bloomberg report on the USD 36bn Anthropic chip financing (not read; paywalled)\"}, {\"url\": \"https://www.commercialsearch.com/news/related-blackstone-obtain-16b-for-michigan-oracle-project/\", \"source_type\": \"secondary\", \"supports\": \"USD 16bn financing for Oracle's Saline Township campus (April 2026): Related Digital and Blackstone-affiliated funds equity (Bloomberg: Blackstone ~USD 2bn), PIMCO long-term fixed-rate debt, BofA structuring agent; Blue Owl exited Dec 2025; construction underway\"}, {\"url\": \"https://fintool.com/news/blackstone-firmus-10-billion-ai-infrastructure\", \"source_type\": \"secondary\", \"supports\": \"Feb 2026: Blackstone and Coatue finalized USD 10bn debt package for Firmus Technologies' Project Southgate (up to 1.6 GW, Australia); QTS acquired 2021 for USD 10bn; 2025 infrastructure returns 23.5%\"}, {\"url\": \"https://www.alternativeswatch.com/2024/05/17/blackstone-magnetar-lead-7-5bn-debt-funding-for-ai-enabler-coreweave/\", \"source_type\": \"secondary\", \"supports\": \"May 2024 USD 7.5bn CoreWeave debt facility led by Blackstone and Magnetar (headline only)\"}]",
   "track": "money",
   "legal_name": "Blackstone Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "blueowl",
@@ -1389,7 +1659,18 @@
   "sources_json": "[{\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/10/29/blue-owl-owl-q3-2026-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Transcript of Q3 2026 call (Oct 29 2026): AUM USD 330bn, FRE/DE per share, capital raised, ODIT USD 4.6bn, BODI IV USD 10bn target, 130+ data centers/14 GW/21 GW pipeline, tenants named, USD 140bn pipeline, OCIC/ORENT redemption commentary, 'spooked' and leverage comments, SpaceX/IREN chip deals\"}, {\"url\": \"https://www.gurufocus.com/news/9150697/blue-owl-capital-reports-q3-2026-earnings-eps-of-018-and-revenue-of-7315-million-exceed-analyst-expectations\", \"source_type\": \"secondary\", \"supports\": \"Q3 2026 revenue USD 731.5m and EPS USD 0.18 (headline only)\"}, {\"url\": \"https://www.cnbc.com/2025/10/21/meta-blue-owl-capital-partner-on-27-billion-ai-data-center-project-.html\", \"source_type\": \"secondary\", \"supports\": \"Oct 21 2025 announcement of the USD 27bn Meta-Blue Owl Hyperion JV (headline only)\"}, {\"url\": \"https://www.forbes.com/sites/mayrarodriguezvalladares/2026/10/22/the-half-trillion-dollar-silicon-gamble-inside-the-ai-debt-boom/\", \"source_type\": \"secondary\", \"supports\": \"Hyperion bond USD 27.3bn, PIMCO bought USD 18bn, BlackRock >USD 3bn, Blue Owl 80% equity, bond trading at 91 cents (Oct 2026)\"}, {\"url\": \"https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-turned-ai-wall-191356743.html\", \"source_type\": \"secondary\", \"supports\": \"Morgan Stanley arranged the USD 27bn Hyperion financing; Blue Owl owns 80% keeping debt off Meta's books\"}, {\"url\": \"https://www.commercialsearch.com/news/related-blackstone-obtain-16b-for-michigan-oracle-project/\", \"source_type\": \"secondary\", \"supports\": \"Blue Owl backed out of the ~USD 10bn Oracle Michigan (Saline Township) project in Dec 2025; Blackstone took its place in the USD 16bn April 2026 package\"}]",
   "track": "money",
   "legal_name": "Blue Owl Capital Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "brookfield",
@@ -1447,7 +1728,18 @@
   "sources_json": "[{\"url\": \"https://www.globenewswire.com/news-release/2026/11/06/3397448/0/en/brookfield-asset-management-announces-strong-third-quarter-results.html\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: FRE, DE, net income, fee-bearing capital, fundraising by strategy, deployment, uncalled commitments, balance sheet, dividend, AI infrastructure fund $10B, Korea $9B NAVER/NVIDIA, $500M fab funding, U.K. AI factory, hyperscale developer stake\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001937926/000117184326006587/exh_991.htm\", \"source_type\": \"primary\", \"supports\": \"Oct 13, 2026 notice: results released Nov 6, 2026 before 7:00 a.m. ET; call 10:00 a.m. ET\"}, {\"url\": \"https://finviz.com/news/401017/brookfield-corporation-to-host-third-quarter-2026-results-conference-call\", \"source_type\": \"secondary\", \"supports\": \"Brookfield Corporation Q3 2026 results Nov 12, 2026 ~7:00 a.m. ET, call 10:00 a.m. ET\"}]",
   "track": "money",
   "legal_name": "Brookfield Asset Management Ltd.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "humain",
@@ -1505,7 +1797,18 @@
   "sources_json": "[{\"url\": \"https://www.revenuememo.com/p/xai-funding\", \"source_type\": \"secondary\", \"supports\": \"HUMAIN $3B in xAI Series E and 500 MW partnership\"}]",
   "track": "labs",
   "legal_name": "HUMAIN (Saudi Arabia PIF AI company) (stub node — added only for its xAI investment and data-center partnership)",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "janestreet",
@@ -1563,7 +1866,18 @@
   "sources_json": "[{\"url\": \"https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Second-Quarter-2026-Results/\", \"source_type\": \"primary\", \"supports\": \"$1B strategic investment from Jane Street following expanded commercial relationship in Q1 2026\"}]",
   "track": "neoclouds",
   "legal_name": "Jane Street",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "kkr",
@@ -1621,7 +1935,18 @@
   "sources_json": "[{\"url\": \"https://commercialobserver.com/2026/11/kkr-q3-2026/\", \"source_type\": \"secondary\", \"supports\": \"Fee-related earnings ~$1.3B record, AUM >$800B, $25B raised, >$40B distributions, CoolIT $4.75B and Atlantic Aviation sales\"}, {\"url\": \"https://finviz.com/news/419080/kkr-reports-record-quarterly-profit-of-16-billion-and-plans-over-40-billion-in-investor-distributions\", \"source_type\": \"secondary\", \"supports\": \"Adjusted net income ~$1.6B, adjusted EPS $1.78, $25B raised\"}, {\"url\": \"https://www.morningstar.com/news/business-wire/20261109283743/kkr-co-inc-reports-third-quarter-2026-results\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release (title only; fetch failed)\"}]",
   "track": "money",
   "legal_name": "KKR & Co. Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "mgx",
@@ -1679,7 +2004,20 @@
   "sources_json": "[{\"url\": \"https://www.thenationalnews.com/business/markets/2026/07/01/abu-dhabis-ai-investment-firm-mgx-raises-49bn-for-new-fund/\", \"source_type\": \"secondary\", \"supports\": \"Fund I USD 49bn close vs USD 45bn target (July 1 2026); 14 portfolio companies; Mubadala/G42 partners; Anthropic Series G and H, OpenAI 2025 round, Binance USD 2bn, Aligned consortium, TikTok US JV, French AI campus\"}, {\"url\": \"https://www.businesswire.com/news/home/20260720395324/en/AIP-MGX-and-BlackRocks-GIP-Close-Acquisition-of-Aligned-Data-Centers\", \"source_type\": \"primary\", \"supports\": \"MGX as consortium member in the ~USD 40bn Aligned acquisition closed July 20 2026\"}, {\"url\": \"https://www.mgx.ae/news-insights/aip-mgx-and-blackrocks-gip-close-acquisition-aligned-data-centers\", \"source_type\": \"primary\", \"supports\": \"MGX's own announcement of the Aligned close (not read in full)\"}, {\"url\": \"https://en.wikipedia.org/wiki/Stargate_LLC\", \"source_type\": \"secondary\", \"supports\": \"MGX listed as a Stargate equity partner (page not read in full; low confidence)\"}]",
   "track": "money",
   "legal_name": "MGX (MGX Fund Management Limited)",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": [
+   "disclosure"
+  ]
  },
  {
   "id": "pimco",
@@ -1737,7 +2075,18 @@
   "sources_json": "[{\"url\": \"https://evidinvest.com/blog/hyperscaler-shadow-debt-spv-map-2026-08-22\", \"source_type\": \"secondary\", \"supports\": \"PIMCO ~$18B anchor in Beignet notes; ~$10B+ anchor in Michigan\"}]",
   "track": "edges_finance",
   "legal_name": "PIMCO (Pacific Investment Management Co.)",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "softbank",
@@ -1795,7 +2144,18 @@
   "sources_json": "[{\"url\": \"https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf\", \"source_type\": \"primary\", \"supports\": \"Q2 FY2026 earnings presentation (Nov 10 2026): net loss JPY (1,115.3)bn Q2 / (768.0)bn H1, power-equipment loss JPY (597.2)bn / Silver Bands 7, NAV, LTV 15.9%, cash JPY 5.0tn, USD 56.5bn financing breakdown incl. USD 10bn loan using OpenAI shares and USD 7.4bn Intel prepaid forwards, bridge repaid, OpenAI USD 64.6bn / ~13%, SB Energy PORTS-Pike and Milam, Nvidia USD 3.0bn in SB Energy, Ampere closed Oct 1\"}, {\"url\": \"https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf\", \"source_type\": \"primary\", \"supports\": \"Investor briefing deck (title only; not read)\"}, {\"url\": \"https://in.investing.com/news/stock-market-news/softbank-q2-fy2026-slides-ai-losses-offset-by-record-financing-93CH-5692903\", \"source_type\": \"secondary\", \"supports\": \"Intel prepaid-forward derivative loss JPY 321.9bn; SVF segment gain $534M; debt-market vs asset-monetization split of the $56.5B; (mislabels H1 loss as quarterly)\"}, {\"url\": \"https://www.cnbc.com/2026/11/10/softbank-2q-earnings-tech-selloff.html\", \"source_type\": \"secondary\", \"supports\": \"Headline: ~$7B net loss in the quarter (title only; page not fetched)\"}]",
   "track": "money",
   "legal_name": "SoftBank Group Corp.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "tsla",
@@ -1853,7 +2213,18 @@
   "sources_json": "[{\"url\": \"https://www.revenuememo.com/p/xai-funding\", \"source_type\": \"secondary\", \"supports\": \"Tesla $2B Series E investment agreed 2026-01-16; SpaceX shares received March 2026\"}]",
   "track": "labs",
   "legal_name": "Tesla (stub node — added only for its $2B xAI investment)",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "valor",
@@ -1911,7 +2282,18 @@
   "sources_json": "[{\"url\": \"https://jbiznews.com/?p=384865\", \"source_type\": \"secondary\", \"supports\": \"Valor 7.3% stake; three GPU lease agreements; ~$20B obligations; PwC ~$9B related-party debt\"}]",
   "track": "edges_finance",
   "legal_name": "Valor Equity Partners / Valor Compute Infrastructure L.P.",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "etn",
@@ -1969,7 +2351,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001551182/000155118226000037/etn09302026exhibit99.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release (Nov 3, 2026): sales, growth split, segment profit, EPS, CFO/capex/FCF, segment orders/backlog growth, balance sheet, FY/Q4 guidance, COL Group, Dana RMT\"}, {\"url\": \"https://fourweekmba.com/ai-eaton-filing-electrical-backlog-reaches-20-4b-up-46/\", \"source_type\": \"secondary\", \"supports\": \"10-Q backlog dollars: Electrical Americas $15,993M, Electrical Global $4,381M; 77% organic Global backlog growth; net interest $198M; long-term debt $17.8B\"}, {\"url\": \"https://finsee.ai/earnings/etn/2026/q3/en/\", \"source_type\": \"secondary\", \"supports\": \"Capex +54.5% YoY (site arithmetic), buybacks paused, Boyd contribution estimate, 2027 outlook with Q4 report\"}]",
   "track": "buildout",
   "legal_name": "Eaton",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "pwr",
@@ -2027,7 +2420,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001050915/000119312526436949/d77812dex991.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release: revenue, operating income, net income, adjusted EBITDA, EPS, backlog by segment, cash flow, FCF definition, debt, notes issuance, acquisitions, FY2026 guidance\"}]",
   "track": "buildout",
   "legal_name": "Quanta Services",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "vrt",
@@ -2085,7 +2489,18 @@
   "sources_json": "[{\"url\": \"https://s205.q4cdn.com/554782763/files/content_files/Vertiv-Third-Quarter-2026-Earnings-Release.pdf\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 earnings release: sales, orders growth, operating profit, EPS, cash flow statement, adjusted FCF definition, balance sheet working capital, debt, guidance\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm\", \"source_type\": \"primary\", \"supports\": \"Same release filed as 8-K Exhibit 99.1 (Oct 28, 2026); SEC fetch failed, PDF copy used\"}, {\"url\": \"https://stocktwits.com/news-articles/markets/equity/vertiv-ceo-says-largest-infrastructure-buildout-is-accelerating-as-q3-earnings-beat-estimates-outlook-raised/cZU9WSQRB6z\", \"source_type\": \"secondary\", \"supports\": \"Guidance raise detail (from $13.8-14.2B / $6.65-6.75 EPS), capacity-investment commentary, ~16% share move Oct 28, 2026\"}]",
   "track": "buildout",
   "legal_name": "Vertiv",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "apld",
@@ -2143,7 +2558,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/form8-k.htm\", \"source_type\": \"primary\", \"supports\": \"8-K Nov 24 2026: PEPA commitment raised $2.0B to $2.5B, $1.035B remaining (Item 1.01/3.02); Items 7.01 lease and bridge\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-1.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 23 2026 release: 150 MW, 18-year lease, ~$5.4B base / ~$12.7B with renewals, 1H 2028 delivery, >$41B portfolio, ~75% IG, $5B Macquarie partnership\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 23 2026 release: $300M senior secured 364-day DDTL bridge at SOFR+300 for Delta Forge 1\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001144879/000114487926000059/apld-20260831.htm\", \"source_type\": \"primary\", \"supports\": \"10-Q Q1 FY27: revenue mix, operating loss, interest expense, net loss, CFO 63.9, capex 2,074.7, financing detail, cash and restricted cash, debt 112.6/6,263.9, redeemable NCI 2,010.9, preferred issuance, customer concentration 56/21/11%\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001144879/000114487926000044/apldq426earningsreleaseasf.htm\", \"source_type\": \"primary\", \"supports\": \"FY26 results (July 27 2026): FY revenue 611.3, CFO 89.7, capex 2,865.8, total debt $5.0B, $2.15B 6.750% and $1.59B 7.000% senior secured notes due 2031, 9.250% notes due 2030, Goldman revolver, $1.825B preferred units, ~1,410 MW / ~$36B base-term leases, Delta Forge 1 & 2 and Polaris Forge 3 leases with an IG hyperscaler, CoreWeave credit enhancement and Building 4 assignment MOU\"}, {\"url\": \"https://www.quiverquant.com/news/Applied+Digital+Revenue+Jumps+322%25+to+%24341.9+Million+in+Fiscal+First+Quarter\", \"source_type\": \"secondary\", \"supports\": \"Q1 FY27 summary (Oct 7 2026): revenue +322%, $3.7B cash incl. restricted, $6.4B debt, Polaris Forge 1 at 250 MW live, ~1.41 GW / ~$36B contracted\"}, {\"url\": \"https://marketchameleon.com/articles/b/2025/10/10/applied-digital-11-billion-ai-data-center-contracts-q1-2026\", \"source_type\": \"secondary\", \"supports\": \"Title only (not read this pass): Applied Digital secures $11B in AI data center contracts (CoreWeave leases, Oct 2025)\"}]",
   "track": "neoclouds",
   "legal_name": "Applied Digital",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "cifr",
@@ -2201,7 +2627,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000050/cifr-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 10-Q: income statement, nine-month cash flows, balance sheet, debt by instrument, revolver/LCs, Google warrants (24,178,576 shares, $0.01, $435M true-up) and $544.5M backstop asset, Barber Lake amendment terms ($359.3M overrun absorption, 50% reimbursement, 10-year AI-lab follow-on), Black Pearl lease (investment-grade hyperscaler, 15 years, 300 MW), commitments $1,610.1M, Oct 16 2026 $850M 0% 2032 converts ($15.31 conversion, $89.7M capped call), $165.9M 2030 note exchange, ATM $129.2M\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000047/cipherdigital_businessup.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 2 2026 business update: Q3 revenue split, adjusted EBITDA, EBITDA, interest, cash/restricted cash/bitcoin, pro forma debt table 6,700 and net debt 3,079, contracted revenue $16.6B/$28.4B, NOI $864M, WALT 17.3 years, campus-level terms, Barber Lake +$5.2B, site timelines, Anthropic/Fluidstack water commitment\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000047/exh991-q326_earningsxprxvf.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release (8-K Ex. 99.1) - URL located but fetch failed twice; not read\"}, {\"url\": \"https://finsee.ai/earnings/cifr/2026/q3/en/\", \"source_type\": \"secondary\", \"supports\": \"Q3 review: $409M change orders replaced by $50M upfront plus extension; Barber Lake build cost ~$13.0M/MW; 2030 converts >90% retired; removal of annual NOI schedule\"}, {\"url\": \"https://stocktwits.com/news-articles/markets/equity/cifr-stock-gains-cipher-extends-barber-lake-lease-to-20-years-revenue-tops-9b/cZMO7PhRBaw\", \"source_type\": \"secondary\", \"supports\": \"Sept 25 2026 announcement of Barber Lake extension: unnamed leading AI lab, ~$5.2B incremental, $3.8B to >$9B, $359.3M overrun absorption\"}, {\"url\": \"https://www.tikr.com/blog/cipher-digital-fell-38-after-selling-notes-the-november-2-report-has-to-show-the-capex-math\", \"source_type\": \"secondary\", \"supports\": \"Oct 30 2026: stock -38% after $850M note sale; Nov 2 report date; Barber Lake cost up 36-38% to nearly $3B; Amazon paying Black Pearl rent since August\"}]",
   "track": "neoclouds",
   "legal_name": "Cipher Digital (formerly Cipher Mining)",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "corz",
@@ -2259,7 +2696,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm\", \"source_type\": \"primary\", \"supports\": \"8-K Nov 30 2026: $1.125B senior secured delayed-draw bridge term loan, $925M drawn, Morgan Stanley Senior Funding agent, SOFR+3.50% with step-ups, 364 days, collateral, prepayment sweeps, $3.0B market-cap condition, Pecos County 50% cap\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 10-Q: AMD Leases ~530 MW five sites, 15 years + 3x5, 1,925 MW reservation to Dec 28 2028, none commenced; AMD warrant 30M shares at $23.47, 12,222 shares/MW, ~6.5M vested, $296.4M fair value / $295.0M deferred lease incentive, $137.3M liability; CoreWeave receivable $282,659K; ~$1.8B CoreWeave leases not commenced; debt by instrument; $100M revolver and $500M L/C undrawn; cash $803,941K + restricted $837,603K\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000028/q32026corescientificinc-ea.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release (Nov 5 2026): revenue by segment, operating income, net income, warrant/CVR gain, adjusted EBITDA, nine-month cash flows, cash and restricted cash, long-term debt 4,302.2, company CapEx 985.1, 485 MW / >$700M, deferred lease incentive 295.0, warrant issuance 296.4, Polaris acquisition cash 676.9\"}, {\"url\": \"https://investors.corescientific.com/news-events/press-releases/detail/146/core-scientific-announces-third-quarter-2026-results\", \"source_type\": \"primary\", \"supports\": \"IR copy of the Q3 release: liquidity and DSRA 1,744.2, cash 1,769.7 at June 30, CEO quotes\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000014/core-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 2026 10-Q: debt by instrument, future lease payments 6,087.7 plus ~$3.1B uncommenced, single-customer concentration language, Hunt County ~$233M, warrant liabilities, CORZW/CORZZ\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000013/q22026corescientificinc-ea.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 2026 release (July 28 2026): AMD partnership up to 2.5 GW, 15-year agreements ~530 MW across five sites, >$14B potential base contracted revenue, ~1.1 GW / >$24B potential contracted revenue, 437 MW billing mid-July\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000018/polarisclosingvf20260814.htm\", \"source_type\": \"primary\", \"supports\": \"Aug 14 2026: Polaris DS LLC acquisition completed for ~$444M cash, ~440 MW grid-connected power under OG&E agreements, Muskogee to ~1.5 GW\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000030/core-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 10-Q - URL located; fetch failed three times; not read\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/core-scientific-secures-amd-as-customer-at-five-sites/\", \"source_type\": \"secondary\", \"supports\": \"AMD site-by-site MW, delivery by end-2028, 192 MW expansion options at Hunt and Muskogee, warrants up to 30M shares\"}, {\"url\": \"https://theenergymag.com/news/market-news/core-scientific-amd-ai-infrastructure-expansion\", \"source_type\": \"secondary\", \"supports\": \"July 28 2026 AMD announcement; 30M warrants with 6.5M vesting at lease execution\"}, {\"url\": \"https://www.tradingkey.com/news/earnings/262282047-\", \"source_type\": \"secondary\", \"supports\": \"Colocation license fees 157.3 / power pass-through 57.6; liquidity decline 2.60B to 1.74B\"}, {\"url\": \"https://quartr.com/events/core-scientific-inc-corz-investor-update_oqh0wpCL\", \"source_type\": \"secondary\", \"supports\": \"Dec 10 2025 investor update: CoreWeave sole customer, >$10B over 12 years, 590 MW by early 2027, take-or-pay\"}, {\"url\": \"https://finviz.com/news/402874/core-scientific-inc-schedules-third-quarter-fiscal-year-2026-earnings-release-conference-call-and-webcast\", \"source_type\": \"secondary\", \"supports\": \"Oct 15 2026 scheduling notice: results Nov 5 2026 before market open, call 8:30 am ET\"}]",
   "track": "neoclouds",
   "legal_name": "Core Scientific, Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "dlr",
@@ -2317,7 +2765,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001297996/000110465926120212/dlr-ex99d2.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 supplemental: revenue, net income, Core FFO, adjusted EBITDA, bookings, backlog, pipeline GW, private capital, October bond issues, debt, cash, leverage, 2026 guidance\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001297996/000110465926120212/dlr-ex99d1.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release (8-K Ex. 99.1) — URL located but fetch failed; not read\"}, {\"url\": \"https://datacenterdynamics.com/en/news/digital-realty-launches-7bn-hyperscale-data-center-jv-with-blackstone\", \"source_type\": \"secondary\", \"supports\": \"$7B hyperscale development JV with Blackstone (Dec 2023; headline only)\"}]",
   "track": "buildout",
   "legal_name": "Digital Realty",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "eqix",
@@ -2375,7 +2834,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001101239/000110123926000178/a991eqix-q326xpr.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release (8-K Ex. 99.1): revenue, operating income, net income, AFFO, 9M cash flow lines, debt, cash, bookings, 2026 guidance, capex guidance, Texas/Georgia commitments\"}, {\"url\": \"https://d1io3yog0oux5.cloudfront.net/_704202ae4cb5ab0a153972ab46a8c1a1/equinix/news/2026-02-27_CPP_Investments_and_Equinix_to_Acquire_atNorth_1099.pdf\", \"source_type\": \"primary\", \"supports\": \"atNorth: US$4B enterprise value, CPP ~60% (~US$1.6B) / Equinix ~40%, Partners Group seller, US$4.2B financing package, ~800MW pipeline, 1GW secured power\"}, {\"url\": \"https://www.gic.com.sg/newsroom/all/equinix-agrees-to-form-greater-than-15b-jv-to-expand-hyperscale-data-centers-in-the-u-s-and-support-growing-ai-and-cloud-innovation/\", \"source_type\": \"secondary\", \"supports\": \">$15B xScale JV with GIC and CPP Investments for U.S. hyperscale data centers (headline; not read in full)\"}]",
   "track": "buildout",
   "legal_name": "Equinix",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "helix",
@@ -2433,7 +2903,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001692819/000169281926000017/vistra-20260630xearningsre.htm\", \"source_type\": \"primary\", \"supports\": \"Helix formed with KKR, KIA and NVIDIA; Vistra initial commitment up to $1.0B; Vistra preferred power provider\"}]",
   "track": "energy",
   "legal_name": "Helix Digital Infrastructure",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "iren",
@@ -2491,7 +2972,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000065/irenreportsq1-fy27result.htm\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 results (Nov 5 2026): revenue by segment, operating loss, net loss, adjusted EBITDA, three-month cash flow statement, balance sheet, net debt, backlog $20.3B, contracted ARR >$4B, $15B remaining FY27 capex, $9B/$6B funding language, prepayment language, new contract pricing ($40M and ~$22M per IT-MW, 90% prepayment), concentration language\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 10-Q: customer concentration 28/24/18%, borrowings by facility (converts 6,746; GPU 2.0 947 at 9.0%; GPU 3.0 355 at 9.51%; DDTL 409 SOFR+2.25%; USPP 1,571 at 5.96%), escrow releases Oct 1 2026, deferred revenue 2,544, RPO 6,347, lease contracted value 13,957, commitments 18,947, Dell POs ~$6.7B Sept 28 2026, ATM 59.4M/76.8M shares, Mirantis consideration, Microsoft Horizon 1 acceptance and design change\"}, {\"url\": \"https://irisenergy.gcs-web.com/news-releases/news-release-details/iren-release-q1-fy27-results-november-5-2026\", \"source_type\": \"primary\", \"supports\": \"Announcement that Q1 FY27 results would be released Nov 5 2026\"}]",
   "track": "neoclouds",
   "legal_name": "IREN",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "related",
@@ -2549,7 +3041,18 @@
   "sources_json": "[{\"url\": \"https://www.commercialsearch.com/news/related-blackstone-obtain-16b-for-michigan-oracle-project/\", \"source_type\": \"secondary\", \"supports\": \"Related Digital/Blackstone $16B Michigan financing, April 27, 2026\"}]",
   "track": "edges_finance",
   "legal_name": "Related Digital (Related Companies)",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "stack",
@@ -2607,7 +3110,18 @@
   "sources_json": "[{\"url\": \"https://octus.com/resources/articles/banks-prep-series-of-multibillion-dollar-debt-offerings-for-oracle/\", \"source_type\": \"secondary\", \"supports\": \"STACK Infrastructure New Mexico $18B debt incl. bonds; SMBC/MUFG/BNP/GS arrangers\"}]",
   "track": "edges_finance",
   "legal_name": "STACK Infrastructure",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "wulf",
@@ -2665,7 +3179,18 @@
   "sources_json": "[{\"url\": \"https://www.globenewswire.com/news-release/2026/11/06/3397443/0/en/terawulf-reports-third-quarter-2026-results.html\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release (Nov 6 2026): revenue split, operating loss, net income, 728.4 warrant/derivative gain, 95.0 Abernathy gain, adj EBITDA, nine-month cash flows, balance sheet, warrant liabilities 1,088.2, converts 491.5/1,627.3, LTD 81.3/3,032.1, cash 1,602.1 / 2,355.3 incl. restricted, Abernathy proceeds schedule, revolver 250->400, CB-4/CB-5, Justified/Anthropic $19B, Muskie 1 GW, $8-10M per MW, Q3 2025 comparatives\"}, {\"url\": \"https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 4 2026 8-K: three Credit Support Agreements (CB-1/2/3) among Raylan Data LLC, TeraWulf, Justified DataPower LLC, Anthropic PBC and Google LLC; effectiveness at final data-hall commencement; termination on Anthropic IG rating for 3 months; Google may assume lease or pay termination fee and acquire equity in Raylan; lease amendments; no dollar cap disclosed; Ex. 10.1 form of agreement, Ex. 99.1 press release\"}, {\"url\": \"https://investors.terawulf.com/news-events/press-releases/detail/148/terawulf-secures-google-credit-backstop-for-project-financing-in-support-of-19-billion-anthropic-lease-executes-definitive-fluor-epc-agreement\", \"source_type\": \"primary\", \"supports\": \"Nov 4 2026 press release: Google 'contractual credit support for anticipated debt financing' for Justified; Alphabet AA+/Aa2; Fluor Enterprises definitive EPC for three data center buildings, GMP being established, ready-for-service late 2027 through Q2 2028; no financing size\"}, {\"url\": \"https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-067100/wulf-20261023.htm\", \"source_type\": \"primary\", \"supports\": \"Oct 23 2026 8-K: Amendment No. 1 to May 7 2026 Revolving Credit Agreement, Morgan Stanley Senior Funding agent, commitments $250M to ~$400M, ~$150M uncommitted accordion, LC sublimit eliminated, collateral release; rate/maturity not disclosed; full agreement to be filed with Q3 10-Q\"}, {\"url\": \"https://investors.terawulf.com/news-events/press-releases/detail/146/terawulf-expands-contracted-power-capacity-at-its-muskie-data-campus-to-1-gw\", \"source_type\": \"primary\", \"supports\": \"Oct 5 2026: amended and restated electric service agreement with Kentucky Power (AEP), 500 MW to 1 GW, second phase advanced 2030 to 2029 subject to KPSC approval, first 500 MW ramping 2028, up to 2 GW evaluated, no tenant named\"}]",
   "track": "neoclouds",
   "legal_name": "TeraWulf",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "vantage",
@@ -2723,7 +3248,20 @@
   "sources_json": "[{\"url\": \"https://www.itiger.com/news/1137212418\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg (Oct 24, 2025): $38B = $23.25B Texas + $14.75B Wisconsin senior secured facilities; 4yr + 2x1yr; ~250bp; JPMorgan/MUFG lead; Wells Fargo, BNP, Goldman, SMBC, SocGen allocations; Oracle tenant for OpenAI\"}, {\"url\": \"https://www.bnnbloomberg.ca/business/company-news/2026/08/13/vantage-data-centers-explores-ipo-at-us100-billion-valuation-or-sale-sources-say/\", \"source_type\": \"secondary\", \"supports\": \"Reuters (Aug 13, 2026): IPO at ~$100B or sale as soon as 2027; ~$10B raise; ~$11B raised since late 2023 incl. $9.2B equity led by DigitalBridge/Silver Lake; Wisconsin Stargate campus with Oracle/OpenAI\"}, {\"url\": \"https://www.businesswire.com/news/home/20250819333311/en/Vantage-Data-Centers-Unveils-Plans-for-%E2%80%9CFrontier%E2%80%9D-a-25B-Mega-campus-in-Texas-to-Meet-Unprecedented-AI-Demand\", \"source_type\": \"primary\", \"supports\": \"Vantage press release (Aug 19, 2025): Frontier, $25B mega-campus in Texas (headline; not read in full)\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/vantage-breaks-ground-on-texas-gigawatt-data-center-campus-for-openai/\", \"source_type\": \"secondary\", \"supports\": \"Frontier groundbreaking; gigawatt-scale Texas campus for OpenAI (headline)\"}, {\"url\": \"https://www.themiddlemarket.com/latest-news/jpmorgan-mufg-lead-22b-debt-financing-for-vantages-frontier\", \"source_type\": \"secondary\", \"supports\": \"Aug 21, 2025: JPMorgan/MUFG lead $22B debt financing for Frontier; DigitalBridge/Silver Lake-backed (paywalled headline)\"}]",
   "track": "buildout",
   "legal_name": "Vantage Data Centers",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": [
+   "disclosure"
+  ]
  },
  {
   "id": "be",
@@ -2781,7 +3319,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001664703/000162828026066890/ex991_q326financialresults.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue, margins, operating income, net income, EBITDA, operating cash flow, capex, cash, debt, shares, raised 2026 guidance, risk-factor language\"}, {\"url\": \"https://www.tikr.com/blog/bloom-energy-gains-as-oracles-2-8-gw-deal-and-25-billion-brookfield-pact-set-a-high-bar\", \"source_type\": \"secondary\", \"supports\": \"Oracle up to 2.8 GW (1.2 GW contracted, up to 2.45 GW Project Jupiter); Brookfield partnership expanded from $5B to $25B; 'not booked revenue'\"}, {\"url\": \"https://www.businesswire.com/news/home/20251013114760/en\", \"source_type\": \"primary\", \"supports\": \"Oct 13, 2025 Business Wire release on the Brookfield-Bloom $5B partnership (not read; URL from search)\"}, {\"url\": \"https://ground.news/article/bloom-energy-shares-soar-25-after-striking-deal-with-brookfield-to-provide-fuel-cells-to-ai-data-centers\", \"source_type\": \"secondary\", \"supports\": \"Headline only: Brookfield deal to provide Bloom fuel cells to AI data centers (Oct 2025)\"}]",
   "track": "energy",
   "legal_name": "Bloom Energy",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "ceg",
@@ -2839,7 +3388,18 @@
   "sources_json": "[{\"url\": \"https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: GAAP net income $1,835M, adjusted operating earnings $1,792M, 2026 EPS guidance $12.50-12.80, Google 890 MW / >$4.3B PPA and 2,700 MW load-following, Amazon 690 MW / >$3B Calvert Cliffs, Peak+ 270 MW, DOE conditional $5.0B FFB loan at UST+0.375%, RISEC $715M, Calpine costs\"}, {\"url\": \"https://www.constellationenergy.com/news/2026/10/google-and-constellation-announce-landmark-agreement-to-bring-890-mw-of-new-nuclear-capacity-to-pjm-grid.html\", \"source_type\": \"primary\", \"supports\": \"Google 20-year agreement, 890 MW across 11 units, $4.3B investment (Oct 6 2026; title only)\"}, {\"url\": \"https://www.constellationenergy.com/news/2026/09/constellation-and-amazon-announce-20-year-power-purchase-agreement-at-calvert-cliffs.html\", \"source_type\": \"primary\", \"supports\": \"Amazon 20-year PPA at Calvert Cliffs (Sept 30 2026; title only)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1168165/000186827526000104/ceg-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 2026 10-Q (H1 cash-flow figures retained in native_notes)\"}]",
   "track": "energy",
   "legal_name": "Constellation Energy",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "exc",
@@ -2897,7 +3457,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001109357/000110935726000092/exc-20261030ex991.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 earnings release 8-K Ex 99.1 (sec.gov copy could not be fetched; content read via the last10k mirror below)\"}, {\"url\": \"https://last10k.com/sec-filings/exc/0001109357-26-000092.htm\", \"source_type\": \"primary\", \"supports\": \"Mirror of the 8-K/Ex 99.1: 9M cash flow statement (CFO 5,404; capex 6,799; investing -6,787; financing 2,302; LTD issued 4,425; retired 1,600; stock issued 483; dividends 1,294), Q3/9M revenue, net income, adjusted operating earnings, guidance sentence, 'Completed 2026 planned debt financings'\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001109357/000110935726000095/exc-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Form 10-Q: consolidated and utility-level cash flows, debt balances, capex by utility, LTD issuances by utility\"}, {\"url\": \"https://finviz.com/news/412437/exelon-reports-third-quarter-2026-results\", \"source_type\": \"primary\", \"supports\": \"Business Wire republication of the release: segment results, PECO/DPL bond issues, Pepco MD rate case $51M at 9.40% ROE, cash and debt balances, dividend $0.42\"}, {\"url\": \"https://www.mitrade.com/insights/news/live-news/article-8-2220090-20261031\", \"source_type\": \"secondary\", \"supports\": \"Q3 call transcript: 11 GW high-probability, 23 GW cluster studies, $41.7B plan, $12-17B transmission and $3-7B storage upside, ComEd ICC order by Dec 15, equity $3.4B through 2029 / ATM, FFO/debt ~14%, PJM 11.5 GW shortfall, backstop proposal changes, price cap support\"}, {\"url\": \"https://www.utilitydive.com/news/exelon-energy-storage-new-jersey-earnings/873423/\", \"source_type\": \"secondary\", \"supports\": \"Nov 2, 2026: 11 GW split 9 ComEd / 2 Mid-Atlantic, 23 GW pipeline split 14/9, transmission $16.3B through 2029, NJ 500 MW battery ~$1B, FERC partial approval of PJM backstop/IRAS, Q3 revenue ~$7.3B vs ~$6.7B\"}]",
   "track": "energy",
   "legal_name": "Exelon (parent of ComEd)",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "gev",
@@ -2955,7 +3526,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: orders, revenue, net income, EBITDA, CFO, capex, FCF and definition, cash, buybacks, backlog $197B, 64 GW + 58 GW gas backlog/SRAs, guidance, $6B capex plan, Trench, Prolec GE\"}, {\"url\": \"https://www.power-eng.com/gas/turbines/data-centers-drive-record-surge-in-ge-vernova-power-equipment-orders-as-turbine-slots-tighten-through-2030/\", \"source_type\": \"secondary\", \"supports\": \"April 23, 2026: ~20% of 100 GW under contract tied to data centers; pricing +10-20 points $/kW; ~10 GW of 2029-2030 slots left; 20 GW -> 24 GW output targets\"}, {\"url\": \"https://crusoe.ai/newsroom/ge-vernova-and-crusoe-announce-major-29-unit-gas-turbine-deal/\", \"source_type\": \"secondary\", \"supports\": \"Headline only (July 22, 2025): GE Vernova-Crusoe 29-unit gas turbine deal\"}]",
   "track": "energy",
   "legal_name": "GE Vernova",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "nrg",
@@ -3013,7 +3595,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001013871/000101387126000022/nrgq32026ex991.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 8-K Ex. 99.1: revenue, net income, adjusted EBITDA, 9M CFO/capex/FCFbG, debt issued/repaid, credit facility flows, buybacks, dividends, cash $148M, debt ~$22.9B, 4.9 GW / $4.0B LS Power sale and use of proceeds, 2026 reaffirmed and 2027 initiated guidance, 1.2 GW BYOP on track\"}]",
   "track": "energy",
   "legal_name": "NRG Energy",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "nee",
@@ -3071,7 +3664,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0000753308/000075330826000077/neeq32026exhibit99.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue, net income, adjusted earnings, 9M cash flows, debt issued/retired, dividends, debt balances, backlog 36.7 GW, federal hubs 16.5 GW/$5.7B, Paducah, Duane Arnold Q1 2029 and $1.9B DOE loan, Point Beach PPA, guidance, Dominion timing\"}, {\"url\": \"https://thenextweb.com/news/duane-arnold-nuclear-restart-1-9bn-doe-loan-google\", \"source_type\": \"secondary\", \"supports\": \"DOE loan up to $1.9B closed Sept 8, 2026; Duane Arnold 615 MW; Google 25-year PPA for output with ~50 MW to CIPCO; Google covers cost of power\"}, {\"url\": \"https://www.ans.org/news/article-7501/nextera-and-google-ink-a-deal-to-restart-duane-arnold/\", \"source_type\": \"secondary\", \"supports\": \"Google-NextEra Duane Arnold deal announced Oct 28, 2025 (article paywalled beyond lede)\"}]",
   "track": "energy",
   "legal_name": "NextEra Energy",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "tln",
@@ -3129,7 +3733,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001622536/000162253626000084/a20261103q32026earningsrel.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue, net income, Adjusted EBITDA/FCF and reconciliation, 9M cash flows, debt, cash, liquidity, 2026/2027 guidance, capacity monetization $1.5B/$1.3B, ASR $1.5B, buybacks, hedging\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001622536/000162253626000086/tln-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"10-Q: Deferred Capacity Obligation structure ($1.5B advance, $157M discount, liability, June 2027-May 2029 repayment via PJM), cleared MW 6.5/6.0 GW, expected capacity revenues $3,511M, 89% top-ten credit exposure, Q3 buybacks $204M\"}, {\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/11/03/talen-energy-tln-q3-2026-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Call: AWS ramp (120 MW increments, 840 MW minimum in 2029, 360 MW after 2029), ~35% contracted margin, ~300 MW uncontracted, ~4 GW powered land, 2028 outlook $48/$53 per share, leverage back to 3.5x in H2 2027, PJM BRA/large-load demand response comments, ~42.9M shares post-ASR\"}]",
   "track": "energy",
   "legal_name": "Talen Energy",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "vst",
@@ -3187,7 +3802,18 @@
   "sources_json": "[{\"url\": \"https://www.prnewswire.com/news-releases/vistra-reports-third-quarter-2026-results-302931798.html\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release: revenue, net income, Ongoing Ops Adjusted EBITDA, 9M cash flows, debt issued/repaid, buybacks, dividends, cash, liquidity, 2026/2027 guidance tables incl. capex, hedges, Cogentrix ~$2.2B cash, New Era 207 MW PPA, Pulaski/Microsoft\"}, {\"url\": \"https://www.stocktitan.net/news/VST/vistra-reports-third-quarter-2026-hpspn5nc6zju.html\", \"source_type\": \"primary\", \"supports\": \"Same release text: Cogentrix close and assumed-debt repayment, Series A redemption, pro forma liquidity $5.4B, buyback $6.7B cumulative, $1.5B added, $2.5B remaining, 339M shares\"}, {\"url\": \"https://finviz.com/news/396792/vistra-to-report-third-quarter-results-on-nov-6-2026\", \"source_type\": \"secondary\", \"supports\": \"Q3 results date Nov 6, 2026\"}]",
   "track": "energy",
   "legal_name": "Vistra",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "anet",
@@ -3245,7 +3871,18 @@
   "sources_json": "[{\"url\": \"https://s21.q4cdn.com/861911615/files/doc_news/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results-2026.pdf\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release PDF (company IR host): income statement, nine-month cash flow (CFO 3,977.4; PP&E 184.9; investing -3,659.1; financing +9.5; no repurchases), balance sheet (cash 2,288.1; securities 12,070.9; deferred revenue 5,102.2 + 1,737.3; no debt), non-GAAP reconciliation, Q4 2026 guidance\"}, {\"url\": \"https://www.arista.com/company/news/press-release/25025-pr-20261103\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release HTML (Nov 3, 2026): revenue +58.5% y/y, +20.5% q/q, margins, EPS, guidance, CEO/CFO quotes; financial tables are images\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm\", \"source_type\": \"primary\", \"supports\": \"EDGAR 8-K Exhibit 99.1 (identified by search; not fetched because sec.gov was blocked)\"}, {\"url\": \"https://www.stocktitan.net/sec-filings/ANET/10-q-arista-networks-inc-quarterly-earnings-report-3ef46a099497.html\", \"source_type\": \"primary\", \"supports\": \"10-Q for quarter ended 2026-09-30 (hosted copy of the EDGAR filing, filed Nov 3, 2026): purchase commitments $11.4B (9.3B/2.1B split), supplier deposits, RPO $8.6B, deferred revenue 6,839.5, no repurchases / $817.9M remaining, liquidity $14.4B, annual end-customer percentages 16%/26% for 2025, concentration risk language, inventory and deferred COGS detail\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000254/anet-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"EDGAR copy of the 10-Q (identified by search; not fetched because sec.gov was blocked)\"}, {\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/11/04/arista-anet-q3-2026-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Q3 2026 earnings call: CFO figures (~$1.2B CFO, capex $100.7M, deferred revenue ~$6.8B down from $6.9B, product deferred -$86M, inventory $3.2B, purchase commitments $11.4B vs $9.7B, $817.9M repurchase capacity, cash ~$14.4B), FY2026 ~$13.3B, FY2027 +38-40% (~$18.5B), 'M&M' 10% customers and 3-4 expected in 2027, AI fabric $3.5B -> ~$7B\"}, {\"url\": \"https://www.xtb.com/en/market-analysis/arista-networks-shares-jump-6-after-earnings-revenue-growth-hits-its-highest-level-since-ipo\", \"source_type\": \"secondary\", \"supports\": \"Deferred revenue $6.84B down $26M q/q, 'first quarterly decline since June 2023'; consensus comparisons\"}]",
   "track": "buildout",
   "legal_name": "Arista Networks",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "dell",
@@ -3303,7 +3940,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000050/exhibit991earnings8kq3fy27.htm\", \"source_type\": \"primary\", \"supports\": \"FY27 Q3 press release (8-K Ex. 99.1, Nov 24 2026): revenue 54,937 (+103%); ISG 41,974; AI-optimized servers 22,031 (+291%); operating income 7,442; net income 5,673; CFO 4,459 (9M 10,765); capex and capitalized software 985 (9M 3,187); FCF 3,474 (9M 7,578); adjusted FCF 4,288 (9M 15,602) with financing-receivables add-back 661 (9M 7,065) and operating-lease equipment 153 (9M 959); investing -925; financing -1,507; proceeds from debt 7,851; repayments 4,528; buybacks 4,379; dividends 398; cash 13,553; short-term debt 6,492; long-term debt 31,205; financing receivables 13,182 ST / 7,758 LT; backlog $132.3B; orders $60.2B; FY27 guide $202.0B revenue, $78.0B AI servers; Q4 guide $56.3B\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm\", \"source_type\": \"primary\", \"supports\": \"FY27 Q2 press release (Sep 1 2026): prior-quarter comparatives, backlog $95B, orders $60.9B, prior FY27 guidance\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_8k.htm\", \"source_type\": \"primary\", \"supports\": \"IREN 8-K (Nov 3 2025): ~$5.8B purchase agreement with Dell Marketing L.P.\"}, {\"url\": \"https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/\", \"source_type\": \"primary\", \"supports\": \"Oracle statement Nov 20 2026: funding 'including vendor financing' is in place for the OpenAI contract; vendors not named (context for Dell's financing receivables; no link asserted)\"}, {\"url\": \"https://www.techtimes.com/articles/331670/20261127/nvidia-reportedly-tells-dell-super-micro-stop-server-shipments-southeast-asia.htm\", \"source_type\": \"secondary\", \"supports\": \"WSJ via TechTimes (Nov 26-27 2026): Nvidia reportedly told Dell and Super Micro to pause server shipments to four Southeast Asian countries after the BIS rule (headline only; not read)\"}]",
   "track": "buildout",
   "legal_name": "Dell Technologies",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "intc",
@@ -3361,7 +4009,18 @@
   "sources_json": "[{\"url\": \"https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 press release (Oct 29, 2026): revenue 16,513 (+21%), segments, GAAP operating income 2,522, net income attributable 3,320, CFO 5,082, PP&E 4,219, incentives 48, partner contributions 847, finance lease payments 119, adjusted FCF 1,639 and definition, investing -19,590, financing +23,309, nine-month cash flow (equity offering 22,617; term debt 13,000/-9,000; partner contributions 5,032 / distributions -14,442; Escrowed Shares MTM -12,614), cash 21,846, ST investments 32,159, debt 50,134, Q4 guidance, $23B equity offering, Escrowed Shares/Department of Commerce, Altera deconsolidation, headcount\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000188/intc-20261029.htm\", \"source_type\": \"primary\", \"supports\": \"8-K cover (report date Oct 29, 2026; quarter ended Sept 26, 2026) referencing Ex. 99.1 'Intel Reports Third-Quarter 2026 Financial Results'\"}, {\"url\": \"https://www.intc.com/news-events/press-releases/detail/1779/intel-announces-upsize-and-pricing-of-20-billion-common-stock-offering\", \"source_type\": \"primary\", \"supports\": \"Title only (not read): Intel announces upsize and pricing of $20B common stock offering (Aug 2026); the Q3 release reports the completed offering as $23B\"}, {\"url\": \"https://www.marketbeat.com/originals/intels-breakout-quarter-more-than-a-beat-its-a-declaration/\", \"source_type\": \"secondary\", \"supports\": \"Oct 2025 context: US government funding $5.7B received in Q3 2025; SoftBank $2.0B received; Altera/Mobileye proceeds $5.2B; Nvidia $5.0B expected to close Q4 2025; cash $30.9B at Q3 2025\"}, {\"url\": \"https://www.marketscreener.com/news/intel-posts-a-solid-quarter-ce7d5dd9dd89f427\", \"source_type\": \"secondary\", \"supports\": \"Oct 24, 2025: US government became largest shareholder in Aug 2025 with 10% after an $8.9B federal investment; Nvidia $5B investment and CPU/GPU partnership; accounting for the government stake described as unprecedented\"}, {\"url\": \"https://parameter.io/nvidia-nvda-reveals-massive-17b-spacex-investment-in-latest-sec-filing/\", \"source_type\": \"secondary\", \"supports\": \"Aug 2026 13F coverage: Nvidia's Intel holding worth ~$30B at mid-2026 quarter end (from $5B investment), confirming the stake closed and is held\"}]",
   "track": "chips",
   "legal_name": "Intel",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "mu",
@@ -3419,7 +4078,18 @@
   "sources_json": "[{\"url\": \"https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026\", \"source_type\": \"primary\", \"supports\": \"Micron GlobeNewswire release Nov 19 2026: fiscal Q1 results Dec 17 2026, 2:30 pm MT\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm\", \"source_type\": \"primary\", \"supports\": \"Q4 FY26 press release: revenue 54,229; GAAP operating income 43,751; net income 37,701; Q4 CFO 43,973, PP&E 11,110, adjusted FCF 33,199; FY26 CFO 89,675, PP&E 30,712, adjusted FCF 62,308, customer contract liability deposits 12,747, debt repaid 10,043, repurchases, dividends; cash/investments 73.48B; debt 5,179; noncurrent customer contract liabilities 12,895; business unit revenue; Q1 FY27 guidance; dividend declared Sept 30, 2026\"}, {\"url\": \"https://www.marketbeat.com/instant-alerts/transcript-micron-technology-q4-earnings-call-highlights-2026-09-30/\", \"source_type\": \"secondary\", \"supports\": \"Call highlights (Sept 30, 2026): 1H FY27 capex ~$25B incl. ~$11.5B in Q1, 2H higher, capex raised vs prior plans; 26 SCAs, >35% of revenue through 2030, ~$150B RPO, $32B customer financial commitments mostly cash deposits, >75% of 2027 output committed, vast majority of 2027 HBM bits agreed; NV-HBM with Nvidia; fab timelines; capital-return step-up from Dec 9\"}]",
   "track": "chips",
   "legal_name": "Micron",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "smci",
@@ -3477,7 +4147,18 @@
   "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q1 FY27 10-Q: 44.0% customer; AR 49.0%/16.8%; RPA $1,790.0M limit, $275.6M sold; JPM revolver $2,000,000K drawn; CTBC $1,763,893K; convertibles $700M/$1,725M/$2,300M; deferred revenue $4,329.3M + $1,336.4M; RPO ~$5,665.7M; purchase obligations $33.3B; SEC/DOJ subpoenas; ITGC material weakness; cash $6,897.5M; $1.25B ATM unused\"}, {\"url\": \"https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx\", \"source_type\": \"primary\", \"supports\": \"FY27 Q1 press release (Nov 3, 2026), company IR copy: net sales 19,945.8, gross margin 12.7%, operating income 2,064.5, net income 1,594.2, EPS, full cash flow statement (CFO -434.0; PP&E -41.6; investing -46.6; financing -135.3 incl. RPA 43.4 and preferred dividends -63.7), balance sheet (cash 6,897.5; AR 9,685.2; inventories 15,053.6; bank debt 3,977.1; convertibles 4,668.9; deferred revenue 5,665.7; preferred 4,226.3), Q2 FY27 and FY27 guidance, concentration risk language, auditor-procedures disclaimer\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000026/exhibit991_20260930.htm\", \"source_type\": \"primary\", \"supports\": \"EDGAR 8-K Exhibit 99.1 of the same release (identified by search; not fetched because sec.gov was blocked)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000027/smci-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"10-Q for quarter ended 2026-09-30 (identified by search; NOT read - sec.gov blocked); cited by secondary sources for 44% customer, AR concentration, $1.79B receivables purchase agreement, material weakness\"}, {\"url\": \"https://www.fool.com/earnings/call-transcripts/2026/11/04/super-micro-smci-q1-2027-earnings-call-transcript/\", \"source_type\": \"secondary\", \"supports\": \"Q1 FY27 earnings call: FCF -$481M, 44% customer vs 28% FY26, AR concentration 49%/17%, net debt $1.7B, $1.8B receivables facility, covenant compliance, preferred dividend ~$75M/quarter, no equity raises planned, catch-up revenue ~$2.3B, capex guide $70-80M, FY27 GM 11.8-12.2%, cash conversion cycle 97 days, quiet period Dec 11\"}, {\"url\": \"https://finwire.io/news/general/super-micros-44-customer-concentration-raises-the-risk-behind-growth\", \"source_type\": \"secondary\", \"supports\": \"44% single customer in Q1 FY27; FCF -$481M; DPO 13 days; cash conversion metrics; open board review\"}, {\"url\": \"https://www.panabee.com/news/super-micro-computer-earnings-q1-2027\", \"source_type\": \"secondary\", \"supports\": \"10-Q-attributed items: Receivables Purchase Agreement up to $1.79B; 44% customer; two customers 49% of AR; material weakness in IT general controls at 2026-09-30; active SEC/DOJ subpoenas; finished goods inventory ~$11.6B; related parties Ablecom/Compuware\"}, {\"url\": \"https://www.supermicro.com/de/pressreleases/supermicro-announces-pricing-equity-and-equity-linked-financing-transactions-fund-ai?mlg=0\", \"source_type\": \"primary\", \"supports\": \"June 11, 2026 pricing: $1.25B common at $27.50; $3.75B of 7.0% Series A Mandatory Convertible Preferred (depositary shares, conversion June 2029); $1.25B ATM; use of proceeds for components against ~$39B of orders (pre-window context for the $4.2B preferred on the balance sheet)\"}]",
   "track": "buildout",
   "legal_name": "Super Micro Computer",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "cbrs",
@@ -3535,7 +4216,18 @@
   "sources_json": "[{\"url\": \"https://www.datacenterdynamics.com/en/news/cerebras-secures-microsoft-as-a-customer/\", \"source_type\": \"secondary\", \"supports\": \"Microsoft as third hyperscaler customer (Q3 call); Q3 revenue $231M; RPO $26.1B; ~5% of OpenAI contract value subject to 90-day cancellation option\"}, {\"url\": \"https://fourweekmba.com/ai-cerebras-runs-late-on-openais-750mw-owes-delay-credits/\", \"source_type\": \"secondary\", \"supports\": \"OpenAI delivery delay, credits, termination right (Q3 10-Q / call)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 release (8-K exhibit): revenue split, operating and net loss, nine-month cash flow statement, cash/investments/restricted cash, Working Capital Loan balance, deferred revenue, customer deposits, RPO $26.1B, Q4 and FY2026 guidance, 'triple revenue in 2027'\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056357/cbrs-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"Q2 2026 10-Q: OpenAI Working Capital Loan terms (6%, matures by Dec 31 2032), OpenAI warrant, RPO attribution to the OpenAI MRA\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm\", \"source_type\": \"primary\", \"supports\": \"Q3 2026 10-Q (filed Nov 12 2026): Customer A 38%/45%, B 34%/25%, C <10%; AR A <10%, B 64%, C 16%; RPO $26.1B; MRA 750 MW committed, option to 2.0 GW by end-2030; capacity shortfall, service credits from Oct 1 2026, 90-day tranche termination, <5% terminable in 2026; warrant 33,445,026 Class N at $0.00001, 10,033,508 exercised as of Sept 30; Working Capital Loan $829.1M, 6%, matures by Dec 31 2032, repayment after final tranche of initial 250 MW; cash $3,074.8M, securities $4,286.0M, $850M revolver; Q4 leases ~$217.8M\"}]",
   "track": "chips",
   "legal_name": "Cerebras Systems Inc.",
-  "tier": "full"
+  "tier": "full",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  },
  {
   "id": "crux",
@@ -3593,6 +4285,17 @@
   "source_primary_url": "https://www.stocktitan.net/sec-filings/GOOG/10-q-alphabet-inc-quarterly-earnings-report-9e9e43ebd2ea.html",
   "sources_json": "[{\"url\": \"https://www.techtimes.com/articles/332116/20261203/google-tpu-lease-meta-nears-deal-75-blackstone-backed-crux-ai-capacity-not-yet-online.htm\", \"source_type\": \"secondary\", \"supports\": \"Crux history (May 18 announcement, Sept 9 launch, Sloss), Blackstone $5B majority, $22B loan from ten banks (Reuters Sept 2026), $29B request (Bloomberg Nov 30), 500 MW 2027 target, Meta ~375 MW five-year lease (Bloomberg Dec 2)\"}, {\"url\": \"https://finance.yahoo.com/technology/ai/articles/meta-nears-ai-chip-deals-194825234.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Dec 2 2026: Meta near Crux (~375 MW, 75% of 500 MW) and Google Cloud TPU deals, each tens of billions; terms could change\"}]",
   "track": "hyperscalers",
-  "tier": "context"
+  "tier": "context",
+  "debt_fixed_usd_m": null,
+  "debt_floating_usd_m": null,
+  "floating_share_pct": null,
+  "wtd_avg_rate_pct": null,
+  "interest_expense_usd_m": null,
+  "interest_coverage": null,
+  "maturities_usd_m": null,
+  "undrawn_facilities_usd_m": null,
+  "rate_hedges_note": null,
+  "rate_sensitivity_100bp_usd_m": null,
+  "risks": null
  }
 ]

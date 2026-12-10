@@ -29,6 +29,8 @@ Fill on any flow that provisions capacity against a buyer's demand; leave null o
 
 Add only like units within one layer; never derive a single double-count ratio.
 
+`filed_by` records whose filing the flow appears in: `buyer`, `seller`, `both` or `guarantor`. Null until read.
+
 ## Obligations (planned; `data/obligations.json`)
 
 One row per disclosed obligation per company per as-of date, ordered from most to least recognized:

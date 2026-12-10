@@ -82,8 +82,10 @@
           "yes",
           "no",
           "conditional",
+          "unstated",
           null
-        ]
+        ],
+        "description": "In the filing's words; 'unstated' when the filing gives the amount but is silent on cancellability"
       },
       "on_balance_sheet": {
         "type": "boolean"
