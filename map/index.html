@@ -12,7 +12,7 @@
 /* Layout: one wide SVG, three columns (money · core loop · physical), lanes stacked inside each column, flows drawn as ribbons between them. Legend doubles as the filter. */
 :root{
   --bg:#000000; --fg:#ffffff; --muted:#8a8a8a; --dim:#3a3a3a; --panel:#111111;
-  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --yellow:#FFFF00;
+  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --lilac:#E6A3FF; --yellow:#FFFF00;
   --sans:'Montserrat',system-ui,-apple-system,Segoe UI,sans-serif;
   color-scheme:dark;
 }
@@ -38,7 +38,7 @@ svg{display:block;min-width:1180px;width:100%;height:auto;font-family:var(--sans
 .node text,.lane{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .node text{fill:var(--fg);font-size:13px;cursor:pointer}
 .node.ctx text{fill:var(--muted)}
-.node.sel circle{fill:var(--yellow)} .node.sel text{fill:var(--yellow);font-weight:800}
+.node.sel circle{fill:var(--fg);stroke:var(--fg);stroke-width:3;r:9} .node.sel text{fill:var(--fg);font-weight:800;font-size:15px}
 .node.off circle,.node.off text{opacity:.25}
 path.flow{fill:none;stroke-linecap:round;cursor:pointer;transition:opacity .12s}
 path.flow.off{opacity:.04 !important}
@@ -58,7 +58,9 @@ path.flow.hi{opacity:1 !important}
 <div class="legend" id="legend">
   <button data-f="cyan" aria-pressed="true"><i style="--c:var(--cyan)"></i>Chips, compute, cloud, power</button>
   <button data-f="pink" aria-pressed="true"><i style="--c:var(--pink)"></i>Equity, warrants, convertibles</button>
-  <button data-f="purple" aria-pressed="true"><i style="--c:var(--purple)"></i>Debt, leases, guarantees, JVs</button>
+  <button data-f="purple" aria-pressed="true"><i style="--c:var(--purple)"></i>Debt: loans, bonds, project finance</button>
+  <button data-f="lilac" aria-pressed="true"><i style="--c:var(--lilac)"></i>Leases</button>
+  <button data-f="yellow" aria-pressed="true"><i style="--c:var(--yellow)"></i>Credit support: guarantees, backstops, JVs, SPVs</button>
   <span class="sep"></span>
   <button data-f="unfiled" aria-pressed="true"><i class="faint" style="--c:var(--fg)"></i>Fainter: not in a filing</button>
   <button data-f="unverified" aria-pressed="true"><i class="dash" style="--c:var(--fg)"></i>Dashed: unverified or terminated</button>
@@ -76,9 +78,12 @@ path.flow.hi{opacity:1 !important}
 const FAMILY = {
   chip_purchase:'cyan', compute_purchase:'cyan', cloud_commitment:'cyan', ppa_energy:'cyan', equipment_purchase:'cyan', customer_concentration:'cyan',
   equity:'pink', warrant:'pink', convertible:'pink', acquisition:'pink',
-  loan:'purple', bond_purchase:'purple', project_finance:'purple', lease:'purple', guarantee_backstop:'purple', jv_spv:'purple'
+  loan:'purple', bond_purchase:'purple', project_finance:'purple',
+  lease:'lilac',
+  guarantee_backstop:'yellow', jv_spv:'yellow'
 };
-const COLOR = {cyan:'#00FFFF', pink:'#FF2E83', purple:'#CC00FF'};
+// Brand colors: cyan, pink, purple, yellow. Lilac is a tint of the brand purple, used for leases so debt proper keeps the full hue.
+const COLOR = {cyan:'#00FFFF', pink:'#FF2E83', purple:'#CC00FF', lilac:'#E6A3FF', yellow:'#FFFF00'};
 const ZONES = [
   {id:'money', name:'Money', lanes:[['financier','Asset managers & funds'],['bank','Banks']], side:'left'},
   {id:'core', name:'Core loop', lanes:[['lab','Frontier labs'],['hyperscaler','Hyperscalers'],['chips','Chips'],['neocloud','Neoclouds']], side:'right'},
@@ -86,7 +91,7 @@ const ZONES = [
 ];
 const fmtB = a => a==null ? 'amount not disclosed' : (Math.abs(a)>=1000 ? '$'+(a/1000).toFixed(a>=100000?0:1)+'B' : '$'+Math.round(a)+'M');
 const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const state = {on:{cyan:true,pink:true,purple:true,unfiled:true,unverified:true}, sel:null};
+const state = {on:{cyan:true,pink:true,purple:true,lilac:true,yellow:true,unfiled:true,unverified:true}, sel:null};
 let D = {nodes:[], edges:[]}, POS = {}, PATHS = [];
 
 async function load(){
@@ -136,7 +141,7 @@ function pathFor(e){
   const x1=a.x+dir*ra, x2=b.x+dir*rb;
   return `M${x1},${a.y} C${x1+dir*bow},${a.y} ${x2+dir*bow},${b.y} ${x2},${b.y}`;
 }
-const widthFor = e => e.amount_usd_m==null ? 1 : Math.max(1, 1 + 1.9*Math.log10(Math.max(100, e.amount_usd_m)/100));
+const widthFor = e => e.amount_usd_m==null ? 1 : Math.max(1, 1 + 1.6*Math.log10(Math.max(100, e.amount_usd_m)/100));
 const fam = e => FAMILY[e.type] || 'purple';
 const unverified = e => e.status==='unverified' || e.status==='terminated' || e.status==='disputed';
 const unfiled = e => e.disclosed_in_filing!=='yes';
@@ -149,7 +154,7 @@ function draw(){
   // edges: longest/biggest first so small ones sit on top
   const edges = [...D.edges].filter(e=>POS[e.from]&&POS[e.to]).sort((a,b)=>widthFor(b)-widthFor(a));
   const paths = edges.map((e,i)=>{ const d=pathFor(e); if(!d) return ''; const f=fam(e);
-    return `<path class="flow" data-i="${i}" d="${d}" stroke="${COLOR[f]}" stroke-width="${widthFor(e).toFixed(2)}" stroke-opacity="${unfiled(e)?0.3:0.72}" ${unverified(e)?'stroke-dasharray="6 5"':''} marker-end="url(#m-${f})"/>`; }).join('');
+    return `<path class="flow" data-i="${i}" d="${d}" stroke="${COLOR[f]}" stroke-width="${widthFor(e).toFixed(2)}" stroke-opacity="${unfiled(e)?0.42:1}" ${unverified(e)?'stroke-dasharray="6 5"':''} marker-end="url(#m-${f})"/>`; }).join('');
   const headers = ZONES.map(z=>`<text class="zone" x="${L.cols[z.id].x}" y="40" text-anchor="middle">${z.name}</text>`).join('');
   const nodes = ZONES.map(z=>L.cols[z.id].items.map(it=>{
     if(it.lane) return `<text class="lane" x="${L.cols[z.id].x}" y="${it.y}" text-anchor="middle">${esc(it.label)}</text>`;
@@ -170,7 +175,7 @@ function apply(){
     const shown = state.on[fam(e)] && (state.on.unfiled || !unfiled(e)) && (state.on.unverified || !unverified(e));
     const touches = !state.sel || e.from===state.sel || e.to===state.sel;
     p.classList.toggle('off', !(shown && touches)); p.classList.toggle('hi', !!state.sel && shown && touches);
-    p.style.strokeOpacity = (state.sel && shown && touches) ? '0.95' : '';
+    p.style.strokeOpacity = (state.sel && shown && touches) ? '1' : '';
   });
   const nbrs = new Set(); if(state.sel){ PATHS.forEach(e=>{ if(e.from===state.sel) nbrs.add(e.to); if(e.to===state.sel) nbrs.add(e.from); }); }
   svg.querySelectorAll('g.node').forEach(g=>{ g.classList.toggle('sel', g.dataset.id===state.sel); g.classList.toggle('off', !!state.sel && g.dataset.id!==state.sel && !nbrs.has(g.dataset.id)); });
