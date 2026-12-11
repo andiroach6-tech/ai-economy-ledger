@@ -848,7 +848,7 @@
   "on_balance_sheet": true,
   "filing_url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
   "filing_quote": "Total debt $59.4 billion (from $65.1 billion at the start of the fiscal year) after $5.6 billion of repayment in the quarter.",
-  "superseded_by": null,
+  "superseded_by": "avgo-debt-2026-11-01",
   "confidence": "medium",
   "confidence_note": null,
   "risks": null
@@ -1166,5 +1166,24 @@
   "risks": [
    "demand"
   ]
+ },
+ {
+  "id": "avgo-debt-2026-11-01",
+  "company": "avgo",
+  "category": "debt",
+  "amount_usd_m": 57223.0,
+  "as_of": "2026-11-01",
+  "maturity_schedule": null,
+  "counterparty": null,
+  "rests_on": null,
+  "recourse": "full",
+  "cancellable": null,
+  "on_balance_sheet": true,
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+  "filing_quote": "Condensed consolidated balance sheet, November 1, 2026: 'Short-term debt' nil; 'Long-term debt' 57,223 (November 2, 2025: 3,152 and 61,984).",
+  "superseded_by": null,
+  "confidence": "high",
+  "confidence_note": "Balance sheet in the Q4 FY26 release (8-K Ex. 99.1) read verbatim Dec 11 2026.",
+  "risks": null
  }
 ]

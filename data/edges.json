@@ -37,12 +37,11 @@
   "oid": null,
   "rating_trigger": null,
   "risks": null,
-  "demand_anchor": null,
-  "claim_layer": null,
-  "capacity_gw": null,
+  "demand_anchor": "openai",
+  "claim_layer": "datacenter",
+  "capacity_gw": 10.0,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "10 GW / $500B is the January 2025 headline; ~7 GW / $400B+ described as active in Sept 2025 (secondary). A programme figure, not a contract: firmness is not stated in any source read, and the sites inside it (Abilene, Milam, Shackelford, Port Washington, Saline, Dona Ana, Ohio) are separately claimed by Oracle, SB Energy, Vantage and others - overlap with openai-orcl-cloud_commitment and nvda-openai-guarantee_backstop."
  },
  {
   "id": "openai-orcl-cloud_commitment",
@@ -51,9 +50,9 @@
   "type": "cloud_commitment",
   "headline": "OpenAI's ~$300B, ~5-year Oracle Cloud contract (Stargate) — the bulk of Oracle's $664B RPO",
   "amount_usd_m": 300000.0,
-  "amount_note": "~$300B / ~5 years from 2027 remains a secondary figure (WSJ/Reuters, Sept 2025); Oracle's Q1 FY27 10-Q (quarter ended 2026-08-31) does not name OpenAI or Stargate. 10-Q: 'Remaining performance obligations were $664 billion and $455 billion as of August 31, 2026 and 2025', 'approximately 13% as revenues over the next twelve months', 'primarily attributable to certain significant cloud contracts'; 'we received $11.4 billion of prepayments from customers that included a significant financing component'; capex $28,499M in the quarter (vs $8,502M); notes payable and other borrowings ~$125.3B; ~$288B of additional lease commitments 'substantially all related to data center arrangements'; $20B ATM fully used for $19.9B net proceeds.",
+  "amount_note": "Dec 4-7 2026: Oracle's five-year CDS reached 384.87bp and its 2031 bond a record 8.47% yield 'as concerns mounted over the cloud infrastructure company's exposure to OpenAI' (Reuters, secondary) after the WSJ's report on OpenAI's revenue; no change to the contract reported. Oracle reports Q2 FY27 on Dec 14 (primary). | ~$300B / ~5 years from 2027 remains a secondary figure (WSJ/Reuters, Sept 2025); Oracle's Q1 FY27 10-Q (quarter ended 2026-08-31) does not name OpenAI or Stargate. 10-Q: 'Remaining performance obligations were $664 billion and $455 billion as of August 31, 2026 and 2025', 'approximately 13% as revenues over the next twelve months', 'primarily attributable to certain significant cloud contracts'; 'we received $11.4 billion of prepayments from customers that included a significant financing component'; capex $28,499M in the quarter (vs $8,502M); notes payable and other borrowings ~$125.3B; ~$288B of additional lease commitments 'substantially all related to data center arrangements'; $20B ATM fully used for $19.9B net proceeds.",
   "announced": "2025-09-10",
-  "last_update": "2026-11-06",
+  "last_update": "2026-12-07",
   "status": "active/drawn",
   "disclosed_in_filing": "yes",
   "what_flows_back": "Oracle builds/leases Stargate capacity (Abilene TX, Shackelford County TX, Port Washington WI and others via Vantage/Crusoe) and buys Nvidia GPUs; OpenAI supplies some hardware/prepayments ('bring-your-own-hardware', 'pre-pay').",
@@ -61,7 +60,7 @@
   "confidence": "medium",
   "source_url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.datacenterdynamics.com/en/news/oracle-to-raise-up-to-50bn-in-debt-and-equity-in-2026\", \"source_type\": \"secondary\", \"supports\": \"$300bn OpenAI deal; bondholder lawsuit; customers incl. OpenAI, AMD, xAI, Meta, TikTok, Nvidia\"}, {\"url\": \"https://kfgo.com/2026/10/28/oracle-expects-to-turn-cash-flow-positive-in-second-half-of-fiscal-2028/\", \"source_type\": \"secondary\", \"supports\": \"OpenAI partnership added 'hundreds of billions' to Oracle's cloud backlog\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm\", \"source_type\": \"primary\", \"supports\": \"RPO $664B at Aug 31 2026; $11,363M customer prepayments with significant financing component\"}, {\"url\": \"https://measuredai.substack.com/p/stargate-site-by-site-status\", \"source_type\": \"secondary\", \"supports\": \"Oracle RPO $553B (Mar 10, 2026), borrowings $134.6B, $44.5B new debt, $50B program, FY26 capex ~$50B, slips to 2028\"}, {\"url\": \"https://gokhshtein.com/news/2026-09-08-oracles-300b-openai-contract-inflates-rpo-359-but-2028\", \"source_type\": \"secondary\", \"supports\": \"Five-year $300B deal from 2027, 4.5 GW; RPO $523-638B mid-2026; timelines into 2028\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"'More than $300 billion' over five years (2025)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'Remaining performance obligations were $664 billion as of August 31, 2026' ... 'we received $11.4 billion of prepayments from customers that included a significant financing component' ... capex $28,499M.\"}]",
+  "sources_json": "[{\"url\": \"https://kfgo.com/2026/12/04/oracles-five-year-cds-widens-to-new-peak-bond-yield-hits-record-high/\", \"source_type\": \"secondary\", \"supports\": \"Reuters Dec 4 2026: Oracle CDS and bond yields on OpenAI exposure\"}, {\"url\": \"https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx\", \"source_type\": \"primary\", \"supports\": \"Oracle Q2 FY27 results date Dec 14 2026\"}, {\"url\": \"https://www.datacenterdynamics.com/en/news/oracle-to-raise-up-to-50bn-in-debt-and-equity-in-2026\", \"source_type\": \"secondary\", \"supports\": \"$300bn OpenAI deal; bondholder lawsuit; customers incl. OpenAI, AMD, xAI, Meta, TikTok, Nvidia\"}, {\"url\": \"https://kfgo.com/2026/10/28/oracle-expects-to-turn-cash-flow-positive-in-second-half-of-fiscal-2028/\", \"source_type\": \"secondary\", \"supports\": \"OpenAI partnership added 'hundreds of billions' to Oracle's cloud backlog\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm\", \"source_type\": \"primary\", \"supports\": \"RPO $664B at Aug 31 2026; $11,363M customer prepayments with significant financing component\"}, {\"url\": \"https://measuredai.substack.com/p/stargate-site-by-site-status\", \"source_type\": \"secondary\", \"supports\": \"Oracle RPO $553B (Mar 10, 2026), borrowings $134.6B, $44.5B new debt, $50B program, FY26 capex ~$50B, slips to 2028\"}, {\"url\": \"https://gokhshtein.com/news/2026-09-08-oracles-300b-openai-contract-inflates-rpo-359-but-2028\", \"source_type\": \"secondary\", \"supports\": \"Five-year $300B deal from 2027, 4.5 GW; RPO $523-638B mid-2026; timelines into 2028\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"'More than $300 billion' over five years (2025)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'Remaining performance obligations were $664 billion as of August 31, 2026' ... 'we received $11.4 billion of prepayments from customers that included a significant financing component' ... capex $28,499M.\"}]",
   "track": "hyperscalers",
   "tracks": [
    "hyperscalers",
@@ -87,8 +86,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "openai-msft-cloud_commitment",
@@ -133,8 +131,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-avgo-lease",
@@ -178,8 +175,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-xai-compute_purchase",
@@ -223,8 +219,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-googl-cloud_commitment",
@@ -268,8 +263,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-amzn-cloud_commitment",
@@ -313,8 +307,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "nvda-openai-guarantee_backstop",
@@ -323,9 +316,9 @@
   "type": "guarantee_backstop",
   "headline": "Nvidia guarantees up to $105B of OpenAI's lease and power payments and a minimum site value at SB Energy's up-to-8 GW Ohio campus",
   "amount_usd_m": 105000.0,
-  "amount_note": "Q3 FY27 10-Q (Dec 9 2026, primary): guarantees 'cover leases for about 4.25 GW of IT load' at SB Energy's PORTS Technology Campus, Pike County, Ohio, 'for a customer affiliated with OpenAI'; nine phases, first originally scheduled for FY2029; the site 'will exclusively host NVIDIA AI infrastructure'; Nvidia holds an option on about 3.8 additional GW; maximum $105.0B within a $118.0B total; 'If OpenAI does not perform its obligations or becomes subject to an insolvency event' a guarantee could be triggered; OpenAI has agreed to reimburse and indemnify certain losses; no payments to date. | Q3 FY27 CFO commentary (Nov 17 2026, 8-K exhibit): 'In August 2026, we entered into guarantees to provide credit support on the land, power, and shell buildout' of SB Energy's PORTS-Pike Technology Campus in Ohio, ~4.25 GW across nine buildings, 'which will exclusively host NVIDIA infrastructure under 20-year leases to OpenAI, subject to limited exceptions'; 'Our guarantees take effect phase by phase, with each one becoming effective only when its related building is completed', first expected FY2029; maximum exposure $105.0B, declining as OpenAI pays rent over each 20-year term; no payments made to date. Total maximum gross guarantee exposure at Oct 25 2026 $118.0B = $105.0B SB Energy + $9.5B 'power and systems credit support guarantees' (new category since the Q2 table of $108.5B; counterparties not named) + $3.5B neocloud land/power/shell. | Cap of $105B per Nvidia Q2 FY27 10-Q Note 10: guarantees 'capped at a total of $105 billion, to provide credit support on a land, power, and shell buildout' at 'SB Energy's PORTS Technology Campus in Pike County, Ohio' (roughly 4.25 GW of IT load), 'on behalf of a customer, an affiliate of OpenAI Group PBC'; 'Our guarantees are limited to defined portions of lease and power payments'; 'The guarantees terminate upon certain events, including OpenAI achieving a satisfactory credit rating'; first construction phase 'expected in fiscal year 2029'. Table of maximum gross exposure totals $108.5B ($105.0B SB Energy + $3.5B of fiscal-2026 land/power/shell guarantees for AI clouds). Nothing drawn. The 'minimum site value' element in the headline was not seen in the 10-Q text read; the risk factor says Nvidia may 'assume the lease or pursue other remedies' and that 'OpenAI has agreed to reimburse and indemnify us for certain losses'.",
+  "amount_note": "Dec 11 2026 (FT via Fortune, secondary, medium; published the day after the Dec 4-10 window): SB Energy is struggling to secure the financing for the Ohio campus; Nvidia will deliver only if SB Energy secures financing, which it does not yet have. The guarantee terms in the 10-Q are unchanged. | Q3 FY27 10-Q (Dec 9 2026, primary): guarantees 'cover leases for about 4.25 GW of IT load' at SB Energy's PORTS Technology Campus, Pike County, Ohio, 'for a customer affiliated with OpenAI'; nine phases, first originally scheduled for FY2029; the site 'will exclusively host NVIDIA AI infrastructure'; Nvidia holds an option on about 3.8 additional GW; maximum $105.0B within a $118.0B total; 'If OpenAI does not perform its obligations or becomes subject to an insolvency event' a guarantee could be triggered; OpenAI has agreed to reimburse and indemnify certain losses; no payments to date. | Q3 FY27 CFO commentary (Nov 17 2026, 8-K exhibit): 'In August 2026, we entered into guarantees to provide credit support on the land, power, and shell buildout' of SB Energy's PORTS-Pike Technology Campus in Ohio, ~4.25 GW across nine buildings, 'which will exclusively host NVIDIA infrastructure under 20-year leases to OpenAI, subject to limited exceptions'; 'Our guarantees take effect phase by phase, with each one becoming effective only when its related building is completed', first expected FY2029; maximum exposure $105.0B, declining as OpenAI pays rent over each 20-year term; no payments made to date. Total maximum gross guarantee exposure at Oct 25 2026 $118.0B = $105.0B SB Energy + $9.5B 'power and systems credit support guarantees' (new category since the Q2 table of $108.5B; counterparties not named) + $3.5B neocloud land/power/shell. | Cap of $105B per Nvidia Q2 FY27 10-Q Note 10: guarantees 'capped at a total of $105 billion, to provide credit support on a land, power, and shell buildout' at 'SB Energy's PORTS Technology Campus in Pike County, Ohio' (roughly 4.25 GW of IT load), 'on behalf of a customer, an affiliate of OpenAI Group PBC'; 'Our guarantees are limited to defined portions of lease and power payments'; 'The guarantees terminate upon certain events, including OpenAI achieving a satisfactory credit rating'; first construction phase 'expected in fiscal year 2029'. Table of maximum gross exposure totals $108.5B ($105.0B SB Energy + $3.5B of fiscal-2026 land/power/shell guarantees for AI clouds). Nothing drawn. The 'minimum site value' element in the headline was not seen in the 10-Q text read; the risk factor says Nvidia may 'assume the lease or pursue other remedies' and that 'OpenAI has agreed to reimburse and indemnify us for certain losses'.",
   "announced": "2026-08-17",
-  "last_update": "2026-12-09",
+  "last_update": "2026-12-11",
   "status": "definitive",
   "disclosed_in_filing": "yes",
   "what_flows_back": "Nvidia is the exclusive chip provider to the campus (Huang: up to $200B of Nvidia revenue from the site).",
@@ -333,7 +326,7 @@
   "confidence": "high",
   "source_url": "https://www.opencapital.sh/filings/0001045810-26-000075.md",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm\", \"source_type\": \"primary\", \"supports\": \"PORTS guarantee terms: ~4.25 GW, nine phases, option ~3.8 GW, OpenAI reimbursement/indemnity, $105.0B cap\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27cfocommentary.htm\", \"source_type\": \"primary\", \"supports\": \"Guarantee table at Oct 25 2026: $118.0B total; $105.0B SB Energy credit support for PORTS-Pike (OpenAI 20-year leases), phase by phase from FY2029; $9.5B power and systems credit support; $3.5B neocloud guarantees; no payments to date\"}, {\"url\": \"https://www.opencapital.sh/filings/0001045810-26-000075.md\", \"source_type\": \"primary\", \"supports\": \"10-Q (quarter ended 2026-07-26): SB Energy guarantees capped at $105B covering ~4.25 GW with OpenAI as customer; first phase expected fiscal 2029\"}, {\"url\": \"https://www.investing.com/news/stock-market-news/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal-4863156\", \"source_type\": \"secondary\", \"supports\": \"Reuters Aug 17, 2026: terms of the guarantee, 8 GW site, 20-year OpenAI lease, Nvidia exclusive chip provider, Huang revenue projections\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'guarantees, capped at a total of $105 billion, to provide credit support on a land, power, and shell buildout' ... 'The campus will exclusively host our compute under 20-year leases to OpenAI, subject to limited exceptions' ... total maximum gross exposure '$108.5 billion'.\"}]",
+  "sources_json": "[{\"url\": \"https://fortune.com/2026/12/11/stocks-ai-financing-data-centers-texas-dont-have-customers/\", \"source_type\": \"secondary\", \"supports\": \"Fortune Dec 11 2026 citing FT: SB Energy financing for the OpenAI Ohio campus not yet secured\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm\", \"source_type\": \"primary\", \"supports\": \"PORTS guarantee terms: ~4.25 GW, nine phases, option ~3.8 GW, OpenAI reimbursement/indemnity, $105.0B cap\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27cfocommentary.htm\", \"source_type\": \"primary\", \"supports\": \"Guarantee table at Oct 25 2026: $118.0B total; $105.0B SB Energy credit support for PORTS-Pike (OpenAI 20-year leases), phase by phase from FY2029; $9.5B power and systems credit support; $3.5B neocloud guarantees; no payments to date\"}, {\"url\": \"https://www.opencapital.sh/filings/0001045810-26-000075.md\", \"source_type\": \"primary\", \"supports\": \"10-Q (quarter ended 2026-07-26): SB Energy guarantees capped at $105B covering ~4.25 GW with OpenAI as customer; first phase expected fiscal 2029\"}, {\"url\": \"https://www.investing.com/news/stock-market-news/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal-4863156\", \"source_type\": \"secondary\", \"supports\": \"Reuters Aug 17, 2026: terms of the guarantee, 8 GW site, 20-year OpenAI lease, Nvidia exclusive chip provider, Huang revenue projections\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'guarantees, capped at a total of $105 billion, to provide credit support on a land, power, and shell buildout' ... 'The campus will exclusively host our compute under 20-year leases to OpenAI, subject to limited exceptions' ... total maximum gross exposure '$108.5 billion'.\"}]",
   "track": "chips",
   "tracks": [
    "chips"
@@ -347,7 +340,7 @@
   "claim_layer": "datacenter",
   "capacity_gw": 4.25,
   "firmness": "conditional",
-  "conversion_note": "Guarantees effective phase by phase as each building completes, first expected FY2029; no payments to date; max $105.0B declining as OpenAI pays 20-year rent (Nvidia Q3 FY27 CFO commentary). capacity_gw = ~4.25 GW across nine buildings per the commentary (campus 'up to 8 GW'). | 10-Q (Dec 9 2026): OpenAI agreed to reimburse and indemnify Nvidia for certain losses under the guarantees - a return leg on the guarantee itself; still no payments. rests_on is null because the OpenAI-SB Energy 20-year leases have no edge of their own (SB Energy is not a node); the guarantee row is itself the credit-support link.",
+  "conversion_note": "Dec 11 2026: upstream of the guarantee, the campus developer's financing is reported unsecured (FT via Fortune); no phase complete, no guarantee in effect, no payments. | Guarantees effective phase by phase as each building completes, first expected FY2029; no payments to date; max $105.0B declining as OpenAI pays 20-year rent (Nvidia Q3 FY27 CFO commentary). capacity_gw = ~4.25 GW across nine buildings per the commentary (campus 'up to 8 GW'). | 10-Q (Dec 9 2026): OpenAI agreed to reimburse and indemnify Nvidia for certain losses under the guarantees - a return leg on the guarantee itself; still no payments. rests_on is null because the OpenAI-SB Energy 20-year leases have no edge of their own (SB Energy is not a node); the guarantee row is itself the credit-support link.",
   "rests_on": null,
   "recourse": "full",
   "rate_basis": null,
@@ -358,8 +351,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "amzn-openai-equity",
@@ -403,8 +395,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "anthropic-msft-cloud_commitment",
@@ -449,19 +440,18 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-nscale-compute_purchase",
   "from": "anthropic",
   "to": "nscale",
   "type": "compute_purchase",
-  "headline": "Anthropic committed up to ~$44.6B to Nscale for Nvidia GPU capacity through 2033",
+  "headline": "Anthropic GPU Services Agreements with Nscale at the Monarch Compute Campus, WV (up to ~$44.6B; press: ~$45B over six years) - Nscale began a managed ramp-down and temporary construction pause on Dec 9 2026 pending project financing expected in Q1 2027",
   "amount_usd_m": 44600.0,
-  "amount_note": "Nscale S-1/A (Nov 12 2026, read Dec 4, primary): GPU Services Agreements dated Aug 25 2026 for dedicated Nvidia Vera Rubin NVL72 infrastructure at the Monarch Compute Campus, Mason County, WV, 'provide for aggregate payments to us of up to approximately $44.6 billion'; Anthropic exercised its Building 2 right on Sept 29 2026 (60 days to negotiate the Building 2 Agreement, extendable) with a Building 3 right to follow; if Nscale misses a tranche's delivery timeline 'Anthropic may be entitled to terminate that tranche without liability'; Nscale 'has not obtained binding commitments for any of the financings required'. Dec 3 2026 (Bloomberg via GuruFocus, secondary): IPO delayed to 2027; Nscale needs at least $30B of debt and equity to complete the Anthropic campus. | Up to ~$44.6B under agreements signed August 2026 (S-1) for the West Virginia campus, subject to delivery/service availability; Nscale's S-1 said it had not secured binding financing commitments to deliver the Anthropic contracts. Nov 4-5, 2026 reports (tech.eu citing Aker's CEO; City AM/FT): Nscale is negotiating or 'close to' a second Anthropic deal of similar size that would roughly double the commitment. West Virginia project has faced construction delays and local opposition.",
+  "amount_note": "Dec 9 2026 (Nscale statement quoted by Bloomberg/Yahoo/StockAnalysis; secondary, medium): 'We are beginning a managed ramp-down of work at the Monarch Compute Campus, with work expected to temporarily pause as we address project financing'; construction to resume 'after the project financing is closed, which is expected to be in the first quarter of 2027'. Bloomberg: cash crunch after delays in a credit backstop with Nvidia; at least $30B needed to finish the campus; Anthropic 'can walk away if Nscale can't deliver the computing power on time'. FT (via Investing.com): Nscale has until February to secure construction and GPU financing (~$10.5B power and shell plus up to $22B chips and servers); Anthropic's exclusivity period for a second building has expired - which sits awkwardly with the S-1/A's Sept 29 Building 2 option exercise and is not reconciled. The contract has not been terminated or amended as far as any source reports; status is left 'expanded' because the schema has no 'delayed' value. No Anthropic comment reported. | Nscale S-1/A (Nov 12 2026, read Dec 4, primary): GPU Services Agreements dated Aug 25 2026 for dedicated Nvidia Vera Rubin NVL72 infrastructure at the Monarch Compute Campus, Mason County, WV, 'provide for aggregate payments to us of up to approximately $44.6 billion'; Anthropic exercised its Building 2 right on Sept 29 2026 (60 days to negotiate the Building 2 Agreement, extendable) with a Building 3 right to follow; if Nscale misses a tranche's delivery timeline 'Anthropic may be entitled to terminate that tranche without liability'; Nscale 'has not obtained binding commitments for any of the financings required'. Dec 3 2026 (Bloomberg via GuruFocus, secondary): IPO delayed to 2027; Nscale needs at least $30B of debt and equity to complete the Anthropic campus. | Up to ~$44.6B under agreements signed August 2026 (S-1) for the West Virginia campus, subject to delivery/service availability; Nscale's S-1 said it had not secured binding financing commitments to deliver the Anthropic contracts. Nov 4-5, 2026 reports (tech.eu citing Aker's CEO; City AM/FT): Nscale is negotiating or 'close to' a second Anthropic deal of similar size that would roughly double the commitment. West Virginia project has faced construction delays and local opposition.",
   "announced": null,
-  "last_update": "2026-12-04",
+  "last_update": "2026-12-10",
   "status": "expanded",
   "disclosed_in_filing": "yes",
   "what_flows_back": "GPU compute",
@@ -469,7 +459,7 @@
   "confidence": "medium",
   "source_url": "https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm\", \"source_type\": \"primary\", \"supports\": \"Anthropic agreements up to ~$44.6B; Building 2 option exercised Sept 29 2026; per-tranche termination for delay; no binding financing\"}, {\"url\": \"https://www.gurufocus.com/news/9238428/crwv-nbis-nscale-delays-ipo-to-next-year-amid-ai-funding-pressure\", \"source_type\": \"secondary\", \"supports\": \"IPO delayed to 2027; >= $30B needed\"}, {\"url\": \"https://www.mostlymetrics.com/p/anthropic-ipo-s1-breakdown\", \"source_type\": \"secondary\", \"supports\": \"Nscale up to $44.6B through 2033\"}, {\"url\": \"https://www.stocktitan.net/articles/anthropic-ipo-s1-2026-guide\", \"source_type\": \"secondary\", \"supports\": \"Nscale up to ~$44.6B\"}]",
+  "sources_json": "[{\"url\": \"https://uk.finance.yahoo.com/news/nscale-pauses-construction-major-data-232902967.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg (Yahoo syndication) Dec 9-10 2026: pause, Nvidia backstop delay, walk-away right\"}, {\"url\": \"https://stockanalysis.com/news/nscale-pauses-anthropic-data-center-west-virginia/\", \"source_type\": \"secondary\", \"supports\": \"Nscale statement; Q1 2027 financing; $30B\"}, {\"url\": \"https://finance.yahoo.com/technology/ai/articles/nscale-temporarily-pause-construction-anthropic-030017825.html\", \"source_type\": \"secondary\", \"supports\": \"FT via Investing.com: February deadline; spending plan; exclusivity expired\"}, {\"url\": \"https://finance.yahoo.com/technology/article/nscale-begins-managed-ramp-down-at-data-center-anthropic-promised-45b-toward-160310846.html\", \"source_type\": \"secondary\", \"supports\": \"Yahoo Finance Dec 10 2026: managed ramp-down; market reaction\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm\", \"source_type\": \"primary\", \"supports\": \"Anthropic agreements up to ~$44.6B; Building 2 option exercised Sept 29 2026; per-tranche termination for delay; no binding financing\"}, {\"url\": \"https://www.gurufocus.com/news/9238428/crwv-nbis-nscale-delays-ipo-to-next-year-amid-ai-funding-pressure\", \"source_type\": \"secondary\", \"supports\": \"IPO delayed to 2027; >= $30B needed\"}, {\"url\": \"https://www.mostlymetrics.com/p/anthropic-ipo-s1-breakdown\", \"source_type\": \"secondary\", \"supports\": \"Nscale up to $44.6B through 2033\"}, {\"url\": \"https://www.stocktitan.net/articles/anthropic-ipo-s1-2026-guide\", \"source_type\": \"secondary\", \"supports\": \"Nscale up to ~$44.6B\"}]",
   "track": "labs",
   "tracks": [
    "labs"
@@ -483,7 +473,7 @@
   "claim_layer": "neocloud",
   "capacity_gw": null,
   "firmness": "conditional",
-  "conversion_note": "Buyer can terminate any tranche whose delivery slips (S-1/A); supplier had no binding financing at Nov 12 2026 and its IPO is now 2027; nothing delivered at Monarch. Anthropic's own filing books the ~$44.6B inside its commitments (per secondary coverage of the S-1), so this is a claim counted on both sides with no conversion yet.",
+  "conversion_note": "Dec 9 2026: supplier stopped building for want of financing; nothing delivered; buyer's tranche-by-tranche termination right (S-1/A) is now live in practice if delivery dates slip. This is the first claim on Anthropic's demand to stall on the supplier's side rather than the buyer's. | Buyer can terminate any tranche whose delivery slips (S-1/A); supplier had no binding financing at Nov 12 2026 and its IPO is now 2027; nothing delivered at Monarch. Anthropic's own filing books the ~$44.6B inside its commitments (per secondary coverage of the S-1), so this is a claim counted on both sides with no conversion yet.",
   "rests_on": null,
   "recourse": null,
   "rate_basis": null,
@@ -494,8 +484,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-lambda-compute_purchase",
@@ -539,8 +528,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "apollo-xai-loan",
@@ -584,8 +572,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "xai-apollo-lease",
@@ -630,8 +617,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-vantage-project_finance",
@@ -681,8 +667,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "openai-amzn-cloud_commitment",
@@ -727,8 +712,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-apollo-lease",
@@ -773,8 +757,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "avgo-anthropic-jv_spv",
@@ -783,9 +766,9 @@
   "type": "jv_spv",
   "headline": "Broadcom's AI XPV platform launched June 2026 with an initial $35B tranche led by a financial partner to fund a customer's AI racks; Broadcom backstops the customer's lease obligations with maximum potential liability of ~$29B",
   "amount_usd_m": 35000.0,
-  "amount_note": "Broadcom Q3 FY26 10-Q (quarter ended 2026-08-02): 'In June 2026, we launched the AI XPV platform with an initial tranche of $35 billion led by a financial partner'; platform intended 'to enable more than 20 gigawatts'; 'we arranged for a financial partner to take on certain agreements to purchase AI racks' and 'entered into a backstop agreement with the financial partner for the customer's lease obligations'; 'our Backstop liability will be equal to any difference between 85% of the outstanding amounts owed on the lease' and recoveries; 'Our maximum potential liability under the Backstop upon the deployment of all AI racks' approximately $29 billion (undiscounted); 'The fair value of the Backstop was not material. No amounts have been paid under the Backstop.' Customer and financial partner are unnamed in the filing; Anthropic/Apollo/Blackstone identification is from secondary sources and Anthropic's S-1 ('Infrastructure Partner 2026 NPA').",
+  "amount_note": "Dec 9 2026 call (third-party transcript, secondary, medium): CFO - 'we have, in a focused and prudent manner, extended vendor financing to two customers in the form of residual value guarantees'; 'Our exposure was $1.5 billion at November 1, 2026, and is expected to be approximately $50 billion at the end of fiscal 2027'. The customers are not named on the call (the Sept call said the vehicles were for Anthropic and OpenAI). Relationship to the 10-Q's ~$29B Backstop maximum not stated; the FY26 10-K should reconcile them. | Broadcom Q3 FY26 10-Q (quarter ended 2026-08-02): 'In June 2026, we launched the AI XPV platform with an initial tranche of $35 billion led by a financial partner'; platform intended 'to enable more than 20 gigawatts'; 'we arranged for a financial partner to take on certain agreements to purchase AI racks' and 'entered into a backstop agreement with the financial partner for the customer's lease obligations'; 'our Backstop liability will be equal to any difference between 85% of the outstanding amounts owed on the lease' and recoveries; 'Our maximum potential liability under the Backstop upon the deployment of all AI racks' approximately $29 billion (undiscounted); 'The fair value of the Backstop was not material. No amounts have been paid under the Backstop.' Customer and financial partner are unnamed in the filing; Anthropic/Apollo/Blackstone identification is from secondary sources and Anthropic's S-1 ('Infrastructure Partner 2026 NPA').",
   "announced": "2026-06-30",
-  "last_update": "2026-11-06",
+  "last_update": "2026-12-09",
   "status": "active/drawn",
   "disclosed_in_filing": "yes",
   "what_flows_back": "Anthropic pays for TPU capacity over time to the vehicle; the vehicle buys Broadcom XPUs up front.",
@@ -793,7 +776,7 @@
   "confidence": "high",
   "source_url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000080/avgo-20260802.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Q3 FY26 call transcript: XPV platform with Apollo and Blackstone; first $35B tranche closed June for Anthropic 1 GW; residual value guarantees; vehicles for Anthropic and OpenAI only\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000080/avgo-20260802.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'In June 2026, we launched the AI XPV platform with an initial tranche of $35 billion led by a financial partner' ... 'Our maximum potential liability under the Backstop upon the deployment of all AI racks' approximately $29 billion ... 'No amounts have been paid under the Backstop.'\"}]",
+  "sources_json": "[{\"url\": \"https://za.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-4620757\", \"source_type\": \"secondary\", \"supports\": \"Dec 9 2026 call transcript: residual value guarantees to two customers; $1.5B at Nov 1 2026; ~$50B expected at end of FY27\"}, {\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Q3 FY26 call transcript: XPV platform with Apollo and Blackstone; first $35B tranche closed June for Anthropic 1 GW; residual value guarantees; vehicles for Anthropic and OpenAI only\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000080/avgo-20260802.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'In June 2026, we launched the AI XPV platform with an initial tranche of $35 billion led by a financial partner' ... 'Our maximum potential liability under the Backstop upon the deployment of all AI racks' approximately $29 billion ... 'No amounts have been paid under the Backstop.'\"}]",
   "track": "chips",
   "tracks": [
    "chips"
@@ -807,7 +790,7 @@
   "claim_layer": "chips",
   "capacity_gw": 1.0,
   "firmness": "non_cancellable",
-  "conversion_note": "Broadcom 10-Q: $35B initial tranche June 2026; backstop = 85% of outstanding lease amounts less recoveries, max ~$29B undiscounted 'upon the deployment of all AI racks'; fair value not material; nothing paid.",
+  "conversion_note": "Dec 9 2026: guarantee exposure $1.5B at Nov 1 2026, expected ~$50B at end of FY27 (call, secondary) - the meter of racks actually deployed under financed leases is still small. | Broadcom 10-Q: $35B initial tranche June 2026; backstop = 85% of outstanding lease amounts less recoveries, max ~$29B undiscounted 'upon the deployment of all AI racks'; fair value not material; nothing paid.",
   "rests_on": "anthropic-avgo-lease",
   "recourse": "limited",
   "rate_basis": null,
@@ -821,8 +804,7 @@
   "risks": [
    "counterparty",
    "valuation"
-  ],
-  "filed_by": null
+  ]
  },
  {
   "id": "googl-anthropic-guarantee_backstop",
@@ -862,12 +844,11 @@
   "oid": null,
   "rating_trigger": null,
   "risks": null,
-  "demand_anchor": null,
-  "claim_layer": null,
-  "capacity_gw": null,
+  "demand_anchor": "anthropic",
+  "claim_layer": "chips",
+  "capacity_gw": 1.0,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "Credit support for the ~1 GW TPU lease SPV (FT via The Decoder, secondary); Google's guaranteed share is not disclosed. Same capacity as anthropic-apollo-lease and avgo-anthropic-jv_spv - do not add the three."
  },
  {
   "id": "nvda-openai-equity",
@@ -912,8 +893,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "softbank-openai-equity",
@@ -959,8 +939,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-blueowl-guarantee_backstop",
@@ -1006,8 +985,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-meta-jv_spv",
@@ -1051,8 +1029,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-blueowl-bond_purchase",
@@ -1098,8 +1075,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blueowl-meta-jv_spv",
@@ -1145,8 +1121,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "openai-msft-customer_concentration",
@@ -1190,8 +1165,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "Revenue already recognized ($24.1B in Microsoft's FY26), i.e. converted demand rather than a forward claim; the forward claim is on openai-msft-cloud_commitment. Other double-count fields null."
  },
  {
   "id": "openai-crwv-compute_purchase",
@@ -1236,8 +1210,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-avgo-chip_purchase",
@@ -1248,7 +1221,7 @@
   "amount_usd_m": 21000.0,
   "amount_note": "The $21B Dec 2025 order headline remains secondary (not found in the primary sources read). Anthropic's public S-1 (filed 2026-10-26; S-1/A 2026-11-02) frames its TPU access as (a) a Google commitment of 'at least approximately $114.5 billion between April 2026 and July 2033' (raised to ~$121.3B in the S-1/A per secondary) with estimated additional TPU payments of 'approximately $125.0 billion to $150.0 billion' excluded from the contractual-obligations table, and (b) Broadcom equipment leases of ~$161.2B (see anthropic-avgo-lease). The Business section says only 'Our partnerships with Google and Broadcom provide us with access to compute capacity'. Broadcom's 10-Q does not name Anthropic. Search budget ran out before the Broadcom Sept-2026 call transcript could be re-checked.",
   "announced": "2025-12-12",
-  "last_update": "2026-11-06",
+  "last_update": "2026-12-09",
   "status": "expanded",
   "disclosed_in_filing": "no",
   "what_flows_back": "Broadcom-built Google TPUs (Ironwood, v8i) to Anthropic; Google receives TPU-related revenue/cloud spend.",
@@ -1256,7 +1229,7 @@
   "confidence": "medium",
   "source_url": "https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Q3 FY26 call transcript: Anthropic 1 GW 2026, ~5 GW 2027, 10 GW 2028 ('just for Anthropic'); largest XPU customer in 2027\"}, {\"url\": \"https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom/\", \"source_type\": \"secondary\", \"supports\": \"Dec 2025 ~$21B order headline (not read in full)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: S-1 MD&A: Google 'committed to spend at least approximately $114.5 billion between April 2026 and July 2033'; additional TPU payments 'approximately $125.0 billion to $150.0 billion'. No $21B Broadcom order figure located.\"}]",
+  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm\", \"source_type\": \"primary\", \"supports\": \"Broadcom Q4 FY26 release: AI revenue, receivables 19,910\"}, {\"url\": \"https://za.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-4620757\", \"source_type\": \"secondary\", \"supports\": \"Dec 9 2026 call transcript: residual value guarantee exposure $1.5B -> ~$50B; FY27 AI guide $125B\"}, {\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Q3 FY26 call transcript: Anthropic 1 GW 2026, ~5 GW 2027, 10 GW 2028 ('just for Anthropic'); largest XPU customer in 2027\"}, {\"url\": \"https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom/\", \"source_type\": \"secondary\", \"supports\": \"Dec 2025 ~$21B order headline (not read in full)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: S-1 MD&A: Google 'committed to spend at least approximately $114.5 billion between April 2026 and July 2033'; additional TPU payments 'approximately $125.0 billion to $150.0 billion'. No $21B Broadcom order figure located.\"}]",
   "track": "chips",
   "tracks": [
    "chips"
@@ -1270,7 +1243,7 @@
   "claim_layer": "chips",
   "capacity_gw": 16.0,
   "firmness": "conditional",
-  "conversion_note": "1 GW Ironwood 2026, ~5 GW 2027, +10 GW 2028 per the April 2026 announcements (secondary); the $125-150B of additional TPU payments is outside Anthropic's commitments table (S-1/A). Broadcom guided FY27 AI revenue ~$115B on this and OpenAI; Dec 9 report is the next meter.",
+  "conversion_note": "Dec 9 2026 (Broadcom Q4 FY26): AI semiconductor revenue $22.3B (+245% YoY), XPUs ~75% of it; Q1 FY27 guide $26.0B; FY27 AI guide raised to $125B from $115B (call, secondary). Broadcom's trade receivables rose $6.2B in the quarter to $19.9B (release, primary). Anthropic is not given a figure; the CFO said residual value guarantees to two customers stood at $1.5B at Nov 1 2026 and are expected at ~$50B by end of FY27. Customer-level conversion still rests on Anthropic's own filings. | 1 GW Ironwood 2026, ~5 GW 2027, +10 GW 2028 per the April 2026 announcements (secondary); the $125-150B of additional TPU payments is outside Anthropic's commitments table (S-1/A). Broadcom guided FY27 AI revenue ~$115B on this and OpenAI; Dec 9 report is the next meter.",
   "rests_on": null,
   "recourse": null,
   "rate_basis": null,
@@ -1281,8 +1254,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "meta-crwv-compute_purchase",
@@ -1327,8 +1299,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "anthropic-amd-chip_purchase",
@@ -1373,8 +1344,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "xai-valor-lease",
@@ -1418,8 +1388,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "anthropic-wulf-lease",
@@ -1428,9 +1397,9 @@
   "type": "lease",
   "headline": "Anthropic 20-year lease of ~401 MW critical IT at Justified (Hawesville, KY), ~$19B of contracted revenue over the initial term; leases amended Nov 4, 2026 alongside the Google backstop; Fluor EPC signed for three buildings with ready-for-service from late 2027 through Q2 2028.",
   "amount_usd_m": 19000.0,
-  "amount_note": "~$19B initial 20-year term (up to ~$33B with two five-year extensions per July 8-K); status unchanged but leases amended Nov 4 (amendment terms not described); delivery timing now late 2027 through Q2 2028 (previously 'initial capacity 2H 2027, full ~401 MW by early 2028'). Not yet generating revenue.",
+  "amount_note": "Dec 7 2026 (Bloomberg via Investing.com/Yahoo; FT Dec 3 via Startup Fortune - secondary, medium): TeraWulf is preparing ~$5.25B of high-yield notes (FT: ~$5B debt plus ~$1B TeraWulf equity) to build the Anthropic-leased Kentucky campus, Morgan Stanley leading; not priced as of Dec 9. Lease terms unchanged. | ~$19B initial 20-year term (up to ~$33B with two five-year extensions per July 8-K); status unchanged but leases amended Nov 4 (amendment terms not described); delivery timing now late 2027 through Q2 2028 (previously 'initial capacity 2H 2027, full ~401 MW by early 2028'). Not yet generating revenue.",
   "announced": "2026-07-06",
-  "last_update": "2026-11-04",
+  "last_update": "2026-12-07",
   "status": "restructured",
   "disclosed_in_filing": "yes",
   "what_flows_back": "TeraWulf builds and operates powered shell; Anthropic (funded by Amazon, Google and others) pays rent that will service TeraWulf's project debt.",
@@ -1438,7 +1407,7 @@
   "confidence": "high",
   "source_url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000110465926080583/tm2619468d1_ex99-1.htm\", \"source_type\": \"primary\", \"supports\": \"Anthropic 20-year lease, ~401 MW, ~$19B, Hawesville KY, delivery timing\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000162/a_wulfearningsreleaseq22026.htm\", \"source_type\": \"primary\", \"supports\": \"~$19B initial term, up to ~$33B with both five-year extensions\"}, {\"url\": \"https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm\", \"source_type\": \"primary\", \"supports\": \"lease amendments Nov 4, ~401 MW, 20-year, Hawesville\"}, {\"url\": \"https://www.globenewswire.com/news-release/2026/11/06/3397443/0/en/terawulf-reports-third-quarter-2026-results.html\", \"source_type\": \"primary\", \"supports\": \"~$19B contracted revenue over initial term; phased completions late 2027 to Q2 2028\"}]",
+  "sources_json": "[{\"url\": \"https://finance.yahoo.com/markets/stocks/articles/data-center-firms-return-junk-190645758.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg via Investing.com Dec 7 2026: ~$5.25B notes planned for the Anthropic-leased campus\"}, {\"url\": \"https://startupfortune.com/terawulf-and-applied-digital-bring-67-billion-of-ai-data-center-junk-bonds-to-market/\", \"source_type\": \"secondary\", \"supports\": \"FT/Bloomberg via Startup Fortune: structure and backstop\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000110465926080583/tm2619468d1_ex99-1.htm\", \"source_type\": \"primary\", \"supports\": \"Anthropic 20-year lease, ~401 MW, ~$19B, Hawesville KY, delivery timing\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000162/a_wulfearningsreleaseq22026.htm\", \"source_type\": \"primary\", \"supports\": \"~$19B initial term, up to ~$33B with both five-year extensions\"}, {\"url\": \"https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm\", \"source_type\": \"primary\", \"supports\": \"lease amendments Nov 4, ~401 MW, 20-year, Hawesville\"}, {\"url\": \"https://www.globenewswire.com/news-release/2026/11/06/3397443/0/en/terawulf-reports-third-quarter-2026-results.html\", \"source_type\": \"primary\", \"supports\": \"~$19B contracted revenue over initial term; phased completions late 2027 to Q2 2028\"}]",
   "track": "neoclouds",
   "tracks": [
    "neoclouds"
@@ -1452,7 +1421,7 @@
   "claim_layer": "datacenter",
   "capacity_gw": 0.401,
   "firmness": "non_cancellable",
-  "conversion_note": "20-year lease, ~401 MW critical IT; not yet generating revenue; ready-for-service late 2027 to Q2 2028 (TeraWulf 8-K Nov 4 2026); Google backstop expanded.",
+  "conversion_note": "Dec 2026: construction financing for the leased campus not yet raised (notes planned, unpriced as of Dec 9); still no revenue. | 20-year lease, ~401 MW critical IT; not yet generating revenue; ready-for-service late 2027 to Q2 2028 (TeraWulf 8-K Nov 4 2026); Google backstop expanded.",
   "rests_on": null,
   "recourse": null,
   "rate_basis": null,
@@ -1463,8 +1432,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "orcl-stack-lease",
@@ -1508,8 +1476,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-nbis-compute_purchase",
@@ -1554,8 +1521,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "pimco-related-project_finance",
@@ -1602,8 +1568,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blueowl-crusoe-jv_spv",
@@ -1647,8 +1612,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackrock-meta-jv_spv",
@@ -1692,8 +1656,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackrock-meta-project_finance",
@@ -1737,8 +1700,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-openai-equity",
@@ -1783,8 +1745,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-blackrock-bond_purchase",
@@ -1830,8 +1791,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-softbank-bond_purchase",
@@ -1875,8 +1835,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "apollo-intc-jv_spv",
@@ -1920,8 +1879,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "crwv-apld-lease",
@@ -1965,8 +1923,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blueowl-orcl-jv_spv",
@@ -2011,8 +1968,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-anthropic-equity",
@@ -2057,8 +2013,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-xai-equity",
@@ -2103,8 +2058,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-iren-compute_purchase",
@@ -2150,8 +2104,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-crusoe-loan",
@@ -2198,8 +2151,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "apollo-softbank-loan",
@@ -2245,8 +2197,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amzn-anthropic-convertible",
@@ -2290,8 +2241,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackstone-crwv-loan",
@@ -2336,8 +2286,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackstone-dlr-jv_spv",
@@ -2381,8 +2330,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-crwv-guarantee_backstop",
@@ -2429,8 +2377,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "softbank-nvda-equity",
@@ -2474,8 +2421,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "iren-dell-chip_purchase",
@@ -2520,8 +2466,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amzn-cifr-lease",
@@ -2566,8 +2511,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "brookfield-be-jv_spv",
@@ -2612,8 +2556,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-xai-loan",
@@ -2657,8 +2600,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-anthropic-equity",
@@ -2703,8 +2645,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-intc-equity",
@@ -2748,8 +2689,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "xai-dell-chip_purchase",
@@ -2793,8 +2733,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "apollo-valor-loan",
@@ -2841,8 +2780,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-wulf-loan",
@@ -2886,8 +2824,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "googl-wulf-guarantee_backstop",
@@ -2896,9 +2833,9 @@
   "type": "guarantee_backstop",
   "headline": "Google backstops Fluidstack's lease obligations at TeraWulf's Lake Mariner (NY) campus ($1.8B initial, ~$3.2B after CB-5), enabling Wulf Compute's $3.2B 7.75% secured notes due 2030 (Google holds warrants over 73.58M TeraWulf shares, ~14% pro forma); on Nov 4 2026 Google also signed three Credit Support Agreements backstopping Anthropic's rent under the ~$19B Justified (KY) leases to support TeraWulf's anticipated project debt",
   "amount_usd_m": 3200.0,
-  "amount_note": "$3.2B = principal of Wulf Compute LLC's '7.75% Senior Secured Notes due 2030' (effective rate 8.7%), closed October 2025, per TeraWulf's Q2 2026 10-Q; Google pledged its warrants as collateral for those notes. Backstop: TeraWulf 8-K Ex 99.1 (2025-08-14): Google 'will backstop $1.8 billion of Fluidstack's lease obligations to support project-related debt' on the initial ~200 MW / ~$3.7B 10-year leases; CB-5 8-K (2025-08-18) adds a backstop for the 160 MW CB-5 lease without a dollar figure; the ~$3.2B total backstop and ~14% stake are from The Block (secondary). 10-Q: on a Fluidstack payment default or insolvency Google may 'pay the Termination Fee' or pay rent and assume the lease; backstop effective at each lease commencement; July 2026 amendment raised the two leases to 168 MW critical IT load. Abernathy, TX: TeraWulf agreed in July 2026 to sell its entire 50.1% interest in the Abernathy Joint Venture for ~$530M ($250M within 14 days, $150M by 2026-12-31, ~$130M by 2027-04-30; it had paid $450M), so the Abernathy Google credit support no longer runs to TeraWulf. Alphabet-level guarantee totals ($43.8B notional at June 30, 2026) are from a secondary reading of Alphabet's 10-Q and were not re-checked. | Nov 4 2026 (8-K Item 1.01, primary): Credit Support Agreements for CB-1/CB-2/CB-3 at Justified among Raylan Data LLC, TeraWulf, Justified DataPower LLC, Anthropic PBC and Google LLC; each becomes effective at that building's final data-hall commencement and terminates once Anthropic holds investment-grade ratings for three months; on an Anthropic default Google may pay rent and assume the lease or pay an amortizing termination fee that entitles it to equity in Raylan Data. No dollar cap, project-debt size, lenders or consideration to Google disclosed (Ex. 10.1 schedules omitted). Alphabet-level: credit derivatives backstopping third-party data-center leases had notional $48.0B at Sept 30 2026 (Q3 10-Q), before Justified.",
+  "amount_note": "Dec 7 2026 (Bloomberg via Investing.com; FT via Startup Fortune - secondary, medium): for the Anthropic leases Google 'will backstop about $19 billion' of lease commitments, covering Anthropic's rent until Anthropic earns investment-grade ratings and falling away three months after; TeraWulf's planned ~$5.25B notes are being marketed on that support. amount_usd_m (3,200, the Fluidstack-related notes) is unchanged; the ~$19B is the lease value covered, a secondary figure, and the 8-K still does not state a cap. | $3.2B = principal of Wulf Compute LLC's '7.75% Senior Secured Notes due 2030' (effective rate 8.7%), closed October 2025, per TeraWulf's Q2 2026 10-Q; Google pledged its warrants as collateral for those notes. Backstop: TeraWulf 8-K Ex 99.1 (2025-08-14): Google 'will backstop $1.8 billion of Fluidstack's lease obligations to support project-related debt' on the initial ~200 MW / ~$3.7B 10-year leases; CB-5 8-K (2025-08-18) adds a backstop for the 160 MW CB-5 lease without a dollar figure; the ~$3.2B total backstop and ~14% stake are from The Block (secondary). 10-Q: on a Fluidstack payment default or insolvency Google may 'pay the Termination Fee' or pay rent and assume the lease; backstop effective at each lease commencement; July 2026 amendment raised the two leases to 168 MW critical IT load. Abernathy, TX: TeraWulf agreed in July 2026 to sell its entire 50.1% interest in the Abernathy Joint Venture for ~$530M ($250M within 14 days, $150M by 2026-12-31, ~$130M by 2027-04-30; it had paid $450M), so the Abernathy Google credit support no longer runs to TeraWulf. Alphabet-level guarantee totals ($43.8B notional at June 30, 2026) are from a secondary reading of Alphabet's 10-Q and were not re-checked. | Nov 4 2026 (8-K Item 1.01, primary): Credit Support Agreements for CB-1/CB-2/CB-3 at Justified among Raylan Data LLC, TeraWulf, Justified DataPower LLC, Anthropic PBC and Google LLC; each becomes effective at that building's final data-hall commencement and terminates once Anthropic holds investment-grade ratings for three months; on an Anthropic default Google may pay rent and assume the lease or pay an amortizing termination fee that entitles it to equity in Raylan Data. No dollar cap, project-debt size, lenders or consideration to Google disclosed (Ex. 10.1 schedules omitted). Alphabet-level: credit derivatives backstopping third-party data-center leases had notional $48.0B at Sept 30 2026 (Q3 10-Q), before Justified.",
   "announced": "2025-08-14",
-  "last_update": "2026-11-04",
+  "last_update": "2026-12-07",
   "status": "expanded",
   "disclosed_in_filing": "yes",
   "what_flows_back": "Google's credit stands behind Fluidstack's (Lake Mariner) and now Anthropic's (Justified) rent so TeraWulf can borrow at investment-grade-adjacent cost; TeraWulf issued Google warrants for the earlier support; the tenants (Fluidstack, Anthropic) consume Google-aligned demand.",
@@ -2906,7 +2843,7 @@
   "confidence": "medium",
   "source_url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://octus.com/resources/articles/banks-prep-series-of-multibillion-dollar-debt-offerings-for-oracle/\", \"source_type\": \"secondary\", \"supports\": \"TeraWulf $3.2B HY bond Oct 2025, guaranteed by Google, 7.75% yield; traded 103.49 on Nov 10, 2025\"}, {\"url\": \"https://evidinvest.com/blog/hyperscaler-shadow-debt-spv-map-2026-08-22\", \"source_type\": \"secondary\", \"supports\": \"Alphabet guarantees $43.8B notional at June 30, 2026 (from $16.9B), carried $815M, up to 15 years, step-in rights; TeraWulf $3.2B MS bond; 14% warrants; Abernathy $1.3B; Fluidstack direct $1.8B\"}, {\"url\": \"https://the-decoder.com/google-moves-billions-in-anthropic-chip-risk-off-its-balance-sheet/\", \"source_type\": \"secondary\", \"supports\": \"FT: Google backed ten projects ~2.4 GW; median borrowing 7.1% vs 9.3%; TeraWulf 360 MW NY, $3.2B MS construction bond, Google ownership stake; up to $44B exposure, $815M recorded\"}, {\"url\": \"https://cryptobriefing.com/terawulf-google-backing-lake-mariner/\", \"source_type\": \"secondary\", \"supports\": \"Headline only (not read): TeraWulf secures Google backing for Lake Mariner\"}, {\"url\": \"https://www.theblock.co/post/367257/googles-pro-forma-stake-in-fifth-largest-bitcoin-miner-terawulf-grows-to-14-as-the-miner-plans-400-million-fundraising-plan\", \"source_type\": \"secondary\", \"supports\": \"Backstop raised to ~$3.2B; ~14% pro forma stake\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000162/a_wulfearningsreleaseq22026.htm\", \"source_type\": \"primary\", \"supports\": \"$600M Google credit support effective at CB-3; warrant liabilities 1,816.7\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000166/wulf-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"TeraWulf Q2 2026 10-Q: $3,200.0M 7.75% Senior Secured Notes due 2030; Google Backstop mechanics; Abernathy 50.1% sale ~$530M\"}, {\"url\": \"https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 4 2026 8-K: three Credit Support Agreements with Google for Justified; mechanics; no cap\"}, {\"url\": \"https://www.globenewswire.com/news-release/2026/11/04/3395277/0/en/terawulf-secures-google-credit-backstop-for-project-financing-in-support-of-19-billion-anthropic-lease-executes-definitive-fluor-epc-agreement.html\", \"source_type\": \"primary\", \"supports\": \"Nov 4 2026 press release: 'contractual credit support for anticipated debt financing' in support of the $19B Anthropic lease; Fluor EPC; RFS late 2027-Q2 2028\"}]",
+  "sources_json": "[{\"url\": \"https://finance.yahoo.com/markets/stocks/articles/data-center-firms-return-junk-190645758.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg via Investing.com Dec 7 2026: Google to backstop about $19B of Anthropic lease commitments\"}, {\"url\": \"https://aistockwire.com/blog/ai-data-center-bonds-single-b-junk-applied-digital-terawulf-december-2026\", \"source_type\": \"secondary\", \"supports\": \"Backstop start and fall-away terms per the Nov 4 8-K (as summarised)\"}, {\"url\": \"https://octus.com/resources/articles/banks-prep-series-of-multibillion-dollar-debt-offerings-for-oracle/\", \"source_type\": \"secondary\", \"supports\": \"TeraWulf $3.2B HY bond Oct 2025, guaranteed by Google, 7.75% yield; traded 103.49 on Nov 10, 2025\"}, {\"url\": \"https://evidinvest.com/blog/hyperscaler-shadow-debt-spv-map-2026-08-22\", \"source_type\": \"secondary\", \"supports\": \"Alphabet guarantees $43.8B notional at June 30, 2026 (from $16.9B), carried $815M, up to 15 years, step-in rights; TeraWulf $3.2B MS bond; 14% warrants; Abernathy $1.3B; Fluidstack direct $1.8B\"}, {\"url\": \"https://the-decoder.com/google-moves-billions-in-anthropic-chip-risk-off-its-balance-sheet/\", \"source_type\": \"secondary\", \"supports\": \"FT: Google backed ten projects ~2.4 GW; median borrowing 7.1% vs 9.3%; TeraWulf 360 MW NY, $3.2B MS construction bond, Google ownership stake; up to $44B exposure, $815M recorded\"}, {\"url\": \"https://cryptobriefing.com/terawulf-google-backing-lake-mariner/\", \"source_type\": \"secondary\", \"supports\": \"Headline only (not read): TeraWulf secures Google backing for Lake Mariner\"}, {\"url\": \"https://www.theblock.co/post/367257/googles-pro-forma-stake-in-fifth-largest-bitcoin-miner-terawulf-grows-to-14-as-the-miner-plans-400-million-fundraising-plan\", \"source_type\": \"secondary\", \"supports\": \"Backstop raised to ~$3.2B; ~14% pro forma stake\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000162/a_wulfearningsreleaseq22026.htm\", \"source_type\": \"primary\", \"supports\": \"$600M Google credit support effective at CB-3; warrant liabilities 1,816.7\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001083301/000108330126000166/wulf-20260630.htm\", \"source_type\": \"primary\", \"supports\": \"TeraWulf Q2 2026 10-Q: $3,200.0M 7.75% Senior Secured Notes due 2030; Google Backstop mechanics; Abernathy 50.1% sale ~$530M\"}, {\"url\": \"https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm\", \"source_type\": \"primary\", \"supports\": \"Nov 4 2026 8-K: three Credit Support Agreements with Google for Justified; mechanics; no cap\"}, {\"url\": \"https://www.globenewswire.com/news-release/2026/11/04/3395277/0/en/terawulf-secures-google-credit-backstop-for-project-financing-in-support-of-19-billion-anthropic-lease-executes-definitive-fluor-epc-agreement.html\", \"source_type\": \"primary\", \"supports\": \"Nov 4 2026 press release: 'contractual credit support for anticipated debt financing' in support of the $19B Anthropic lease; Fluor EPC; RFS late 2027-Q2 2028\"}]",
   "track": "edges_finance",
   "tracks": [
    "edges_finance",
@@ -2932,19 +2869,18 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-crwv-loan",
   "from": "ms",
   "to": "crwv",
   "type": "loan",
-  "headline": "CoreWeave contract-backed loans led by Morgan Stanley and MUFG: DDTL 5.0 ($3.1B, SOFR+450, May 2026) and a $4.3B six-year GPU loan backed by the Meta contract at Dalton, GA launched Nov 30 2026 at SOFR+325 talk (OID 98.5-99), investment-grade expected, against the parent's 2032 notes below 75 cents",
+  "headline": "CoreWeave contract-backed loans led by Morgan Stanley and MUFG: DDTL 5.0 ($3.1B, SOFR+450, May 2026) and a $4.3B six-year GPU loan backed by the Meta contract at Dalton, GA - books closed early Dec 3 2026 with orders above $8B, reported priced and rated Baa1 (secondary); no 8-K yet",
   "amount_usd_m": 3100.0,
-  "amount_note": "Nov 30 2026 (Bloomberg via Investing.com/FourWeekMBA, TIKR; secondary): launched at $4.3B (down from the ~$4.5B planned); price talk SOFR + 325bp with an OID of 98.50-99.00; six-year tenor; fully funded at closing with proceeds in escrow withdrawable through Sept 30 2027 at a 90% loan-to-cost cap; amortizes to zero by maturity; final draw requires DSCR >= 1.20x, with a 1.15x covenant and a liquidity reserve covering three months of debt service, hedge settlements and opex; collateral is the GPUs and related infrastructure for the Meta take-or-pay contract at Dalton, Georgia (which order form - the ~$14.2B through Dec 2031 or the ~$21B through Dec 2032 - is not stated); investment-grade rating expected, agency not named; orders due Dec 3; a Dec 2 Quartz headline (not read) reports orders above $8B. CoreWeave's 2032 notes traded below 75 cents (~16.7%) the same week. amount_usd_m stays at the closed DDTL 5.0 figure until the Meta loan closes; the earlier-reported terms are preserved below. | Nov 11 2026 (Bloomberg via FourWeekMBA, secondary): CoreWeave plans at least $4B of investment-grade loan financing led by Morgan Stanley and MUFG, syndicated in phases, possibly launching the following week; no EDGAR filing as of Nov 20 found. CFO Nitin Agrawal on the Nov 10 call: the next DDTL is expected to be rated high investment grade, to yield ~7-7.5% at current SOFR, and to fund >90% of the associated capex tied to customer contracts ('we expect to launch our next DDTL in the coming weeks'). Press (aistockwire headline, unverified) describes it as backed by the Meta contract. Context: the 9.625% 2032 notes traded at 82.5 (14.21% yield) on Nov 11 with the four fixed-rate 144A notes at 14.2-15.1% (FINRA TRACE via FourWeekMBA); CoreWeave's McBee said buying GPUs beats buying back 15%-yield debt. Earlier terms (DDTL 5.0): Closed ~May 18, 2026 via CoreWeave Financing DDTL V, LLC; pricing tightened 50bp in syndication to SOFR+4.50%; 'meaningfully oversubscribed'; secondary-market trading enabled. Proceeds fund infrastructure for 'two large, non-investment-grade customers' (unnamed). Press release notes the earlier $8.5B investment-grade-rated DDTL 4.0 completed earlier in 2026 (lenders not found) and 'more than $20B of debt and equity year-to-date' as of May 2026. Amount drawn not disclosed. Also recorded: DDTL 5.0: $3.1B publicly syndicated GPU-backed delayed-draw term loan led by Morgan Stanley and MUFG at SOFR+4.50% ($3.1B, active/drawn, 2026-05-18, neoclouds) | Nov 25 2026 (Bloomberg via StockAnalysis and 24/7 Wall St., secondary): the planned loan is now described as ~$4.5B (one summary says $5B), a delayed-draw term loan with funds in escrow drawn as CoreWeave pays for chips, backed by the GPUs CoreWeave is buying to serve Meta at a Dalton, Georgia data center; early price talk 7-7.5%; investment-grade ratings expected on the Meta contract; demand reportedly matches the full size; sale could launch the week of Nov 30. Which Meta contract backs it is not identified. CoreWeave's 9% notes due 2031 hit a record low (~76.6 cents on Nov 24; ~18% yield) the day the loan was reported; the March MUFG chip loan carried a 7% effective rate at Sept 30 while other chip loans run 9-15%. CoreWeave and Morgan Stanley declined comment; no EDGAR filing as of Nov 26.",
+  "amount_note": "Dec 2-7 2026 (secondary): Bloomberg via Startup Fortune (Dec 2) - orders above $8B for the $4.3B loan, books closing at noon ET on Thursday Dec 3, five hours early; margin 3.25 points over the benchmark at 98.50-99; proceeds in escrow for GPUs at Dalton, Georgia. Bloomberg via BigGo (Dec 4) - priced Dec 3, six-year, investment grade, Baa1 by Moody's. Zhitong via Longbridge - $4.3B of delayed-draw loans 'had been priced' as of Dec 7. Crypto Briefing (Dec 7, unsourced, low) gives SOFR+300 and orders above $10B, which conflicts with the +325 talk; spread_bp is left at the 325 talk until a filing states the final margin. No closing 8-K or credit agreement was found, so amount_usd_m stays at the closed DDTL 5.0 figure and the open item stands. | Nov 30 2026 (Bloomberg via Investing.com/FourWeekMBA, TIKR; secondary): launched at $4.3B (down from the ~$4.5B planned); price talk SOFR + 325bp with an OID of 98.50-99.00; six-year tenor; fully funded at closing with proceeds in escrow withdrawable through Sept 30 2027 at a 90% loan-to-cost cap; amortizes to zero by maturity; final draw requires DSCR >= 1.20x, with a 1.15x covenant and a liquidity reserve covering three months of debt service, hedge settlements and opex; collateral is the GPUs and related infrastructure for the Meta take-or-pay contract at Dalton, Georgia (which order form - the ~$14.2B through Dec 2031 or the ~$21B through Dec 2032 - is not stated); investment-grade rating expected, agency not named; orders due Dec 3; a Dec 2 Quartz headline (not read) reports orders above $8B. CoreWeave's 2032 notes traded below 75 cents (~16.7%) the same week. amount_usd_m stays at the closed DDTL 5.0 figure until the Meta loan closes; the earlier-reported terms are preserved below. | Nov 11 2026 (Bloomberg via FourWeekMBA, secondary): CoreWeave plans at least $4B of investment-grade loan financing led by Morgan Stanley and MUFG, syndicated in phases, possibly launching the following week; no EDGAR filing as of Nov 20 found. CFO Nitin Agrawal on the Nov 10 call: the next DDTL is expected to be rated high investment grade, to yield ~7-7.5% at current SOFR, and to fund >90% of the associated capex tied to customer contracts ('we expect to launch our next DDTL in the coming weeks'). Press (aistockwire headline, unverified) describes it as backed by the Meta contract. Context: the 9.625% 2032 notes traded at 82.5 (14.21% yield) on Nov 11 with the four fixed-rate 144A notes at 14.2-15.1% (FINRA TRACE via FourWeekMBA); CoreWeave's McBee said buying GPUs beats buying back 15%-yield debt. Earlier terms (DDTL 5.0): Closed ~May 18, 2026 via CoreWeave Financing DDTL V, LLC; pricing tightened 50bp in syndication to SOFR+4.50%; 'meaningfully oversubscribed'; secondary-market trading enabled. Proceeds fund infrastructure for 'two large, non-investment-grade customers' (unnamed). Press release notes the earlier $8.5B investment-grade-rated DDTL 4.0 completed earlier in 2026 (lenders not found) and 'more than $20B of debt and equity year-to-date' as of May 2026. Amount drawn not disclosed. Also recorded: DDTL 5.0: $3.1B publicly syndicated GPU-backed delayed-draw term loan led by Morgan Stanley and MUFG at SOFR+4.50% ($3.1B, active/drawn, 2026-05-18, neoclouds) | Nov 25 2026 (Bloomberg via StockAnalysis and 24/7 Wall St., secondary): the planned loan is now described as ~$4.5B (one summary says $5B), a delayed-draw term loan with funds in escrow drawn as CoreWeave pays for chips, backed by the GPUs CoreWeave is buying to serve Meta at a Dalton, Georgia data center; early price talk 7-7.5%; investment-grade ratings expected on the Meta contract; demand reportedly matches the full size; sale could launch the week of Nov 30. Which Meta contract backs it is not identified. CoreWeave's 9% notes due 2031 hit a record low (~76.6 cents on Nov 24; ~18% yield) the day the loan was reported; the March MUFG chip loan carried a 7% effective rate at Sept 30 while other chip loans run 9-15%. CoreWeave and Morgan Stanley declined comment; no EDGAR filing as of Nov 26.",
   "announced": "2026-05-18",
-  "last_update": "2026-11-30",
+  "last_update": "2026-12-07",
   "status": "expanded",
   "disclosed_in_filing": "yes",
   "what_flows_back": "Interest and fees; GPUs purchased become collateral; contracted customer payments service the loan.",
@@ -2952,7 +2888,7 @@
   "confidence": "medium",
   "source_url": "https://www.businesswire.com/news/home/20260518337916/en/CoreWeave-Closes-%243.1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://fourweekmba.com/ai-coreweave-launches-4-3b-meta-gpu-loan-at-sofr-plus-3-25/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 30 2026 via Investing.com: $4.3B, SOFR+325, OID 98.5-99, six years, escrow, LTC, DSCR, Dalton GA, IG expected\"}, {\"url\": \"https://www.tikr.com/blog/coreweave-rises-5-on-cheaper-4-3-billion-loan-backed-by-its-meta-contract\", \"source_type\": \"secondary\", \"supports\": \"Nov 30 2026: sale started; orders close Thursday; 2032 notes below 75 cents\"}, {\"url\": \"https://fourweekmba.com/ai-coreweave-plans-4b-investment-grade-loan-bonds-yield-14/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 11 2026: >= $4B IG loan planned, MS/MUFG; CFO 7-7.5% guide; 9.625% 2032 notes at 14.21% yield; DDTL 4.0 comparison\"}, {\"url\": \"https://www.businesswire.com/news/home/20260518337916/en/CoreWeave-Closes-%243.1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing\", \"source_type\": \"primary\", \"supports\": \"DDTL 5.0 $3.1B; MS and MUFG; SOFR+4.50% tightened 50bp; ~5.5yr; Ba2/BB+; two non-IG customers; DDTL 4.0 $8.5B IG-rated; >$20B YTD\"}, {\"url\": \"https://www.stocktitan.net/sec-filings/CRWV/8-k-core-weave-inc-reports-material-event-51aac4a67769.html\", \"source_type\": \"primary\", \"supports\": \"DDTL 5.5 8-K references the previously announced $3.1B DDTL 5.0\"}, {\"url\": \"https://stockanalysis.com/news/coreweave-meta-backed-loan-7-percent/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 25 2026: $4.5B Meta-backed DDTL, MS/MUFG, 7-7.5%, IG expected, Dalton GA, launch week of Nov 30; 9% 2031 notes at 18%\"}, {\"url\": \"https://247wallst.com/investing/2026/11/26/coreweave-can-now-borrow-at-7-with-metas-name-on-the-loan/\", \"source_type\": \"secondary\", \"supports\": \"Same Bloomberg report; bond at 76.6 cents Nov 24; Sept 2025 Meta order up to ~$14.2B cited\"}]",
+  "sources_json": "[{\"url\": \"https://startupfortune.com/coreweave-speeds-up-43-billion-loan-sale-after-lenders-offer-more-than-8-billion/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg via Startup Fortune Dec 2 2026: orders above $8B; books close Dec 3; SOFR+325 at 98.5-99\"}, {\"url\": \"https://finance.biggo.com/news/e46cd8af-3b6f-453a-ad85-61bbb9e80a87\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg via BigGo Dec 4 2026: priced Dec 3, Baa1 (Moody's)\"}, {\"url\": \"https://cryptobriefing.com/coreweave-deals-9-5-billion-capital/\", \"source_type\": \"secondary\", \"supports\": \"Crypto Briefing Dec 7 2026: SOFR+300, >$10B orders (unsourced, low)\"}, {\"url\": \"https://fourweekmba.com/ai-coreweave-launches-4-3b-meta-gpu-loan-at-sofr-plus-3-25/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 30 2026 via Investing.com: $4.3B, SOFR+325, OID 98.5-99, six years, escrow, LTC, DSCR, Dalton GA, IG expected\"}, {\"url\": \"https://www.tikr.com/blog/coreweave-rises-5-on-cheaper-4-3-billion-loan-backed-by-its-meta-contract\", \"source_type\": \"secondary\", \"supports\": \"Nov 30 2026: sale started; orders close Thursday; 2032 notes below 75 cents\"}, {\"url\": \"https://fourweekmba.com/ai-coreweave-plans-4b-investment-grade-loan-bonds-yield-14/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 11 2026: >= $4B IG loan planned, MS/MUFG; CFO 7-7.5% guide; 9.625% 2032 notes at 14.21% yield; DDTL 4.0 comparison\"}, {\"url\": \"https://www.businesswire.com/news/home/20260518337916/en/CoreWeave-Closes-%243.1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing\", \"source_type\": \"primary\", \"supports\": \"DDTL 5.0 $3.1B; MS and MUFG; SOFR+4.50% tightened 50bp; ~5.5yr; Ba2/BB+; two non-IG customers; DDTL 4.0 $8.5B IG-rated; >$20B YTD\"}, {\"url\": \"https://www.stocktitan.net/sec-filings/CRWV/8-k-core-weave-inc-reports-material-event-51aac4a67769.html\", \"source_type\": \"primary\", \"supports\": \"DDTL 5.5 8-K references the previously announced $3.1B DDTL 5.0\"}, {\"url\": \"https://stockanalysis.com/news/coreweave-meta-backed-loan-7-percent/\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Nov 25 2026: $4.5B Meta-backed DDTL, MS/MUFG, 7-7.5%, IG expected, Dalton GA, launch week of Nov 30; 9% 2031 notes at 18%\"}, {\"url\": \"https://247wallst.com/investing/2026/11/26/coreweave-can-now-borrow-at-7-with-metas-name-on-the-loan/\", \"source_type\": \"secondary\", \"supports\": \"Same Bloomberg report; bond at 76.6 cents Nov 24; Sept 2025 Meta order up to ~$14.2B cited\"}]",
   "track": "edges_finance",
   "tracks": [
    "edges_finance",
@@ -2967,7 +2903,7 @@
   "claim_layer": "neocloud",
   "capacity_gw": null,
   "firmness": "non_cancellable",
-  "conversion_note": "Lender-side meter: the loan is sized to GPUs delivered against Meta's take-or-pay order forms, drawn through Sept 30 2027 at <=90% of cost; the DSCR tests convert Meta's contracted payments into the debt-service cover. No filing yet (as of Dec 3 2026). rests_on = meta-crwv-compute_purchase for the $4.3B Meta-backed loan; DDTL 5.0's backing contracts are not disclosed. Recourse unstated: borrower entity not yet filed.",
+  "conversion_note": "Dec 7 2026: reported priced (secondary); closing and first draw not yet evidenced by a filing. | Lender-side meter: the loan is sized to GPUs delivered against Meta's take-or-pay order forms, drawn through Sept 30 2027 at <=90% of cost; the DSCR tests convert Meta's contracted payments into the debt-service cover. No filing yet (as of Dec 3 2026). rests_on = meta-crwv-compute_purchase for the $4.3B Meta-backed loan; DDTL 5.0's backing contracts are not disclosed. Recourse unstated: borrower entity not yet filed.",
   "rests_on": "meta-crwv-compute_purchase",
   "recourse": "unstated",
   "rate_basis": "floating",
@@ -2983,8 +2919,7 @@
    "counterparty",
    "valuation"
   ],
-  "rate_hedges_note": null,
-  "filed_by": null
+  "rate_hedges_note": null
  },
  {
   "id": "blackrock-blueowl-bond_purchase",
@@ -3028,8 +2963,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackrock-meta-bond_purchase",
@@ -3073,8 +3007,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blueowl-orcl-project_finance",
@@ -3118,8 +3051,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "fluidstack-cifr-lease",
@@ -3163,8 +3095,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "humain-xai-equity",
@@ -3208,8 +3139,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-nbis-compute_purchase",
@@ -3254,8 +3184,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-crwv-loan",
@@ -3303,8 +3232,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": "rests_on null: the 10-Q calls DDTL 5.5 contract-backed but the backing customer is not named.",
-  "filed_by": null
+  "conversion_note": "rests_on null: the 10-Q calls DDTL 5.5 contract-backed but the backing customer is not named."
  },
  {
   "id": "blueowl-iren-loan",
@@ -3351,8 +3279,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-iren-equity",
@@ -3396,8 +3323,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackstone-orcl-jv_spv",
@@ -3441,8 +3367,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackstone-related-equity",
@@ -3486,8 +3411,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-smci-loan",
@@ -3533,8 +3457,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-crwv-equity",
@@ -3579,8 +3502,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-valor-equity",
@@ -3624,8 +3546,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "softbank-intc-equity",
@@ -3670,8 +3591,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "tsla-xai-equity",
@@ -3680,9 +3600,9 @@
   "type": "equity",
   "headline": "Tesla invested $2B in xAI's Series E (agreed Jan 16, 2026) after shareholders declined to approve an advisory xAI-investment proposal at the Nov 6, 2025 meeting; Tesla received SpaceX shares in March 2026",
   "amount_usd_m": 2000.0,
-  "amount_note": "$2B; the Nov 2025 shareholder proposal was advisory and did not pass (more abstentions/against than for, per Bloomberg headline); the board proceeded anyway. Payment awaited regulatory approval and Tesla received SpaceX shares post-merger (March 2026); share count not found.",
+  "amount_note": "Dec 7 2026 (Tesla regulatory filing as reported by TechCrunch; secondary): merger talks between Tesla and SpaceX ended without agreement on valuation; Tesla's stake is unaffected. Terafab (jointly developed Texas chip foundry, at least $16.8B committed per The AI Insider, low) is not recorded as an edge because neither party's share is stated. | $2B; the Nov 2025 shareholder proposal was advisory and did not pass (more abstentions/against than for, per Bloomberg headline); the board proceeded anyway. Payment awaited regulatory approval and Tesla received SpaceX shares post-merger (March 2026); share count not found.",
   "announced": "2026-01-16",
-  "last_update": "2026-03-31",
+  "last_update": "2026-12-07",
   "status": "active/drawn",
   "disclosed_in_filing": "yes",
   "what_flows_back": "SpaceX (SPCX) shares; Grok integration in Tesla vehicles",
@@ -3690,7 +3610,7 @@
   "confidence": "medium",
   "source_url": "https://www.revenuememo.com/p/xai-funding",
   "source_type": "secondary",
-  "sources_json": "[{\"url\": \"https://www.revenuememo.com/p/xai-funding\", \"source_type\": \"secondary\", \"supports\": \"Tesla $2B Series E (2026-01-16); SpaceX shares March 2026\"}, {\"url\": \"https://www.bloomberg.com/news/articles/2025-11-07/tesla-shareholders-didn-t-approve-authorizing-investment-in-xai\", \"source_type\": \"secondary\", \"supports\": \"Shareholders did not approve authorizing the investment\"}, {\"url\": \"https://driveteslacanada.ca/news/tesla-announces-2-billion-investment-in-xai-heres-how-it-differs-from-the-shareholder-vote/\", \"source_type\": \"secondary\", \"supports\": \"$2B investment announced despite the vote\"}]",
+  "sources_json": "[{\"url\": \"https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/\", \"source_type\": \"secondary\", \"supports\": \"TechCrunch Dec 7 2026: merger talks ended\"}, {\"url\": \"https://theaiinsider.tech/2026/12/10/tesla-spacex-merger-talks-collapse-over-price-but-ai-and-chip-collaboration-continues/\", \"source_type\": \"secondary\", \"supports\": \"The AI Insider Dec 10 2026: Terafab >= $16.8B\"}, {\"url\": \"https://www.revenuememo.com/p/xai-funding\", \"source_type\": \"secondary\", \"supports\": \"Tesla $2B Series E (2026-01-16); SpaceX shares March 2026\"}, {\"url\": \"https://www.bloomberg.com/news/articles/2025-11-07/tesla-shareholders-didn-t-approve-authorizing-investment-in-xai\", \"source_type\": \"secondary\", \"supports\": \"Shareholders did not approve authorizing the investment\"}, {\"url\": \"https://driveteslacanada.ca/news/tesla-announces-2-billion-investment-in-xai-heres-how-it-differs-from-the-shareholder-vote/\", \"source_type\": \"secondary\", \"supports\": \"$2B investment announced despite the vote\"}]",
   "track": "labs",
   "tracks": [
    "labs"
@@ -3715,8 +3635,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "googl-cifr-guarantee_backstop",
@@ -3761,8 +3680,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-softbank-equity",
@@ -3806,8 +3724,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "janestreet-crwv-equity",
@@ -3851,8 +3768,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "vst-helix-equity",
@@ -3896,8 +3812,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "fluidstack-wulf-jv_spv",
@@ -3941,8 +3856,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "openai-softbank-jv_spv",
@@ -3982,12 +3896,11 @@
   "oid": null,
   "rating_trigger": null,
   "risks": null,
-  "demand_anchor": null,
-  "claim_layer": null,
-  "capacity_gw": null,
+  "demand_anchor": "openai",
+  "claim_layer": "datacenter",
+  "capacity_gw": 1.2,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "1.2 GW is the Milam County 'Orion' site size (secondary); the row is the $500M equity each, not a capacity contract. Delivery not evidenced in a filing."
  },
  {
   "id": "nvda-nbis-equity",
@@ -4031,8 +3944,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amd-openai-warrant",
@@ -4076,8 +3988,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "amzn-anthropic-equity",
@@ -4121,8 +4032,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amzn-tln-ppa_energy",
@@ -4166,8 +4076,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amzn-vst-ppa_energy",
@@ -4211,8 +4120,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "anthropic-blackstone-lease",
@@ -4252,12 +4160,11 @@
   "oid": null,
   "rating_trigger": null,
   "risks": null,
-  "demand_anchor": null,
-  "claim_layer": null,
+  "demand_anchor": "anthropic",
+  "claim_layer": "chips",
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "Same vehicle as anthropic-apollo-lease (~$36B SPV buying ~1 GW of TPUs, secondary); Blackstone's own share is not disclosed, so no capacity or firmness is recorded on this row - count the claim once, on the Apollo row."
  },
  {
   "id": "apollo-avgo-jv_spv",
@@ -4301,8 +4208,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "blackstone-avgo-jv_spv",
@@ -4346,8 +4252,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "cifr-googl-warrant",
@@ -4391,8 +4296,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "crusoe-gev-equipment_purchase",
@@ -4436,8 +4340,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "crusoe-orcl-lease",
@@ -4481,8 +4384,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "crwv-corz-acquisition",
@@ -4526,8 +4428,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "fluidstack-wulf-lease",
@@ -4571,8 +4472,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "googl-anthropic-equity",
@@ -4617,8 +4517,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "googl-avgo-chip_purchase",
@@ -4662,8 +4561,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "googl-nee-ppa_energy",
@@ -4707,8 +4605,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "kkr-helix-equity",
@@ -4752,8 +4649,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-avgo-chip_purchase",
@@ -4797,8 +4693,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-blackrock-guarantee_backstop",
@@ -4844,8 +4739,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-ceg-ppa_energy",
@@ -4889,8 +4783,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-vst-ppa_energy",
@@ -4934,8 +4827,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "mgx-anthropic-equity",
@@ -4979,8 +4871,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "mgx-openai-equity",
@@ -5024,8 +4915,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "mgx-openai-jv_spv",
@@ -5069,8 +4959,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "No capacity or dollar commitment by MGX is quantified in any source read; double-count fields left null."
  },
  {
   "id": "ms-blueowl-project_finance",
@@ -5114,8 +5003,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-ceg-ppa_energy",
@@ -5159,8 +5047,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-crwv-customer_concentration",
@@ -5204,8 +5091,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-apollo-jv_spv",
@@ -5250,8 +5136,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-blackrock-jv_spv",
@@ -5295,8 +5180,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-blackstone-jv_spv",
@@ -5340,8 +5224,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-brookfield-jv_spv",
@@ -5385,8 +5268,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-helix-equity",
@@ -5430,8 +5312,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-kkr-jv_spv",
@@ -5475,8 +5356,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "openai-amd-chip_purchase",
@@ -5520,8 +5400,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "openai-avgo-chip_purchase",
@@ -5532,7 +5411,7 @@
   "amount_usd_m": null,
   "amount_note": "OpenAI release 2025-10-13: 10 GW of OpenAI-designed accelerators; racks 'targeted to start in the second half of 2026, to complete by end of 2029'; 'The two companies have signed a term sheet'; no dollar terms. The '1.3 GW in 2027 / >5 GW in 2028' phasing is not in the release (unverified). Broadcom's Q3 FY26 10-Q (quarter ended 2026-08-02) reports remaining performance obligations of 'approximately $179.2 billion' that 'include obligations under a long-term contract for custom AI accelerators' entered in the quarter ended 2026-05-03, customer unnamed, ~25% to be recognized in 12 months.",
   "announced": "2025-10-13",
-  "last_update": "2026-11-06",
+  "last_update": "2026-12-09",
   "status": "definitive",
   "disclosed_in_filing": "no",
   "what_flows_back": "Custom accelerators and networking",
@@ -5540,7 +5419,7 @@
   "confidence": "high",
   "source_url": "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://safeguard.sh/resources/blog/openai-compute-commitments-stargate-and-26-gigawatts-explained\", \"source_type\": \"secondary\", \"supports\": \"10 GW, late 2026-2029, no financial terms\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"10 GW custom accelerators starting 2H 2026\"}, {\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Q3 FY26 call transcript: OpenAI 1.3 GW 2027, >5 GW 2028; second-largest XPU customer; financing vehicles for Anthropic and OpenAI\"}, {\"url\": \"https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'targeted to start in the second half of 2026, to complete by end of 2029' ... 'The two companies have signed a term sheet'. Broadcom 10-Q: RPO 'approximately $179.2 billion' including 'a long-term contract for custom AI accelerators'.\"}]",
+  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm\", \"source_type\": \"primary\", \"supports\": \"Broadcom Q4 FY26 release: AI semiconductor revenue $22.3B; Q1 FY27 guide $26.0B\"}, {\"url\": \"https://za.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-4620757\", \"source_type\": \"secondary\", \"supports\": \"Dec 9 2026 call transcript: FY27 AI guide $125B; 40 sites / 60%\"}, {\"url\": \"https://safeguard.sh/resources/blog/openai-compute-commitments-stargate-and-26-gigawatts-explained\", \"source_type\": \"secondary\", \"supports\": \"10 GW, late 2026-2029, no financial terms\"}, {\"url\": \"https://www.fierce-network.com/cloud/fierce-networks-encyclopedia-ai-deals\", \"source_type\": \"secondary\", \"supports\": \"10 GW custom accelerators starting 2H 2026\"}, {\"url\": \"https://www.webull.com/news/15511095937917952\", \"source_type\": \"secondary\", \"supports\": \"Q3 FY26 call transcript: OpenAI 1.3 GW 2027, >5 GW 2028; second-largest XPU customer; financing vehicles for Anthropic and OpenAI\"}, {\"url\": \"https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/\", \"source_type\": \"primary\", \"supports\": \"Re-verified 2026-11-06: 'targeted to start in the second half of 2026, to complete by end of 2029' ... 'The two companies have signed a term sheet'. Broadcom 10-Q: RPO 'approximately $179.2 billion' including 'a long-term contract for custom AI accelerators'.\"}]",
   "track": "labs",
   "tracks": [
    "chips",
@@ -5555,7 +5434,7 @@
   "claim_layer": "chips",
   "capacity_gw": 10.0,
   "firmness": "term_sheet",
-  "conversion_note": "OpenAI release: 'signed a term sheet'; racks from 2H 2026 to end-2029. Broadcom Q3 FY26 10-Q RPO ~$179.2B includes a long-term custom-accelerator contract (customer unnamed, ~25% within 12 months) - the only filed number, and it does not separate OpenAI.",
+  "conversion_note": "Dec 9 2026 (Broadcom Q4 FY26): AI semiconductor revenue $22.3B in the quarter and $26.0B guided for Q1 FY27 (release, primary), FY27 AI revenue guide raised to $125B (call, secondary) - but no figure is attributed to OpenAI and OpenAI was named only in passing; no evidence in the release or the transcript read that OpenAI racks have shipped. Hock Tan: about 40 customer sites identified, ~60% assumed deployed in 2028. FY26 10-K not yet read. | OpenAI release: 'signed a term sheet'; racks from 2H 2026 to end-2029. Broadcom Q3 FY26 10-Q RPO ~$179.2B includes a long-term custom-accelerator contract (customer unnamed, ~25% within 12 months) - the only filed number, and it does not separate OpenAI.",
   "rests_on": null,
   "recourse": null,
   "rate_basis": null,
@@ -5566,8 +5445,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "orcl-amd-chip_purchase",
@@ -5611,8 +5489,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "orcl-be-equipment_purchase",
@@ -5656,8 +5533,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "orcl-related-lease",
@@ -5701,8 +5577,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "orcl-vantage-lease",
@@ -5749,8 +5624,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "wulf-googl-warrant",
@@ -5794,8 +5668,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "xai-blackrock-lease",
@@ -5839,8 +5712,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "xai-kkr-lease",
@@ -5884,8 +5756,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "xai-nvda-chip_purchase",
@@ -5929,8 +5800,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-orcl-bond_purchase",
@@ -5976,8 +5846,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-orcl-equity",
@@ -6021,8 +5890,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-meta-bond_purchase",
@@ -6066,8 +5934,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-nscale-compute_purchase",
@@ -6111,8 +5978,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "amd-corz-lease",
@@ -6156,8 +6022,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "crwv-corz-lease",
@@ -6201,8 +6066,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "msft-vst-ppa_energy",
@@ -6246,8 +6110,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "brookfield-nvda-jv_spv",
@@ -6291,8 +6154,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "openai-cbrs-compute_purchase",
@@ -6336,8 +6198,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "openai-cbrs-loan",
@@ -6381,8 +6242,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": "Financial leg of openai-cbrs-compute_purchase (repaid in service credits as capacity is delivered); the capacity claim is counted on that row, so the other double-count fields are null here."
  },
  {
   "id": "cbrs-openai-warrant",
@@ -6426,8 +6286,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "amount_usd_m": 2500.0,
@@ -6472,8 +6331,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "amount_usd_m": 1000.0,
@@ -6518,8 +6376,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "amount_usd_m": 1000.0,
@@ -6564,8 +6421,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "amount_usd_m": 500.0,
@@ -6610,8 +6466,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "amount_usd_m": 4300.0,
@@ -6656,8 +6511,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "amount_usd_m": 3000.0,
@@ -6702,8 +6556,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-meta-equity",
@@ -6745,8 +6598,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "nvda-meta-equity",
@@ -6788,8 +6640,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amd-meta-equity",
@@ -6831,8 +6682,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "avgo-meta-equity",
@@ -6874,8 +6724,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "jpm-msft-bond_purchase",
@@ -6917,8 +6766,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amzn-blueowl-lease",
@@ -6960,8 +6808,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "amd-meta-warrant",
@@ -7005,8 +6852,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "meta-amd-chip_purchase",
@@ -7050,8 +6896,7 @@
   "claim_layer": null,
   "capacity_gw": null,
   "firmness": null,
-  "conversion_note": null,
-  "filed_by": null
+  "conversion_note": null
  },
  {
   "id": "ms-corz-loan",
@@ -7100,8 +6945,7 @@
    "refinancing",
    "counterparty",
    "demand"
-  ],
-  "filed_by": null
+  ]
  },
  {
   "id": "amzn-blackstone-lease",
@@ -7145,8 +6989,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "meta-crux-compute_purchase",
@@ -7190,8 +7033,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "blackstone-crux-equity",
@@ -7235,8 +7077,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "googl-crux-guarantee_backstop",
@@ -7280,8 +7121,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "nvda-nscale-convertible",
@@ -7294,17 +7134,17 @@
   "type": "convertible",
   "headline": "Nvidia subscribed $1.0B of Nscale's $3.36B Convertible Loan Notes (expected to close ~Nov 16 2026), converting automatically into non-voting shares at the IPO - now delayed to 2027",
   "amount_usd_m": 1000.0,
-  "amount_note": "Nscale S-1/A (Nov 12 2026, primary): 'Convertible Loan Notes: $3.36 billion in total, including $1.0 billion from NVIDIA', the NVIDIA portion 'expected to close around November 16, 2026'; the notes convert into ordinary shares (non-voting shares for NVIDIA) 'automatically upon completion of this offering'. Other note holders not named in the sections read. The IPO was delayed to 2027 (Bloomberg, Dec 3 2026, secondary), so the notes remain notes. Whether the Nvidia closing occurred on Nov 16 is not confirmed.",
+  "amount_note": "Dec 9 2026 (Bloomberg via Yahoo/AIStockWire, secondary): separate from the $1.0B note, Nvidia has been in talks since October to provide a credit backstop or guarantees supporting a bridge loan for Monarch; those 'still haven't come through', and Nscale paused construction. No amount has been reported and nothing is agreed, so no guarantee edge is added. | Nscale S-1/A (Nov 12 2026, primary): 'Convertible Loan Notes: $3.36 billion in total, including $1.0 billion from NVIDIA', the NVIDIA portion 'expected to close around November 16, 2026'; the notes convert into ordinary shares (non-voting shares for NVIDIA) 'automatically upon completion of this offering'. Other note holders not named in the sections read. The IPO was delayed to 2027 (Bloomberg, Dec 3 2026, secondary), so the notes remain notes. Whether the Nvidia closing occurred on Nov 16 is not confirmed.",
   "announced": "2026-11-12",
-  "last_update": "2026-12-04",
+  "last_update": "2026-12-10",
   "status": "definitive",
   "disclosed_in_filing": "yes",
   "what_flows_back": "Nscale buys Nvidia GPUs ('the primary provider of the GPUs deployed across our infrastructure') for ~461,000 contracted GPUs; Nvidia's note converts to equity in the buyer.",
-  "circularity_note": "The chip vendor lends to the neocloud that buys its chips to serve the lab (Anthropic) in which the chip vendor also holds $10B of equity - three legs of the same loop in one customer.",
+  "circularity_note": "Dec 2026: the supplier-investor is also the credit the customer's project lenders are waiting for; when it withheld the backstop the build stopped. | The chip vendor lends to the neocloud that buys its chips to serve the lab (Anthropic) in which the chip vendor also holds $10B of equity - three legs of the same loop in one customer.",
   "confidence": "medium",
   "source_url": "https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm",
   "source_type": "primary",
-  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm\", \"source_type\": \"primary\", \"supports\": \"$3.36B convertible loan notes incl. $1.0B NVIDIA; conversion at IPO\"}]",
+  "sources_json": "[{\"url\": \"https://uk.finance.yahoo.com/news/nscale-pauses-construction-major-data-232902967.html\", \"source_type\": \"secondary\", \"supports\": \"Bloomberg Dec 9-10 2026: delays in a credit backstop with Nvidia\"}, {\"url\": \"https://aistockwire.com/blog/nscale-nscl-anyscale-deal-ended-ipo-filing-central-december-2026\", \"source_type\": \"secondary\", \"supports\": \"Guarantees 'still haven't come through' (Bloomberg Dec 9)\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm\", \"source_type\": \"primary\", \"supports\": \"$3.36B convertible loan notes incl. $1.0B NVIDIA; conversion at IPO\"}]",
   "track": "neoclouds",
   "tracks": [
    "neoclouds"
@@ -7325,8 +7165,7 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
-  "risks": null,
-  "filed_by": null
+  "risks": null
  },
  {
   "id": "nscale-dell-lease",
@@ -7370,7 +7209,50 @@
   "maturity_date": null,
   "oid": null,
   "rating_trigger": null,
+  "risks": null
+ },
+ {
+  "id": "meta-apld-lease",
+  "from": "meta",
+  "to": "apld",
+  "type": "lease",
+  "headline": "A Meta subsidiary leases the Delta Forge 1 data center building in Boyce, Louisiana from Applied Digital (150 MW critical IT load; reported 15 years, $7.5B); the lease backs $1.49B of 8.5% senior secured notes priced Dec 8 2026 at 95.607",
+  "amount_usd_m": 7500.0,
+  "amount_note": "Tenant: Applied Digital 8-K, Dec 8 2026 (primary) - the 150 MW (critical IT load) building at Delta Forge 1 is 'currently leased to a subsidiary of Meta Platforms, Inc.' Amount and term: 15 years, $7.5B per Fortune (Dec 10 2026, citing an Applied Digital release; secondary, medium) - the filing gives neither, and it is not clear whether $7.5B covers one 150 MW building or the two-building, 300 MW campus. Fortune also reports that Meta guarantees its subsidiary Crossers LLC's payments (scope not described; not in the 8-K). Financing on the lease: APLD ComputeCo 4 LLC '8.500% senior secured notes due 2031', $1.49B at 95.607%, expected to close on or around Dec 11 2026 (closing not confirmed), repaying the Nov 20 2026 bridge loan; Fitch expects BB- and $989M sits in escrow pending Louisiana regulatory approval, with mandatory repayment if not obtained by June 2027 (Fortune, secondary). Applied Digital's earlier filings described this tenant only as a tier-one investment-grade hyperscaler. Lease date not stated in the sources read; 'announced' is the date of the first filing naming Meta.",
+  "announced": "2026-12-08",
+  "last_update": "2026-12-10",
+  "status": "definitive",
+  "disclosed_in_filing": "yes",
+  "what_flows_back": "Rent from Meta's subsidiary services the developer's notes; a data center built to Meta's specification, financed by high-yield bondholders rather than on Meta's balance sheet.",
+  "circularity_note": "Not circular financing in the chipmaker-hyperscaler-lab sense: no supplier is funding its own customer. It is load transfer - an investment-grade tenant's capacity is financed as BB- developer paper at 8.5%, with construction and regulatory risk carried by the developer's bondholders and the lease kept off the tenant's debt.",
+  "confidence": "medium",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/0001144879/000149315226055870/form8-k.htm",
+  "source_type": "primary",
+  "sources_json": "[{\"url\": \"https://www.sec.gov/Archives/edgar/data/0001144879/000149315226055870/form8-k.htm\", \"source_type\": \"primary\", \"supports\": \"Dec 8 2026 8-K: Delta Forge 1 building 'currently leased to a subsidiary of Meta Platforms, Inc.'; $1.49B notes\"}, {\"url\": \"https://www.sec.gov/Archives/edgar/data/0001144879/000149315226055870/ex99-1.htm\", \"source_type\": \"primary\", \"supports\": \"Pricing release: 8.500% senior secured notes due 2031 at 95.607%; APLD ComputeCo 4 LLC; completion guarantee\"}, {\"url\": \"https://fortune.com/2026/12/10/meta-ai-data-center-developer-louisiana-debt/\", \"source_type\": \"secondary\", \"supports\": \"Fortune Dec 10 2026: 15 years, $7.5B; Meta guarantee of Crossers LLC payments; Fitch BB-; escrow\"}]",
+  "track": "datacenters",
+  "tracks": [
+   "datacenters"
+  ],
+  "merged_from": 1,
+  "from_name": "Meta",
+  "to_name": "Applied Digital",
+  "from_zone": "core",
+  "to_zone": "physical",
+  "rests_on": null,
+  "recourse": "unstated",
+  "rate_basis": null,
+  "reference_rate": null,
+  "spread_bp": null,
+  "coupon_pct": null,
+  "step_ups": null,
+  "maturity_date": null,
+  "oid": null,
+  "rating_trigger": null,
   "risks": null,
-  "filed_by": null
+  "demand_anchor": "meta",
+  "claim_layer": "datacenter",
+  "capacity_gw": 0.15,
+  "firmness": null,
+  "conversion_note": "150 MW critical IT load is the building the notes finance (8-K); building under construction, no rent evidenced. Firmness is not stated in the Dec 8 filing (Applied Digital's earlier materials describe its hyperscaler leases as take-or-pay, without naming this one)."
  }
 ]
