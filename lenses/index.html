@@ -42,7 +42,8 @@ h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
 .scroller{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
 svg{display:block}
 .axis{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:10.5px;fill:var(--muted)}
-.axis.row{font-family:var(--sans);font-size:11.5px;fill:var(--fg)}
+.axis.row{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.zonehead{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .zonehead{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase}
 .tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.4;padding:8px 10px;max-width:340px;border-radius:4px;z-index:20;display:none}
 .notes{max-width:76ch;font-size:14px;color:var(--muted);margin-top:18px}
@@ -98,7 +99,8 @@ svg{display:block}
   </div>
   <div class="legend">
     <span class="line" style="--c:var(--flow)">Demand flowing out: compute, cloud, chips, leases the anchor and its suppliers have committed to buy</span>
-    <span class="line" style="--c:var(--fin)">Financing resting on it: loans, bonds, guarantees, SPVs behind those suppliers</span>
+    <span class="line" style="--c:var(--fin)">Debt resting on it: loans, bonds, project finance behind those suppliers</span>
+    <span class="line" style="--c:var(--yellow)">Credit support resting on it: guarantees and backstops behind those suppliers</span>
     <span class="line" style="--c:var(--ret)">The return leg: equity, notes and warrants flowing back to the anchor from its own suppliers</span>
   </div>
   <div class="summary" id="pstats"></div>
@@ -211,11 +213,12 @@ function drawPath(){
     const from=l.rev?l.e.t:l.e.f, to=l.rev?l.e.f:l.e.t; const P=pos[from], Q=pos[to]; if(!P||!Q) return;
     const w=bw(l.e.a); const y0=P.outY+w/2, y1=Q.inY+w/2; P.outY+=w+2; Q.inY+=w+2;
     const x0=P.x+nodeW, x1=Q.x; const mx=(x0+x1)/2;
-    const color=l.k==='fin'?'var(--fin)':'var(--flow)';
-    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-opacity="0.9" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`;
+    // financing layer split as on map/: debt in purple, credit support (guarantees, backstops) in yellow; JVs/SPVs sit in the demand layer here
+    const color = l.k==='fin' ? (l.e.ty==='guarantee_backstop' ? 'var(--yellow)' : 'var(--fin)') : 'var(--flow)';
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-opacity="0.6" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`;
   });
   ret.forEach((l,i)=>{ const P=pos[l.e.f], Q=pos[A]; const w=Math.max(2,bw(l.e.a)*0.6); const y0=P.y+P.h/2, y1=Q.y+Q.h/2+i*4; const x0=P.x, x1=Q.x+nodeW; const arc=top-130+i*16;
-    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-120} ${arc} ${x1+120} ${arc} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="1" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-120} ${arc} ${x1+120} ${arc} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="0.85" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
   Object.entries(pos).forEach(([id,p])=>{ s+=`<rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${p.h}" fill="var(--ink)" rx="2"/><text class="axis row" x="${p.x+nodeW+6}" y="${p.y+Math.min(p.h/2+4,14)}">${esc(N[id].c)}</text>`; });
   svg.innerHTML=s;
   svg.querySelectorAll('path[data-id]').forEach(r=>{ const e=D.edges.find(x=>x.id===r.dataset.id);
