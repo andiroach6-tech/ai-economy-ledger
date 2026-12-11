@@ -5,38 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Exposure Cards — AI Economy Ledger</title>
 <meta name="description" content="One row per company with six filed figures from the AI Economy Ledger: years of operating cash flow already committed, share of obligations off the balance sheet, guarantees at maximum, largest single counterparty, debt due within two years, backlog in quarters of revenue. No score. Sort by any column; open a row for the filing sentence behind each number.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
 </head>
 <body>
 <style>
 /* Layout: a ranked strip — one row per company, six figures across, sortable; a row opens into its card with the filing sentences. */
 :root{
-  --bg:#f7f6f2; --panel:#ffffff; --fg:#1d1c1a; --muted:#6b675f; --rule:#dedbd3; --tint:#efece4;
-  --c-debt:#4a4f6b; --c-lease:#8a5a2b; --c-pc:#b7791f; --c-max:#d9b36a; --ok:#2f7d5b; --warn:#b23b3b; --unf:#9a948a;
-  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif; --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* The Complex Rebel palette: black, white and greys for the chrome; cyan, pink, purple (and its lilac tint) and yellow for meaning. Same mapping as map/. */
+  --bg:#000000; --panel:#111111; --fg:#ffffff; --muted:#8a8a8a; --rule:#2a2a2a; --tint:#161616;
+  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --lilac:#E6A3FF; --yellow:#FFFF00; --grey:#555555;
+  --c-debt:var(--purple); --c-lease:var(--lilac); --c-pc:var(--cyan); --c-max:var(--yellow); --ok:var(--cyan); --warn:var(--pink); --unf:var(--grey);
+  --sans:'Montserrat',system-ui,-apple-system,Segoe UI,sans-serif; --mono:'Montserrat',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --c-debt:#8d93b8; --c-lease:#d9a066; --c-pc:#d8a24a; --c-max:#8a7444; --ok:#5fb08a; --warn:#d86a6a; --unf:#5b574f; color-scheme:dark } }
-:root[data-theme="dark"]{ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --c-debt:#8d93b8; --c-lease:#d9a066; --c-pc:#d8a24a; --c-max:#8a7444; --ok:#5fb08a; --warn:#d86a6a; --unf:#5b574f; color-scheme:dark }
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14.5px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
 .wrap{max-width:1240px;margin:0 auto}
 header{border-bottom:2px solid var(--fg);padding-bottom:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.kicker{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
 .lead{max-width:72ch;margin:0}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.controls label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.controls label{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .chip{border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:0 0 12px}
 .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .tablewrap{overflow-x:auto;border-top:1px solid var(--rule)}
 table{border-collapse:collapse;width:100%;min-width:1100px;font-variant-numeric:tabular-nums}
-th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;padding:10px 8px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom;cursor:pointer;user-select:none;white-space:normal;max-width:130px}
+th{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;padding:10px 8px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom;cursor:pointer;user-select:none;white-space:normal;max-width:130px}
 th:first-child,th.l{text-align:left}
 th[aria-sort="descending"]::after{content:" ▾";color:var(--fg)} th[aria-sort="ascending"]::after{content:" ▴";color:var(--fg)}
-td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right;font-family:var(--mono);font-size:13px}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px}
 td.l{text-align:left;font-family:var(--sans);font-weight:600}
-td.l small{display:block;font-weight:400;color:var(--muted);font-size:12px;font-family:var(--mono)}
+td.l small{display:block;font-weight:400;color:var(--muted);font-size:12px;font-family:var(--mono);font-variant-numeric:tabular-nums}
 tr.row{cursor:pointer} tr.row:hover td{background:var(--tint)}
 tr.unfiled td{color:var(--muted)}
 .na{color:var(--muted)} .warn{color:var(--warn);font-weight:500}
@@ -46,7 +47,7 @@ tr.unfiled td{color:var(--muted)}
 .dots b{color:var(--ok)} .dots s{color:var(--rule);text-decoration:none}
 tr.card td{text-align:left;font-family:var(--sans);font-size:13.5px;background:var(--panel);padding:14px 12px 16px}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 22px}
-.cardgrid h3{font-size:12px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.cardgrid h3{font-size:12px;font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .cardgrid p{margin:0 0 6px}
 .q{border-left:2px solid var(--rule);padding-left:10px;color:var(--muted);font-size:12.5px;margin:4px 0}
 .q a{color:inherit}

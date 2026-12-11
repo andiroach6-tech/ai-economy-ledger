@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ledger Lenses — AI Economy Ledger</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
 </head>
 <body>
 <style>
 /* Layout: one page, two lenses switched at the top; the matrix is a scrolling grid, the dollar path a wide SVG. */
 :root{
-  --bg:#f7f6f2; --panel:#ffffff; --fg:#1d1c1a; --muted:#6b675f; --rule:#dedbd3; --tint:#efece4;
-  --both:#2f7d5b; --one:#b7791f; --totals:#d9b36a; --unread:#9a948a; --none:#b23b3b; --ink:#1d1c1a;
-  --flow:#5a7fb4; --fin:#b7791f; --ret:#b23b3b;
-  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif; --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* The Complex Rebel palette: black, white and greys for the chrome; cyan, pink, purple (and its lilac tint) and yellow for meaning. Same mapping as map/. */
+  --bg:#000000; --panel:#111111; --fg:#ffffff; --muted:#8a8a8a; --rule:#2a2a2a; --tint:#161616;
+  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --lilac:#E6A3FF; --yellow:#FFFF00; --grey:#555555;
+  --both:var(--cyan); --one:var(--yellow); --totals:var(--lilac); --unread:var(--grey); --none:var(--pink); --ink:var(--fg);
+  --flow:var(--cyan); --fin:var(--purple); --ret:var(--pink);
+  --sans:'Montserrat',system-ui,-apple-system,Segoe UI,sans-serif; --mono:'Montserrat',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --both:#5fb08a; --one:#d8a24a; --totals:#8a7444; --unread:#5b574f; --none:#d86a6a; --ink:#ebe8e0; --flow:#7f9fd0; --fin:#d8a24a; --ret:#d86a6a; color-scheme:dark } }
-:root[data-theme="dark"]{ --bg:#161614; --panel:#1f1e1b; --fg:#ebe8e0; --muted:#a39e93; --rule:#35332e; --tint:#262521; --both:#5fb08a; --one:#d8a24a; --totals:#8a7444; --unread:#5b574f; --none:#d86a6a; --ink:#ebe8e0; --flow:#7f9fd0; --fin:#d8a24a; --ret:#d86a6a; color-scheme:dark }
-html{color-scheme:light dark}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+html{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
 .wrap{max-width:1240px;margin:0 auto}
 header{border-bottom:2px solid var(--fg);padding-bottom:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.kicker{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
 .lead{max-width:70ch;margin:0}
 .tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--rule)}
@@ -28,7 +29,7 @@ h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
 .tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
 .tab:focus-visible{outline:2px solid var(--one);outline-offset:2px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
-.controls label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.controls label{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .chip{border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0 0 10px}
@@ -36,13 +37,13 @@ h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
 .legend span.line::before{height:3px;width:18px;border-radius:0;vertical-align:3px}
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
 .stat{background:var(--panel);border:1px solid var(--rule);padding:10px 12px}
-.stat b{display:block;font-family:var(--mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
 .stat span{font-size:12.5px;color:var(--muted)}
 .scroller{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
 svg{display:block}
-.axis{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.axis{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:10.5px;fill:var(--muted)}
 .axis.row{font-family:var(--sans);font-size:11.5px;fill:var(--fg)}
-.zonehead{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase}
+.zonehead{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase}
 .tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.4;padding:8px 10px;max-width:340px;border-radius:4px;z-index:20;display:none}
 .notes{max-width:76ch;font-size:14px;color:var(--muted);margin-top:18px}
 .notes h2{font-size:14px;color:var(--fg);font-weight:600;margin:16px 0 6px}
@@ -211,10 +212,10 @@ function drawPath(){
     const w=bw(l.e.a); const y0=P.outY+w/2, y1=Q.inY+w/2; P.outY+=w+2; Q.inY+=w+2;
     const x0=P.x+nodeW, x1=Q.x; const mx=(x0+x1)/2;
     const color=l.k==='fin'?'var(--fin)':'var(--flow)';
-    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-opacity="0.55" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`;
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-opacity="0.9" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`;
   });
   ret.forEach((l,i)=>{ const P=pos[l.e.f], Q=pos[A]; const w=Math.max(2,bw(l.e.a)*0.6); const y0=P.y+P.h/2, y1=Q.y+Q.h/2+i*4; const x0=P.x, x1=Q.x+nodeW; const arc=top-130+i*16;
-    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-120} ${arc} ${x1+120} ${arc} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="0.8" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-120} ${arc} ${x1+120} ${arc} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="1" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
   Object.entries(pos).forEach(([id,p])=>{ s+=`<rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${p.h}" fill="var(--ink)" rx="2"/><text class="axis row" x="${p.x+nodeW+6}" y="${p.y+Math.min(p.h/2+4,14)}">${esc(N[id].c)}</text>`; });
   svg.innerHTML=s;
   svg.querySelectorAll('path[data-id]').forEach(r=>{ const e=D.edges.find(x=>x.id===r.dataset.id);
