@@ -406,6 +406,48 @@
           "full",
           "context"
         ]
+      },
+      "valuation_usd_m": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Company value in USD millions, on the basis in valuation_basis. For public companies this is a market figure (price × shares) from a named market-data source, not a filing; it is context for the ownership map, never evidence."
+      },
+      "valuation_basis": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "market_close",
+          "ipo_price",
+          "reported_round",
+          "tender_offer",
+          null
+        ],
+        "description": "market_close: market capitalization at the close on valuation_as_of. ipo_price: offering price × shares at pricing. reported_round: the post-money valuation reported for the latest financing round (secondary unless the company stated it). tender_offer: a secondary-sale valuation."
+      },
+      "valuation_as_of": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "valuation_source": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL of the price or round source, with 'primary' or 'secondary' noted in sources_json."
+      },
+      "valuation_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Source sentence and caveats for the valuation."
       }
     },
     "required": [

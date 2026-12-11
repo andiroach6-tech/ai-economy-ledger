@@ -366,6 +366,43 @@
           null
         ],
         "description": "Whose filing the flow appears in: buyer (the payer's commitments/lease note), seller (the recipient's RPO/backlog/concentration), both, or guarantor (a third party's guarantee note). Null until read; the lenses page then falls back to disclosed_in_filing."
+      },
+      "stake_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Ownership stake the flow represents, percent of the owned company (the 'to' company), as the source states it; null where no source states one. Never computed from amount ÷ valuation."
+      },
+      "stake_basis": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "disclosed",
+          "if_converted",
+          "if_paid_in_full",
+          "computed_shares",
+          "reported",
+          null
+        ],
+        "description": "disclosed: a filing states the stake as held. if_converted: the stake the holder would have if its notes/warrants converted, as the filing states it. if_paid_in_full: a stake contingent on a commitment being funded in full, as the agreement or release states it. reported: stated only by the company's own release or by press, not in a filing. computed_shares: shares held per a filing (13F, proxy, prospectus) divided by the issuer's shares outstanding per its own cover page; both figures and the formula are in stake_quote. Never amount ÷ valuation."
+      },
+      "stake_as_of": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date",
+        "description": "Date the stake figure is as of (the filing's record date or the release date)."
+      },
+      "stake_quote": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The sentence the stake came from, verbatim, with the source in sources_json."
       }
     },
     "required": [

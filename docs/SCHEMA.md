@@ -48,6 +48,12 @@ One row per disclosed obligation per company per as-of date, ordered from most t
 
 `rests_on` links the obligation to the edge it is secured by or sized to; `recourse` is `full`, `limited`, `none` or `unstated` in the document's own terms. A range (e.g. "$125–150B") is two rows, `_low` and `_high`, never a midpoint. `filing_quote` holds the sentence the figure came from. Within one company, categories may be summed; across companies, nothing is summed.
 
+## Ownership fields (for the who-owns-whom map)
+
+On equity, warrant, convertible and acquisition edges: `stake_pct` (percent of the owned company, as the source states it — never computed from amount ÷ valuation), `stake_basis` (`disclosed` in a filing; `if_converted` per the filing's own if-converted figure; `if_paid_in_full` where a stake is contingent on a commitment being funded; `reported` where only a company release or the press states it), `stake_as_of`, and `stake_quote` (the sentence, verbatim). A holder with both a held and an if-converted figure gets both on the same row only if the filing states both; otherwise two rows are not created — the second figure stays out.
+
+On nodes: `valuation_usd_m`, `valuation_basis` (`market_close`, `ipo_price`, `reported_round`, `tender_offer`), `valuation_as_of`, `valuation_source`. These are the one place the ledger carries a market figure rather than a filed one: for public companies the value is price × shares from a named market-data source on a stated date, refreshed by the weekly run; for private companies it is the latest priced round or IPO as the company or the press reported it. The ownership map sizes circles by this field and labels the basis; the stakes, which are the claim, come from filings.
+
 ## Rate-exposure fields (planned)
 
 On nodes: `debt_fixed_usd_m`, `debt_floating_usd_m`, `floating_share_pct`, `wtd_avg_rate_pct`, `interest_expense_usd_m`, `interest_coverage`, `maturities_usd_m` (the filing's own buckets), `undrawn_facilities_usd_m`, `rate_hedges_note`, and `rate_sensitivity_100bp_usd_m` = `debt_floating_usd_m × 0.01` (the one derived figure; computed only when the floating figure is filed).

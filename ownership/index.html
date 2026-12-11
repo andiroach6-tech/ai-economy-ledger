@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who owns whom — AI Economy Ledger</title>
+<meta name="description" content="Ownership stakes among the companies in the AI Economy Ledger, drawn live from the ledger's data: circles sized by valuation, overlaps sized to the stake stated in a filing, hatched where the stake is conditional. Stakes come from filings; valuations are market figures and are labeled as such.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+</head>
+<body>
+<style>
+:root{
+  --bg:#000000; --fg:#ffffff; --muted:#8a8a8a; --dim:#2a2a2a; --panel:#0e0e0e; --grey:#3a3a3a;
+  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --lilac:#E6A3FF; --yellow:#FFFF00;
+  --sans:'Montserrat',system-ui,-apple-system,Segoe UI,sans-serif; color-scheme:dark;
+}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-weight:800;font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.kicker{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.lead{color:var(--muted);max-width:90ch;margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:50%;display:inline-block;border:1.5px solid var(--fg)}
+.sw.owned{background:var(--grey)} .sw.held{background:var(--cyan);border-color:var(--cyan)} .sw.cond{background:repeating-linear-gradient(45deg,var(--cyan) 0 3px,transparent 3px 6px);border-color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--dim);padding:10px 10px 6px}
+.card h2{font-size:14px;font-weight:800;margin:0 0 2px}
+.card .v{color:var(--muted);font-size:12px;margin:0 0 6px}
+.card svg{display:block;width:100%;height:auto}
+.card.wide{grid-column:span 2}
+@media (max-width:660px){ .card.wide{grid-column:span 1} }
+.owned{fill:var(--grey);stroke:var(--fg);stroke-width:1.5}
+.lbl{font-size:1em;font-weight:600;fill:var(--fg)}
+.lbl.small{font-size:.85em;font-weight:500}
+.pct{font-size:1.15em;font-weight:800}
+.tip{position:fixed;z-index:9;max-width:420px;background:#111;border:1px solid var(--dim);padding:10px 12px;font-size:12.5px;pointer-events:none;display:none}
+.tip b{font-weight:800} .tip .m{color:var(--muted)} .tip a{color:var(--cyan)}
+table{border-collapse:collapse;width:100%;margin-top:26px;font-size:12.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--dim);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.q{color:var(--muted);max-width:60ch}
+.basis{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.foot{color:var(--muted);font-size:12px;max-width:90ch;margin-top:18px}
+.foot a{color:inherit}
+.err{color:var(--pink);display:none}
+</style>
+<div class="wrap">
+<h1>Who owns whom</h1>
+<p class="kicker" id="asof">AI Economy Ledger · loading…</p>
+<p class="lead">Each circle is sized by the company's value. Where a colored circle overlaps a grey one, the overlap is the share of the grey company that the colored company owns, as a filing states it. Hatched overlaps are conditional: a stake the holder would have if its notes converted, its warrants vested, or its commitment were paid in full — held today at a smaller figure or not at all. Hover an overlap for the filing sentence.</p>
+<div class="legend">
+  <span><i class="sw owned"></i>Owned company (grey)</span>
+  <span><i class="sw held"></i>Stake held, per a filing</span>
+  <span><i class="sw cond"></i>Conditional stake, per the filing's own if-converted figure</span>
+  <span>≈ computed from two filed share counts (formula in the tooltip)</span>
+</div>
+<p class="err" id="err"></p>
+<div class="grid" id="grid"></div>
+<table id="tbl"><thead><tr><th>Owner → owned</th><th>Stake</th><th>Basis</th><th>As of</th><th>What the filing says</th></tr></thead><tbody></tbody></table>
+<p class="foot" id="foot"></p>
+<div class="tip" id="tip"></div>
+</div>
+<script>
+// Drawn from data/nodes.json and data/edges.json at load. Stakes: edges with stake_pct (owner = the investor on equity/convertible/acquisition rows,
+// the holder on warrant rows). Sizes: nodes' valuation_usd_m, labeled by basis. Overlap area = stake% × area of the owned circle, solved numerically.
+// Brand colors and variants. The big four keep the colors of the Nov 2026 poster: Microsoft cyan, Alphabet pink, Nvidia purple, Amazon yellow.
+const FIXED={msft:'#00FFFF',googl:'#FF2E83',nvda:'#CC00FF',amzn:'#FFFF00'};
+const COLORS=['#E6A3FF','#A6FFFF','#B21E5B','#00B3B3','#B3B300','#8A00B3','#FFB3D1','#FFFFB3','#ffffff','#9a9a9a'];
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmtV=v=>v==null?'value not stated':(v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'T':v>=1000?'$'+(v/1000).toFixed(v>=1e5?0:1)+'B':'$'+Math.round(v)+'M');
+let N={}, OWNERS={};
+
+function lensArea(R,r,d){ // intersection area of circles radius R and r at center distance d
+  if(d>=R+r) return 0; if(d<=Math.abs(R-r)) return Math.PI*Math.min(R,r)**2;
+  const a=Math.acos((d*d+r*r-R*R)/(2*d*r)), b=Math.acos((d*d+R*R-r*r)/(2*d*R));
+  return r*r*a + R*R*b - 0.5*Math.sqrt((-d+r+R)*(d+r-R)*(d-r+R)*(d+r+R));
+}
+function solveD(R,r,target){ // distance so lensArea == target (target <= min areas)
+  let lo=Math.abs(R-r), hi=R+r; for(let i=0;i<60;i++){ const m=(lo+hi)/2; if(lensArea(R,r,m)>target) lo=m; else hi=m; } return (lo+hi)/2;
+}
+
+async function load(){
+  const base='../data/';
+  const [nodes,edges,log]=await Promise.all(['nodes.json','edges.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
+  N=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const rows=edges.filter(e=>['equity','warrant','convertible','acquisition'].includes(e.type) && e.stake_pct!==undefined).map(e=>{
+    const w=e.type==='warrant'; return {e, owner:w?e.to:e.from, owned:w?e.from:e.to};
+  });
+  const live=rows.filter(r=>r.e.stake_pct>0);
+  const asofs=[...new Set(nodes.filter(n=>n.valuation_as_of).map(n=>n.valuation_as_of))].sort();
+  const last=log.length?log[log.length-1].date:'—';
+  document.getElementById('asof').textContent=live.length+' stakes from filings · '+rows.filter(r=>r.e.stake_pct==null).length+' relationships with no stated stake · valuations: market close '+asofs[asofs.length-1]+' (secondary), OpenAI at its Mar 31 2026 round · ledger last updated '+last;
+  // owner colors, consistent across panels, biggest owner first
+  const ownerIds=[...new Set(live.map(r=>r.owner))].sort((a,b)=>(N[b].valuation_usd_m||0)-(N[a].valuation_usd_m||0));
+  let ci=0; ownerIds.forEach(id=>{ OWNERS[id]=FIXED[id]||COLORS[(ci++)%COLORS.length]; });
+  // panels per owned company, largest first
+  const byOwned={}; live.forEach(r=>{(byOwned[r.owned]=byOwned[r.owned]||[]).push(r);});
+  const order=Object.keys(byOwned).sort((a,b)=>(N[b].valuation_usd_m||0)-(N[a].valuation_usd_m||0));
+  const K=0.11; // px per sqrt($M): $3.3T -> r≈200
+  const rad=v=>v?Math.max(6,K*Math.sqrt(v)):18;
+  const grid=document.getElementById('grid');
+  order.forEach(oid=>{
+    const H=N[oid], R=rad(H.valuation_usd_m), list=byOwned[oid].sort((a,b)=>b.e.stake_pct-a.e.stake_pct);
+    const maxOr=Math.max(...list.map(r=>rad(N[r.owner].valuation_usd_m)));
+    const pad=Math.min(Math.max(80, maxOr*0.7), 170), S=2*R+2*pad, cx=S/2, cy=S/2;
+    // place owners around the hub; merge held + if-converted rows of the same owner into one circle (solid lens + hatched extension)
+    const groups={}; list.forEach(r=>{(groups[r.owner]=groups[r.owner]||[]).push(r);});
+    const owners=Object.keys(groups); const n=owners.length;
+    let svg=`<defs><clipPath id="c-${oid}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>`;
+    owners.forEach(o=>{ const c=OWNERS[o]; svg+=`<pattern id="h-${oid}-${o}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="${c}" fill-opacity="0.18"/><rect width="3" height="7" fill="${c}" fill-opacity="0.85"/></pattern>`; });
+    svg+=`</defs><circle class="owned" cx="${cx}" cy="${cy}" r="${R}"/>`;
+    let labels='';
+    owners.forEach((o,i)=>{
+      const ang=-Math.PI/2 + i*(2*Math.PI/n) + (n>1?0.35:0); const Or=rad(N[o].valuation_usd_m); const c=OWNERS[o];
+      const gs=groups[o]; const held=gs.find(r=>r.e.stake_basis!=='if_converted'), cond=gs.find(r=>r.e.stake_basis==='if_converted');
+      const areaH=Math.PI*R*R; const ownerArea=Math.PI*Or*Or;
+      const draw=(r,cls)=>{ // returns d and whether capped
+        const want=areaH*r.e.stake_pct/100; const capped=want>ownerArea*0.995; const d=capped?Math.max(0,R-Or):solveD(R,Or,Math.min(want,ownerArea*0.995)); return {d,capped};
+      };
+      const primary=held||cond; const p=draw(primary);
+      const ox=cx+Math.cos(ang)*p.d, oy=cy+Math.sin(ang)*p.d;
+      const tipData=JSON.stringify(gs.map(r=>r.e.id));
+      // owner circle outline (outside the hub)
+      svg+=`<circle cx="${ox}" cy="${oy}" r="${Or}" fill="${c}" fill-opacity="0.06" stroke="${c}" stroke-width="1.5" data-ids='${tipData}' class="own"/>`;
+      // lens: conditional (larger) first hatched, then held solid on top
+      if(cond){ const q=held?draw(cond):p; const qx=cx+Math.cos(ang)*q.d, qy=cy+Math.sin(ang)*q.d;
+        svg+=`<circle cx="${qx}" cy="${qy}" r="${Or}" fill="url(#h-${oid}-${o})" clip-path="url(#c-${oid})" data-ids='${tipData}' class="own"/>`; }
+      if(held){ svg+=`<circle cx="${ox}" cy="${oy}" r="${Or}" fill="${c}" fill-opacity="0.92" clip-path="url(#c-${oid})" data-ids='${tipData}' class="own"/>`; }
+      if(p.capped){ svg+=`<circle cx="${ox}" cy="${oy}" r="${Or+4}" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="3 3"/>`; }
+      // label near the lens, inside the panel
+      const lr=Math.max(R*0.72, Math.min(R+46, S/2-40)); // label radius: inside a big hub, just outside a small one
+      const lx=Math.min(Math.max(cx+Math.cos(ang)*lr, 70), S-70), ly=Math.min(Math.max(cy+Math.sin(ang)*lr, 18), S-30);
+      const anchor='middle';
+      const fs=Math.min(Math.max(S/34,12),20);
+      const pctTxt=held?((held.e.stake_basis==='computed_shares'?'≈':'')+held.e.stake_pct+'%'):(cond.e.stake_pct+'% if converted');
+      const third=(held&&cond)?(cond.e.stake_pct+'% if converted'):(p.capped?"stake worth more than the owner's market value":'');
+      labels+=`<text class="lbl" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(N[o].company)}</text><text class="lbl pct" x="${lx}" y="${ly+1.3*fs}" text-anchor="${anchor}">${esc(pctTxt)}</text>${third?`<text class="lbl small" x="${lx}" y="${ly+2.4*fs}" text-anchor="${anchor}">${esc(third)}</text>`:''}`;
+    });
+    svg+=labels+`<text class="lbl" x="${cx}" y="${cy+4}" text-anchor="middle">${esc(H.company)}</text>`;
+    const card=document.createElement('div'); card.className='card'+(S>520?' wide':'');
+    card.innerHTML=`<h2>${esc(H.company)}</h2><p class="v">${fmtV(H.valuation_usd_m)} · ${esc(basisLabel(H))}</p><svg viewBox="0 0 ${S} ${S}" role="img" aria-label="Ownership of ${esc(H.company)}" style="font-size:${Math.min(Math.max(S/34,12),20).toFixed(1)}px">${svg}</svg>`;
+    grid.appendChild(card);
+  });
+  // table, including nulls
+  const tb=document.querySelector('#tbl tbody');
+  rows.sort((a,b)=>((b.e.stake_pct??-1)-(a.e.stake_pct??-1))).forEach(r=>{
+    const e=r.e; const tr=document.createElement('tr');
+    tr.innerHTML=`<td><b>${esc(N[r.owner]?.company||r.owner)}</b> → ${esc(N[r.owned]?.company||r.owned)}</td><td class="n">${e.stake_pct==null?'<span class="basis">not stated</span>':e.stake_pct+'%'}</td><td><span class="basis">${esc((e.stake_basis||'—').replace(/_/g,' '))}</span></td><td class="n">${esc(e.stake_as_of||'—')}</td><td class="q">${esc(e.stake_quote||'')}${e.source_url?` <a href="${esc(e.source_url)}" target="_blank" rel="noopener" style="color:var(--cyan)">source</a>`:''}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('foot').innerHTML='Stakes are the filing\'s own percentage where one is stated; "≈" marks a stake computed as shares held (per a 13F, proxy or prospectus) ÷ shares outstanding (per the issuer\'s cover page), with both figures in the row. No stake is ever derived from an investment amount divided by a valuation, which is why Nvidia\'s and Amazon\'s shares of OpenAI are shown as not stated. Valuations size the circles only: market capitalizations are from a market-data source after the close on the date in the header and are secondary; OpenAI is at the post-money valuation the company stated for its March 2026 round. Drawn from <a href="../data/edges.json">edges.json</a> and <a href="../data/nodes.json">nodes.json</a>; data CC BY 4.0 — <a href="../">The Complex Rebel AI Economy Ledger</a>.';
+  // tooltips
+  document.querySelectorAll('.own').forEach(el=>{ el.addEventListener('mousemove',ev=>tip(ev, JSON.parse(el.dataset.ids), edges)); el.addEventListener('mouseleave',()=>{document.getElementById('tip').style.display='none';}); });
+}
+function basisLabel(n){ return ({market_close:'market cap at the close on '+n.valuation_as_of+' (secondary)', ipo_price:'IPO price × shares', reported_round:'post-money of the round the company announced on '+n.valuation_as_of, tender_offer:'tender-offer valuation'})[n.valuation_basis] || 'valuation not stated'; }
+function tip(ev, ids, edges){
+  const t=document.getElementById('tip'); const es=ids.map(id=>edges.find(e=>e.id===id)).filter(Boolean);
+  t.innerHTML=es.map(e=>{ const w=e.type==='warrant'; const o=w?e.to:e.from, d=w?e.from:e.to;
+    return `<b>${esc(N[o]?.company)} → ${esc(N[d]?.company)}</b>: ${e.stake_pct==null?'not stated':e.stake_pct+'%'} <span class="m">· ${esc((e.stake_basis||'').replace(/_/g,' '))} · as of ${esc(e.stake_as_of||'—')}</span><br>${esc(e.stake_quote||'')}${e.source_url?`<br><a href="${esc(e.source_url)}" target="_blank" rel="noopener">source</a>`:''}`; }).join('<hr style="border:0;border-top:1px solid var(--dim);margin:8px 0">');
+  t.style.display='block'; t.style.left=Math.min(ev.clientX+14, window.innerWidth-440)+'px'; t.style.top=Math.min(ev.clientY+14, window.innerHeight-220)+'px';
+}
+load().catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });
+</script>
+</body>
+</html>
