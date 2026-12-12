@@ -207,7 +207,6 @@ function drawPath(){
   const H=Math.max(...Object.values(pos).map(p=>p.y+p.h))+70, W=1240;
   const svg=document.getElementById('path'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
   let s=''; const heads=['Anchor buyer','Committed to pay','Their suppliers and lenders','One hop upstream'];
-  heads.forEach((h,i)=>{ s+=`<text class="zonehead" x="${colX[i]}" y="${top-28}">${h}</text>`; });
   links.sort((a,b)=>(b.e.a||0)-(a.e.a||0)).forEach(l=>{
     const from=l.rev?l.e.t:l.e.f, to=l.rev?l.e.f:l.e.t; const P=pos[from], Q=pos[to]; if(!P||!Q) return;
     const w=bw(l.e.a); const y0=P.outY+w/2, y1=Q.inY+w/2; P.outY+=w+2; Q.inY+=w+2;
@@ -216,8 +215,15 @@ function drawPath(){
     const color = l.k==='fin' ? (l.e.ty==='guarantee_backstop' ? 'var(--yellow)' : 'var(--fin)') : 'var(--flow)';
     s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}" fill="none" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-opacity="0.6" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`;
   });
-  ret.forEach((l,i)=>{ const P=pos[l.e.f], Q=pos[A]; const w=Math.max(2,bw(l.e.a)*0.6); const y0=P.y+P.h/2, y1=Q.y+Q.h/2+i*4; const x0=P.x, x1=Q.x+nodeW; const arc=top-130+i*16;
-    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-120} ${arc} ${x1+120} ${arc} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="0.85" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
+  // return legs: each drawn as two curves so both ends meet their bars horizontally (flush, like the cyan ribbons) — leave the supplier
+  // flat, rise to an apex above the chart, come down and enter the anchor's right edge flat. Nested so none crosses; stacked from the anchor's top.
+  const Q=pos[A]; const retSorted=[...ret].sort((a,b)=>(pos[a.e.f].x-pos[b.e.f].x)||(pos[a.e.f].y-pos[b.e.f].y));
+  let arcY=top-110, prevW=0, yStack=Q.y; const x1=Q.x+nodeW, k=70;
+  const xNear=Math.min(...retSorted.map(l=>pos[l.e.f].x)); const xa=x1+(xNear-x1)*0.5; // one apex x for every arc, so outer arcs stay above inner ones
+  retSorted.forEach((l,i)=>{ const P=pos[l.e.f]; const w=Math.max(2,bw(l.e.a)*0.6); const y0=P.y+P.h/2, x0=P.x;
+    arcY-= (i? (prevW+w)/2+1.5 : 0); prevW=w; const y1=yStack+w/2; yStack+=w+1.5; const k2=Math.max(60,(xa-x1)*0.6), k3=Math.max(80,(x0-xa)*0.45);
+    s+=`<path data-id="${l.e.id}" d="M${x0} ${y0} C${x0-k} ${y0} ${xa+k3} ${arcY} ${xa} ${arcY} C${xa-k2} ${arcY} ${x1+k} ${y1} ${x1} ${y1}" fill="none" stroke="var(--ret)" stroke-width="${w.toFixed(1)}" stroke-opacity="0.85" ${l.e.a==null?'stroke-dasharray="4 4"':''}/>`; });
+  heads.forEach((h,i)=>{ s+=`<text class="zonehead" x="${colX[i]}" y="${top-28}">${h}</text>`; });
   Object.entries(pos).forEach(([id,p])=>{ s+=`<rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${p.h}" fill="var(--ink)" rx="2"/><text class="axis row" x="${p.x+nodeW+6}" y="${p.y+Math.min(p.h/2+4,14)}">${esc(N[id].c)}</text>`; });
   svg.innerHTML=s;
   svg.querySelectorAll('path[data-id]').forEach(r=>{ const e=D.edges.find(x=>x.id===r.dataset.id);
