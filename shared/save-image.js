@@ -53,6 +53,7 @@
       if(!blob) throw new Error('empty image');
       var a=document.createElement('a');
       a.href=URL.createObjectURL(blob); a.download='ai-economy-ledger-'+page+'-'+stamp()+'.png';
+      a.addEventListener('click', function(ev){ ev.stopPropagation(); });
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
     }catch(e){
@@ -65,5 +66,6 @@
       btn.disabled=false; btn.textContent=label;
     }
   }
-  btn.addEventListener('click', save);
+  // Pages clear a selection when the background is clicked; a click on this button is not one of those.
+  btn.addEventListener('click', function(ev){ ev.stopPropagation(); save(); });
 })();
