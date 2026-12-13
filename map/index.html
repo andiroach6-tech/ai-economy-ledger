@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Who pays whom — AI Economy Ledger</title>
 <meta name="description" content="The AI Economy Ledger's money-flow map, drawn live from the ledger's data files: every disclosed dollar relationship between the money layer, the core loop and the physical layer, one line per flow, colored by what the money is for, sized by amount, dashed where unverified. Hover a line for the filing; click a company to isolate its flows.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800&display=swap">
 </head>
 <body>
 <style>
@@ -193,5 +193,7 @@ document.querySelectorAll('#legend button').forEach(b=>b.addEventListener('click
 
 load().then(draw).catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });
 </script>
+<script src="../shared/html-to-image.js" defer></script>
+<script src="../shared/save-image.js" defer></script>
 </body>
 </html>

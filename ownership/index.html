@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Who owns whom — AI Economy Ledger</title>
 <meta name="description" content="Ownership stakes among the companies in the AI Economy Ledger, drawn live from the ledger's data: circles sized by valuation, overlaps sized to the stake stated in a filing, hatched where the stake is conditional. Stakes come from filings; valuations are market figures and are labeled as such.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
 </head>
 <body>
 <style>
@@ -164,5 +164,7 @@ function tip(ev, ids, edges){
 }
 load().catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });
 </script>
+<script src="../shared/html-to-image.js" defer></script>
+<script src="../shared/save-image.js" defer></script>
 </body>
 </html>

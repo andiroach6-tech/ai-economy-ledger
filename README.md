@@ -49,6 +49,8 @@ These are the maintainer's terms of art and are used precisely:
 
 `exposure/index.html` reads the same files and shows **exposure cards**: one row per company with six figures computed from official filings only, and no score — years of operating cash flow already committed (debt + leases not yet commenced + non-cancelable purchase commitments, over annualized operating cash flow), committed ÷ cash on hand, share of obligations off the balance sheet, guarantees at their contractual maximum, largest single counterparty, debt due within two years ÷ cash, and backlog in quarters of revenue. Columns sort; a row opens into its card with the filing sentence and link behind each number. A blank cell is a finding (the company files nothing, or the ledger has not yet read that note), and companies with no filings show what their counterparties have filed against them, within the largest single claim layer only. Served at `https://andiroach6-tech.github.io/ai-economy-ledger/exposure/`. The page's own notes list the method's weak steps: operating cash flow is annualized from the latest reported period, customer prepayments are not stripped out of it, and the near-term debt column fills only where a maturity schedule has been read (Nvidia, as of this writing).
 
+Every live view has a **Download image** button (bottom right). It saves the page as it is drawn at that moment, with whatever filters, selections and open rows are set, as a PNG at the chart's full width. The button is `shared/save-image.js`, which uses a bundled copy of html-to-image (MIT, `shared/html-to-image.js`).
+
 ## Using the data
 
 ```python

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Exposure Cards — AI Economy Ledger</title>
 <meta name="description" content="One row per company with six filed figures from the AI Economy Ledger: years of operating cash flow already committed, share of obligations off the balance sheet, guarantees at maximum, largest single counterparty, debt due within two years, backlog in quarters of revenue. No score. Sort by any column; open a row for the filing sentence behind each number.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
 </head>
 <body>
 <style>
@@ -189,5 +189,7 @@ document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ c
 
 loadLedger().then(()=>{ ALL = D.nodes.map(build); render(); }).catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });
 </script>
+<script src="../shared/html-to-image.js" defer></script>
+<script src="../shared/save-image.js" defer></script>
 </body>
 </html>
