@@ -57,6 +57,7 @@ def get(url):
                 return json.loads(r.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
             if e.code == 404: return None
+            if e.code == 403: raise RuntimeError('refused by the SEC (403)')   # a refusal is about who is asking; retrying does not help
             if attempt == 2: raise
             time.sleep(2 + 3 * attempt)
         except Exception:
@@ -181,6 +182,11 @@ def main():
             print(f"{co['id']}: ok ({len(f)} figures)")
         except Exception as e:
             errors.append({'id': co['id'], 'error': str(e)[:200]}); print(f"{co['id']}: FAILED {e}", file=sys.stderr)
+            if len(errors) == 3 and not facts and all('403' in x['error'] for x in errors):
+                print('The SEC is refusing these requests. It asks every caller to name a contact: set the repository variable '
+                      'EDGAR_USER_AGENT to a name and an email address (Settings > Secrets and variables > Actions > Variables), '
+                      'for example "The Complex Rebel you@example.com", then run this again. Nothing was written.', file=sys.stderr)
+                sys.exit(1)
     if len(errors) == len(companies):
         print('EDGAR could not be reached for any company; nothing written.', file=sys.stderr); sys.exit(1)
     filings.sort(key=lambda r: (r['filed'], r['company']), reverse=True)
