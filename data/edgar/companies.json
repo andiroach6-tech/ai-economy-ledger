@@ -1,0 +1,284 @@
+[
+ {
+  "id": "amd",
+  "company": "AMD",
+  "ticker": "AMD",
+  "cik": 2488
+ },
+ {
+  "id": "avgo",
+  "company": "Broadcom",
+  "ticker": "AVGO",
+  "cik": 1730168
+ },
+ {
+  "id": "nvda",
+  "company": "Nvidia",
+  "ticker": "NVDA",
+  "cik": 1045810
+ },
+ {
+  "id": "tsm",
+  "company": "TSMC",
+  "ticker": "TSM",
+  "cik": 1046179
+ },
+ {
+  "id": "googl",
+  "company": "Alphabet",
+  "ticker": "GOOGL",
+  "cik": 1652044
+ },
+ {
+  "id": "amzn",
+  "company": "Amazon",
+  "ticker": "AMZN",
+  "cik": 1018724
+ },
+ {
+  "id": "meta",
+  "company": "Meta",
+  "ticker": "META",
+  "cik": 1326801
+ },
+ {
+  "id": "msft",
+  "company": "Microsoft",
+  "ticker": "MSFT",
+  "cik": 789019
+ },
+ {
+  "id": "orcl",
+  "company": "Oracle",
+  "ticker": "ORCL",
+  "cik": 1341439
+ },
+ {
+  "id": "anthropic",
+  "company": "Anthropic",
+  "ticker": "ANT",
+  "cik": 2130357
+ },
+ {
+  "id": "xai",
+  "company": "SpaceX (xAI)",
+  "ticker": "SPCX",
+  "cik": 1181412
+ },
+ {
+  "id": "crwv",
+  "company": "CoreWeave",
+  "ticker": "CRWV",
+  "cik": 1769628
+ },
+ {
+  "id": "nbis",
+  "company": "Nebius",
+  "ticker": "NBIS",
+  "cik": 1513845
+ },
+ {
+  "id": "nscale",
+  "company": "Nscale",
+  "ticker": null,
+  "cik": 2110365
+ },
+ {
+  "id": "jpm",
+  "company": "JPMorgan",
+  "ticker": "JPM",
+  "cik": 19617
+ },
+ {
+  "id": "ms",
+  "company": "Morgan Stanley",
+  "ticker": "MS",
+  "cik": 895421
+ },
+ {
+  "id": "apollo",
+  "company": "Apollo",
+  "ticker": "APO",
+  "cik": 1858681
+ },
+ {
+  "id": "blackrock",
+  "company": "BlackRock / GIP",
+  "ticker": "BLK",
+  "cik": 2012383
+ },
+ {
+  "id": "blackstone",
+  "company": "Blackstone",
+  "ticker": "BX",
+  "cik": 1393818
+ },
+ {
+  "id": "blueowl",
+  "company": "Blue Owl",
+  "ticker": "OWL",
+  "cik": 1823945
+ },
+ {
+  "id": "brookfield",
+  "company": "Brookfield",
+  "ticker": "BAM",
+  "cik": 1937926
+ },
+ {
+  "id": "kkr",
+  "company": "KKR",
+  "ticker": "KKR",
+  "cik": 1404912
+ },
+ {
+  "id": "tsla",
+  "company": "Tesla",
+  "ticker": "TSLA",
+  "cik": 1318605
+ },
+ {
+  "id": "etn",
+  "company": "Eaton",
+  "ticker": "ETN",
+  "cik": 1551182
+ },
+ {
+  "id": "pwr",
+  "company": "Quanta",
+  "ticker": "PWR",
+  "cik": 1050915
+ },
+ {
+  "id": "vrt",
+  "company": "Vertiv",
+  "ticker": "VRT",
+  "cik": 1674101
+ },
+ {
+  "id": "apld",
+  "company": "Applied Digital",
+  "ticker": "APLD",
+  "cik": 1144879
+ },
+ {
+  "id": "cifr",
+  "company": "Cipher Mining",
+  "ticker": "CIFR",
+  "cik": 1819989
+ },
+ {
+  "id": "corz",
+  "company": "Core Scientific",
+  "ticker": "CORZ",
+  "cik": 1839341
+ },
+ {
+  "id": "dlr",
+  "company": "Digital Realty",
+  "ticker": "DLR",
+  "cik": 1297996
+ },
+ {
+  "id": "eqix",
+  "company": "Equinix",
+  "ticker": "EQIX",
+  "cik": 1101239
+ },
+ {
+  "id": "iren",
+  "company": "IREN",
+  "ticker": "IREN",
+  "cik": 1878848
+ },
+ {
+  "id": "wulf",
+  "company": "TeraWulf",
+  "ticker": "WULF",
+  "cik": 1083301
+ },
+ {
+  "id": "be",
+  "company": "Bloom Energy",
+  "ticker": "BE",
+  "cik": 1664703
+ },
+ {
+  "id": "ceg",
+  "company": "Constellation",
+  "ticker": "CEG",
+  "cik": 1868275
+ },
+ {
+  "id": "exc",
+  "company": "Exelon / ComEd",
+  "ticker": "EXC",
+  "cik": 1109357
+ },
+ {
+  "id": "gev",
+  "company": "GE Vernova",
+  "ticker": "GEV",
+  "cik": 1996810
+ },
+ {
+  "id": "nrg",
+  "company": "NRG",
+  "ticker": "NRG",
+  "cik": 1013871
+ },
+ {
+  "id": "nee",
+  "company": "NextEra",
+  "ticker": "NEE",
+  "cik": 753308
+ },
+ {
+  "id": "tln",
+  "company": "Talen",
+  "ticker": "TLN",
+  "cik": 1622536
+ },
+ {
+  "id": "vst",
+  "company": "Vistra",
+  "ticker": "VST",
+  "cik": 1692819
+ },
+ {
+  "id": "anet",
+  "company": "Arista",
+  "ticker": "ANET",
+  "cik": 1596532
+ },
+ {
+  "id": "dell",
+  "company": "Dell",
+  "ticker": "DELL",
+  "cik": 1571996
+ },
+ {
+  "id": "intc",
+  "company": "Intel",
+  "ticker": "INTC",
+  "cik": 50863
+ },
+ {
+  "id": "mu",
+  "company": "Micron",
+  "ticker": "MU",
+  "cik": 723125
+ },
+ {
+  "id": "smci",
+  "company": "Super Micro",
+  "ticker": "SMCI",
+  "cik": 1375365
+ },
+ {
+  "id": "cbrs",
+  "company": "Cerebras",
+  "ticker": "CBRS",
+  "cik": 2021728
+ }
+]

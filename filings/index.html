@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filings — AI Economy Ledger</title>
+<meta name="description" content="New SEC filings by the companies in the AI Economy Ledger, pulled daily from EDGAR, and a check of the ledger's figures against the figures each company tagged in its filings.">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+</head>
+<body>
+<style>
+/* Layout: two tabs over one table each. New filings is a dated list, newest first; Ledger vs EDGAR is one row per figure. Same palette as map/ and exposure/. */
+:root{
+  --bg:#000000; --panel:#111111; --fg:#ffffff; --muted:#8a8a8a; --rule:#2a2a2a; --tint:#161616;
+  --cyan:#00FFFF; --pink:#FF2E83; --purple:#CC00FF; --lilac:#E6A3FF; --yellow:#FFFF00; --grey:#555555;
+  --sans:'Montserrat',system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14.5px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:2px solid var(--fg);padding-bottom:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end}
+.kicker{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
+.lead{max-width:72ch;margin:0}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--rule)}
+.tab{background:none;border:none;border-bottom:3px solid transparent;padding:8px 12px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.controls label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.controls .gap{width:12px}
+.chip{border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+select{background:var(--panel);color:var(--fg);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stat{background:var(--panel);border:1px solid var(--rule);padding:10px 14px;min-width:150px;flex:1 1 150px;font-size:12.5px;color:var(--muted)}
+.stat b{display:block;font-size:22px;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:10px 8px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:13.5px}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.d{white-space:nowrap;color:var(--muted)}
+td.c{font-weight:600}
+td small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+td a{color:var(--fg);white-space:nowrap}
+.form{display:inline-block;border:1px solid var(--grey);border-radius:3px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.form.res{border-color:var(--cyan);color:var(--cyan)}
+.form.per{border-color:var(--yellow);color:var(--yellow)}
+.form.reg{border-color:var(--lilac);color:var(--lilac)}
+tr.new td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
+.st{font-weight:600;white-space:nowrap}
+.st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c)}
+.st.match{--c:var(--cyan)} .st.differs{--c:var(--pink);color:var(--pink)} .st.other{--c:var(--grey);color:var(--muted);font-weight:400}
+.empty{color:var(--muted);padding:18px 8px}
+.notes{color:var(--muted);font-size:12.5px;max-width:86ch;margin-top:18px}
+.notes p{margin:0 0 8px} .notes a{color:inherit}
+.err{color:var(--pink);display:none}
+@media (max-width:640px){ h1{font-size:22px} }
+</style>
+<div class="wrap">
+<header>
+  <div><p class="kicker"><span id="asof">AI Economy Ledger · loading…</span></p><h1>Filings</h1></div>
+  <p class="lead">What the ledger's companies have filed with the SEC, pulled from EDGAR once a day, and how the ledger's figures compare with the figures each company tagged in its own filings.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-tab="filings">New filings</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="check">Ledger vs EDGAR</button>
+</div>
+<p class="err" id="err"></p>
+
+<section id="tab-filings">
+  <div class="controls">
+    <label>Show</label>
+    <button class="chip" data-f="kind" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="kind" data-v="res" aria-pressed="false">Results</button>
+    <button class="chip" data-f="kind" data-v="per" aria-pressed="false">Quarterly and annual reports</button>
+    <button class="chip" data-f="kind" data-v="deal" aria-pressed="false">Agreements and new debt</button>
+    <button class="chip" data-f="kind" data-v="reg" aria-pressed="false">Offerings</button>
+    <span class="gap"></span>
+    <button class="chip" data-f="since" aria-pressed="false">Since the last ledger update</button>
+    <span class="gap"></span>
+    <select id="co" aria-label="Company"><option value="">All companies</option></select>
+  </div>
+  <div class="summary" id="fstats"></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Filed</th><th>Company</th><th>Form</th><th>What it is</th><th>Period</th><th>Document</th></tr></thead>
+    <tbody id="frows"></tbody>
+  </table></div>
+</section>
+
+<section id="tab-check" hidden>
+  <div class="controls">
+    <label>Show</label>
+    <button class="chip" data-f="st" data-v="all" aria-pressed="false">All</button>
+    <button class="chip" data-f="st" data-v="differs" aria-pressed="true">Differs</button>
+    <button class="chip" data-f="st" data-v="match" aria-pressed="false">Matches</button>
+    <button class="chip" data-f="st" data-v="other" aria-pressed="false">Not comparable yet</button>
+    <span class="gap"></span>
+    <select id="co2" aria-label="Company"><option value="">All companies</option></select>
+  </div>
+  <div class="summary" id="cstats"></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Company</th><th>Figure</th><th>Quarter</th><th class="n">Ledger, $M</th><th class="n">EDGAR, $M</th><th>Result</th><th>Note</th></tr></thead>
+    <tbody id="crows"></tbody>
+  </table></div>
+</section>
+
+<div class="notes" id="notes">
+  <p>A cyan bar on the left marks a filing made after the ledger's last update. Results are 8-Ks that carry an earnings release (Item 2.02).</p>
+  <p>The comparison uses only figures that mean the same thing in both places and are tagged for the same three-month period. Cash-flow lines in a 10-Q are tagged year to date, so most quarters cannot be compared directly; they are listed as not comparable and nothing is subtracted to force a match. A difference is a prompt to read the filing, not proof of an error: a release and the tagged statement can define a line differently.</p>
+  <p>Source: <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR</a>, via <code>scripts/edgar.py</code>. Data files: <a href="../data/edgar/filings.json">filings.json</a>, <a href="../data/edgar/crosscheck.json">crosscheck.json</a>, <a href="../data/edgar/facts.json">facts.json</a>. <a href="../">AI Economy Ledger</a>, The Complex Rebel (Andi Roach), CC BY 4.0.</p>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={kind:'all', since:false, co:'', st:'differs', co2:''};
+let F=null, C=null;
+const PER=new Set(['10-Q','10-Q/A','10-K','10-K/A','20-F','40-F','NT 10-Q','NT 10-K']);
+const REG=new Set(['S-1','S-1/A','S-3ASR','424B4','424B5','10-12B']);
+const FIELD={revenue:'Revenue',operating_income:'Operating income',net_income:'Net income',cash_from_operations:'Cash from operations',capex:'Capex',cash_from_investing_total:'Cash from investing',cash_from_financing_total:'Cash from financing',dividends:'Dividends paid'};
+const STLABEL={match:'Matches',differs:'Differs',no_single_quarter:'Quarter not tagged alone',not_filed_yet:'Not filed yet',no_tag:'No standard tag',not_comparable:'Other currency'};
+function kind(r){ if(r.results) return 'res'; if(PER.has(r.form)) return 'per'; if(REG.has(r.form)) return 'reg'; if(r.items.some(i=>i==='1.01'||i==='2.03'||i==='1.02')) return 'deal'; return 'other'; }
+function num(v){ return v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:1}); }
+function safeUrl(u){ return /^https:\/\/www\.sec\.gov\//.test(u||'')?u:'#'; }
+
+function renderFilings(){
+  const rows=F.filings.filter(r=>(state.kind==='all'||kind(r)===state.kind)&&(!state.since||r.since_ledger_update)&&(!state.co||r.id===state.co));
+  const all=F.filings, since=all.filter(r=>r.since_ledger_update);
+  $('fstats').innerHTML=[[since.length,'filings since the ledger was last updated ('+esc(F.ledger_last_update||'—')+')'],[since.filter(r=>r.results).length,'of those carry results'],[since.filter(r=>PER.has(r.form)).length,'of those are quarterly or annual reports'],[all.length,'filings in the last '+F.window_days+' days']].map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
+  $('frows').innerHTML=rows.length?rows.map(r=>{ const k=kind(r); return `<tr class="${r.since_ledger_update?'new':''}"><td class="d">${esc(r.filed)}</td><td class="c">${esc(r.company)}</td><td><span class="form ${k==='res'?'res':k==='per'?'per':k==='reg'?'reg':''}">${esc(r.form)}</span></td><td>${esc(r.what)}</td><td class="d">${esc(r.period||'')}</td><td><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Open filing</a></td></tr>`; }).join(''):'<tr><td colspan="6" class="empty">No filings match these filters.</td></tr>';
+}
+function stGroup(s){ return s==='match'||s==='differs'?s:'other'; }
+function renderCheck(){
+  const all=C.rows, rows=all.filter(r=>(state.st==='all'||stGroup(r.status)===state.st)&&(!state.co2||r.id===state.co2));
+  const n=s=>all.filter(r=>stGroup(r.status)===s).length;
+  $('cstats').innerHTML=[[n('match'),'figures match what the company tagged'],[n('differs'),'figures differ and are worth a look'],[n('other'),'cannot be compared yet']].map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
+  $('crows').innerHTML=rows.length?rows.map(r=>{ const g=stGroup(r.status); return `<tr><td class="c">${esc(r.company)}</td><td>${esc(FIELD[r.field]||r.field)}</td><td class="d">${esc(r.quarter||'')}<small>ends ${esc(r.period_end)}</small></td><td class="n">${num(r.ledger_usd_m)}</td><td class="n">${num(r.edgar_usd_m)}</td><td><span class="st ${g}">${esc(STLABEL[r.status]||r.status)}</span>${r.form?`<small>${esc(r.form)} filed ${esc(r.filed)}</small>`:''}</td><td><small>${esc(r.note||'')}</small></td></tr>`; }).join(''):'<tr><td colspan="7" class="empty">Nothing in this group.</td></tr>';
+}
+function fillSelect(el, rows){ const seen=new Map(); rows.forEach(r=>seen.set(r.id,r.company)); [...seen].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([id,name])=>{ const o=document.createElement('option'); o.value=id; o.textContent=name; el.appendChild(o); }); }
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false')); $('tab-filings').hidden=t.dataset.tab!=='filings'; $('tab-check').hidden=t.dataset.tab!=='check'; }));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ const f=b.dataset.f;
+  if(f==='since'){ state.since=!state.since; b.setAttribute('aria-pressed',state.since?'true':'false'); }
+  else { state[f]=b.dataset.v; document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); }
+  if(F) renderFilings(); if(C) renderCheck(); }));
+$('co').addEventListener('change',e=>{ state.co=e.target.value; renderFilings(); });
+$('co2').addEventListener('change',e=>{ state.co2=e.target.value; renderCheck(); });
+
+Promise.all(['filings.json','crosscheck.json'].map(f=>fetch('../data/edgar/'+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); }))).then(([f,c])=>{
+  F=f; C=c;
+  $('asof').textContent='AI Economy Ledger · EDGAR pulled '+String(f.generated_at||'').slice(0,10)+' · ledger last updated '+(f.ledger_last_update||'—');
+  fillSelect($('co'),f.filings); fillSelect($('co2'),c.rows);
+  if(f.errors&&f.errors.length){ const el=$('err'); el.style.display='block'; el.textContent='EDGAR could not be read for: '+f.errors.map(e=>e.id).join(', ')+'. Those companies may be missing below.'; }
+  renderFilings(); renderCheck();
+}).catch(e=>{ const el=$('err'); el.style.display='block'; el.textContent='Could not load the EDGAR data files ('+e.message+'). This page reads ../data/edgar/*.json, so it must be served from the repository (GitHub Pages or a local web server).'; });
+</script>
+<script src="../shared/html-to-image.js" defer></script>
+<script src="../shared/save-image.js" defer></script>
+</body>
+</html>
