@@ -280,5 +280,29 @@
   "company": "Cerebras",
   "ticker": "CBRS",
   "cik": 2021728
+ },
+ {
+  "id": "crwd",
+  "company": "CrowdStrike",
+  "ticker": "CRWD",
+  "cik": 1535527
+ },
+ {
+  "id": "panw",
+  "company": "Palo Alto Networks",
+  "ticker": "PANW",
+  "cik": 1327567
+ },
+ {
+  "id": "zs",
+  "company": "Zscaler",
+  "ticker": "ZS",
+  "cik": 1713683
+ },
+ {
+  "id": "s",
+  "company": "SentinelOne",
+  "ticker": "S",
+  "cik": 1583708
  }
 ]

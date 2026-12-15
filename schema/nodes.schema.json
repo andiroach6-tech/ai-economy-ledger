@@ -31,7 +31,8 @@
           "core",
           "money",
           "physical",
-          "supply"
+          "supply",
+          "security"
         ]
       },
       "zone_name": {
@@ -57,7 +58,8 @@
           "foundry",
           "memory",
           "equipment",
-          "packaging"
+          "packaging",
+          "security"
         ]
       },
       "role": {

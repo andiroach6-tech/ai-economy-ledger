@@ -126,8 +126,10 @@ async function loadLedger(){
   const buyerStatus = e => { const b=N0[e.from]; if(linked.has(e.id) || named.has(e.from+'|'+e.to)) return 'named'; if(oblByCo[e.from]) return 'totals'; return hasFilings(b)?'unread':'none'; };
   const sellerStatus = e => { const s=N0[e.to]; if(e.filed_by==='seller'||e.filed_by==='both') return 'filed'; if(e.filed_by==='buyer') return hasFilings(s)?'unread':'none'; if(e.disclosed_in_filing==='yes') return e.source_type==='primary'?'filed':'filed-sec'; return hasFilings(s)?'unread':'none'; };
   const cell = (bs,ss) => { const sf = ss==='filed'||ss==='filed-sec'; if(bs==='named'&&sf) return 'both'; if(bs==='named'||sf) return bs==='totals'?'totals':'one'; if(bs==='totals') return 'totals'; if(bs==='unread'||ss==='unread') return 'unread'; return 'none'; };
-  D.nodes = nodes.map(r=>({id:r.id,c:r.company,z:r.zone,l:r.lane,p:!!r.public,ob:!!oblByCo[r.id]}));
-  D.edges = edges.map(e=>{ const bs=buyerStatus(e), ss=sellerStatus(e); return {id:e.id,f:e.from,t:e.to,ty:e.type,a:e.amount_usd_m,st:cell(bs,ss),bs,ss,h:(e.headline||'').slice(0,160),cl:e.claim_layer,da:e.demand_anchor,fi:e.firmness,es:e.status}; });
+  // the security lens sits outside the loop: its companies and flows are left out of both lenses
+  const SEC = new Set(nodes.filter(r=>r.zone==='security').map(r=>r.id));
+  D.nodes = nodes.filter(r=>!SEC.has(r.id)).map(r=>({id:r.id,c:r.company,z:r.zone,l:r.lane,p:!!r.public,ob:!!oblByCo[r.id]}));
+  D.edges = edges.filter(e=>!SEC.has(e.from)&&!SEC.has(e.to)).map(e=>{ const bs=buyerStatus(e), ss=sellerStatus(e); return {id:e.id,f:e.from,t:e.to,ty:e.type,a:e.amount_usd_m,st:cell(bs,ss),bs,ss,h:(e.headline||'').slice(0,160),cl:e.claim_layer,da:e.demand_anchor,fi:e.firmness,es:e.status}; });
   const last = log.length ? log[log.length-1] : null; D.asof = last ? last.date : '';
   document.getElementById('asof').textContent = D.edges.length+' flows · ledger last updated '+D.asof;
 }

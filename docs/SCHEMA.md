@@ -10,6 +10,7 @@ The machine-readable schemas are in `schema/`. This page explains the parts a de
 | `money` | financier, bank | Capital that funds the loop without being in it |
 | `physical` | energy, datacenter, build, hardware | The build-out that the loop's commitments pay for |
 | `supply` (planned) | foundry, memory, equipment, packaging | The manufacturers the loop's commitments flow upstream to |
+| `security` | security | Listed security vendors, tracked to test whether AI-enabled intrusion makes defensive spending non-discretionary (macro track `security`). Outside the loop; never summed with it |
 
 `tier` is `full` for the tracked universe and any company with cash-flow figures; `context` for counterparties added only because a flow names them.
 

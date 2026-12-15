@@ -96,10 +96,12 @@ let D = {nodes:[], edges:[]}, POS = {}, PATHS = [];
 async function load(){
   const base='../data/';
   const [nodes, edges, log] = await Promise.all(['nodes.json','edges.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
-  D.nodes = nodes; D.edges = edges;
+  // the security lens sits outside the loop: its companies and flows are not drawn on this map
+  const OUT = new Set(nodes.filter(n=>n.zone==='security').map(n=>n.id));
+  D.nodes = nodes.filter(n=>!OUT.has(n.id)); D.edges = edges.filter(e=>!OUT.has(e.from)&&!OUT.has(e.to));
   const last = log.length ? log[log.length-1].date : '—';
-  const filed = edges.filter(e=>e.disclosed_in_filing==='yes').length;
-  document.getElementById('asof').textContent = nodes.length+' companies · '+edges.length+' flows ('+filed+' in a filing) · ledger last updated '+last;
+  const filed = D.edges.filter(e=>e.disclosed_in_filing==='yes').length;
+  document.getElementById('asof').textContent = D.nodes.length+' companies · '+D.edges.length+' flows ('+filed+' in a filing) · ledger last updated '+last;
   document.getElementById('foot').innerHTML = 'Drawn from the ledger\'s <a href="../data/edges.json">edges.json</a> and <a href="../data/nodes.json">nodes.json</a> at load; figures in US dollars as reported, never estimated or summed across companies. Companies in grey are context rows (tracked for one disclosed relationship, not for their own cash flows). Data CC BY 4.0 — <a href="../">The Complex Rebel AI Economy Ledger</a>.';
 }
 
