@@ -1,10 +1,24 @@
 {
- "generated_at": "2026-12-16T05:01:51Z",
+ "generated_at": "2026-12-16T20:16:22Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-14",
  "errors": [],
  "filings": [
+  {
+   "id": "tsm",
+   "company": "TSMC",
+   "form": "6-K",
+   "filed": "2026-12-16",
+   "period": "2026-12-16",
+   "items": [],
+   "what": "6-K",
+   "results": false,
+   "accession": "0001046179-26-000876",
+   "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/",
+   "since_ledger_update": true
+  },
   {
    "id": "orcl",
    "company": "Oracle",
