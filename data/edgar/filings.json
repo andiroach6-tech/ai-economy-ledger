@@ -1,10 +1,58 @@
 {
- "generated_at": "2026-12-14T19:08:35Z",
+ "generated_at": "2026-12-16T05:01:51Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
- "ledger_last_update": "2026-12-11",
+ "ledger_last_update": "2026-12-14",
  "errors": [],
  "filings": [
+  {
+   "id": "orcl",
+   "company": "Oracle",
+   "form": "10-Q",
+   "filed": "2026-12-15",
+   "period": "2026-11-30",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001193125-26-497485",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "jpm",
+   "company": "JPMorgan",
+   "form": "8-K",
+   "filed": "2026-12-15",
+   "period": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "what": "Other events",
+   "results": false,
+   "accession": "0001193125-26-497514",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "brookfield",
+   "company": "Brookfield",
+   "form": "8-K",
+   "filed": "2026-12-15",
+   "period": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "what": "Other events",
+   "results": false,
+   "accession": "0001171843-26-008049",
+   "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326008049/f8k_121526.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326008049/",
+   "since_ledger_update": true
+  },
   {
    "id": "wulf",
    "company": "TeraWulf",
@@ -21,7 +69,61 @@
    "accession": "0001628280-26-078720",
    "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/",
-   "since_ledger_update": true
+   "since_ledger_update": false
+  },
+  {
+   "id": "orcl",
+   "company": "Oracle",
+   "form": "8-K",
+   "filed": "2026-12-14",
+   "period": "2026-12-14",
+   "items": [
+    "2.02",
+    "8.01",
+    "9.01"
+   ],
+   "what": "Results, Other events",
+   "results": true,
+   "accession": "0001193125-26-495937",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "eqix",
+   "company": "Equinix",
+   "form": "8-K",
+   "filed": "2026-12-14",
+   "period": "2026-12-14",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "what": "Other events",
+   "results": false,
+   "accession": "0001104659-26-136948",
+   "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926136948/tm2631772d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926136948/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "crwv",
+   "company": "CoreWeave",
+   "form": "8-K",
+   "filed": "2026-12-14",
+   "period": "2026-12-11",
+   "items": [
+    "1.01",
+    "2.03",
+    "7.01",
+    "9.01"
+   ],
+   "what": "Material agreement, New debt or obligation, Regulation FD disclosure",
+   "results": false,
+   "accession": "0001769628-26-000496",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/",
+   "since_ledger_update": false
   },
   {
    "id": "apld",
@@ -39,7 +141,7 @@
    "accession": "0001493152-26-056589",
    "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "ceg",
@@ -70,6 +172,24 @@
    "accession": "0001046179-26-000870",
    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "8-K",
+   "filed": "2026-12-10",
+   "period": "2026-12-08",
+   "items": [
+    "5.02",
+    "5.07",
+    "9.01"
+   ],
+   "what": "Officers or directors, Shareholder vote",
+   "results": false,
+   "accession": "0001193125-26-492721",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/",
    "since_ledger_update": false
   },
   {
@@ -220,6 +340,22 @@
    "accession": "0001858681-26-000074",
    "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "8-K",
+   "filed": "2026-12-08",
+   "period": "2026-12-03",
+   "items": [
+    "5.02"
+   ],
+   "what": "Officers or directors",
+   "results": false,
+   "accession": "0001583708-26-000067",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000067/s-20261203.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000067/",
    "since_ledger_update": false
   },
   {
@@ -429,6 +565,20 @@
    "since_ledger_update": false
   },
   {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "10-Q",
+   "filed": "2026-12-04",
+   "period": "2026-10-31",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001583708-26-000064",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/s-20261031.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/",
+   "since_ledger_update": false
+  },
+  {
    "id": "nvda",
    "company": "Nvidia",
    "form": "NT 10-Q",
@@ -490,6 +640,38 @@
    "accession": "0001104659-26-134848",
    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "8-K",
+   "filed": "2026-12-03",
+   "period": "2026-12-03",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "what": "Results, Regulation FD disclosure",
+   "results": true,
+   "accession": "0001583708-26-000062",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/s-20261203.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "10-Q",
+   "filed": "2026-12-02",
+   "period": "2026-10-31",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001713683-26-000257",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/",
    "since_ledger_update": false
   },
   {
@@ -680,6 +862,55 @@
    "since_ledger_update": false
   },
   {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "DEF 14A",
+   "filed": "2026-11-23",
+   "period": "2026-07-31",
+   "items": [],
+   "what": "DEF 14A",
+   "results": false,
+   "accession": "0001713683-26-000223",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000223/zs-20261123.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000223/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "8-K",
+   "filed": "2026-11-23",
+   "period": "2026-11-22",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "what": "Material agreement, Regulation FD disclosure",
+   "results": false,
+   "accession": "0001193125-26-471211",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803d8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "8-K",
+   "filed": "2026-11-23",
+   "period": "2026-11-23",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "what": "Results",
+   "results": true,
+   "accession": "0001193125-26-470942",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526470942/d255961d8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526470942/",
+   "since_ledger_update": false
+  },
+  {
    "id": "nvda",
    "company": "Nvidia",
    "form": "8-K",
@@ -710,6 +941,55 @@
    "accession": "0001628280-26-075541",
    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "10-Q",
+   "filed": "2026-11-23",
+   "period": "2026-10-31",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001535527-26-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "8-K",
+   "filed": "2026-11-23",
+   "period": "2026-11-22",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "what": "Material agreement, Regulation FD disclosure",
+   "results": false,
+   "accession": "0001104659-26-130785",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "8-K",
+   "filed": "2026-11-23",
+   "period": "2026-11-23",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "what": "Results",
+   "results": true,
+   "accession": "0001535527-26-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/",
    "since_ledger_update": false
   },
   {
@@ -794,6 +1074,20 @@
    "since_ledger_update": false
   },
   {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "10-Q",
+   "filed": "2026-11-19",
+   "period": "2026-10-31",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001327567-26-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/",
+   "since_ledger_update": false
+  },
+  {
    "id": "anthropic",
    "company": "Anthropic",
    "form": "424B4",
@@ -819,6 +1113,26 @@
    "accession": "0001193125-26-467927",
    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526467927/d115240d424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526467927/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "8-K",
+   "filed": "2026-11-18",
+   "period": "2026-11-17",
+   "items": [
+    "2.02",
+    "3.02",
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "what": "Results, Unregistered equity sale, Regulation FD disclosure, Other events",
+   "results": true,
+   "accession": "0001327567-26-000030",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/panw-20261117.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/",
    "since_ledger_update": false
   },
   {
@@ -978,6 +1292,24 @@
    "accession": "0001046179-26-000800",
    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/a20261112statementregardin.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "8-K",
+   "filed": "2026-11-12",
+   "period": "2026-11-12",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "what": "Material agreement, New debt or obligation",
+   "results": false,
+   "accession": "0001104659-26-126231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926126231/tm2629627d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926126231/",
    "since_ledger_update": false
   },
   {
@@ -2683,6 +3015,20 @@
    "since_ledger_update": false
   },
   {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "DEF 14A",
+   "filed": "2026-10-27",
+   "period": "2026-12-08",
+   "items": [],
+   "what": "DEFINITIVE PROXY STATEMENT",
+   "results": false,
+   "accession": "0001308179-26-000432",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000130817926000432/panw-20261027.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000130817926000432/",
+   "since_ledger_update": false
+  },
+  {
    "id": "avgo",
    "company": "Broadcom",
    "form": "8-K",
@@ -3171,6 +3517,26 @@
    "since_ledger_update": false
   },
   {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "8-K",
+   "filed": "2026-10-16",
+   "period": "2026-10-13",
+   "items": [
+    "1.01",
+    "2.03",
+    "3.02",
+    "8.01",
+    "9.01"
+   ],
+   "what": "Material agreement, New debt or obligation, Unregistered equity sale, Other events",
+   "results": false,
+   "accession": "0001104659-26-116654",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926116654/tm2627397d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926116654/",
+   "since_ledger_update": false
+  },
+  {
    "id": "etn",
    "company": "Eaton",
    "form": "8-K",
@@ -3499,6 +3865,23 @@
    "accession": "0001144879-26-000057",
    "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apld-20261007.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "8-K",
+   "filed": "2026-10-06",
+   "period": "2026-10-06",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "what": "Regulation FD disclosure",
+   "results": false,
+   "accession": "0001713683-26-000200",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000200/zs-20261006.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000200/",
    "since_ledger_update": false
   },
   {
@@ -3839,6 +4222,22 @@
    "since_ledger_update": false
   },
   {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "8-K",
+   "filed": "2026-09-24",
+   "period": "2026-09-24",
+   "items": [
+    "5.02"
+   ],
+   "what": "Officers or directors",
+   "results": false,
+   "accession": "0001713683-26-000193",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000193/zs-20260924.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000193/",
+   "since_ledger_update": false
+  },
+  {
    "id": "vst",
    "company": "Vistra",
    "form": "8-K",
@@ -4121,6 +4520,20 @@
    "since_ledger_update": false
   },
   {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "S-3ASR",
+   "filed": "2026-09-11",
+   "period": null,
+   "items": [],
+   "what": "EX-FILING FEES",
+   "results": false,
+   "accession": "0001104659-26-107123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926107123/tm2625079d1_ex-fillingfees.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926107123/",
+   "since_ledger_update": false
+  },
+  {
    "id": "amzn",
    "company": "Amazon",
    "form": "424B5",
@@ -4160,6 +4573,20 @@
    "accession": "0001046179-26-000658",
    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000658/tsm-revenue20260910.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000658/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "10-K",
+   "filed": "2026-09-10",
+   "period": "2026-07-31",
+   "items": [],
+   "what": "10-K",
+   "results": false,
+   "accession": "0001327567-26-000023",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/",
    "since_ledger_update": false
   },
   {
@@ -4317,6 +4744,38 @@
    "since_ledger_update": false
   },
   {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "10-K",
+   "filed": "2026-09-03",
+   "period": "2026-07-31",
+   "items": [],
+   "what": "10-K",
+   "results": false,
+   "accession": "0001713683-26-000157",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "zs",
+   "company": "Zscaler",
+   "form": "8-K",
+   "filed": "2026-09-03",
+   "period": "2026-09-01",
+   "items": [
+    "2.02",
+    "2.05",
+    "9.01"
+   ],
+   "what": "Results, Exit or restructuring costs",
+   "results": true,
+   "accession": "0001713683-26-000156",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000156/zs-20260901.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000156/",
+   "since_ledger_update": false
+  },
+  {
    "id": "nvda",
    "company": "Nvidia",
    "form": "8-K",
@@ -4433,6 +4892,23 @@
    "since_ledger_update": false
   },
   {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "8-K",
+   "filed": "2026-09-01",
+   "period": "2026-09-01",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "what": "Results",
+   "results": true,
+   "accession": "0001327567-26-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/panw-20260901.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/",
+   "since_ledger_update": false
+  },
+  {
    "id": "dell",
    "company": "Dell",
    "form": "8-K",
@@ -4477,6 +4953,38 @@
    "accession": "0001140361-26-034930",
    "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034930/ef20081331_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034930/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "10-Q",
+   "filed": "2026-08-28",
+   "period": "2026-07-31",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001583708-26-000055",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/s-20260731.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "8-K",
+   "filed": "2026-08-27",
+   "period": "2026-08-27",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "what": "Results, Regulation FD disclosure",
+   "results": true,
+   "accession": "0001583708-26-000052",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000052/s-20260827.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000052/",
    "since_ledger_update": false
   },
   {
@@ -4541,6 +5049,20 @@
    "accession": "0001996810-26-000153",
    "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000153/gev-20260825.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000153/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "10-Q",
+   "filed": "2026-08-27",
+   "period": "2026-07-31",
+   "items": [],
+   "what": "10-Q",
+   "results": false,
+   "accession": "0001535527-26-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/",
    "since_ledger_update": false
   },
   {
@@ -4625,6 +5147,23 @@
    "since_ledger_update": false
   },
   {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "8-K",
+   "filed": "2026-08-26",
+   "period": "2026-08-26",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "what": "Results",
+   "results": true,
+   "accession": "0001535527-26-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/crwd-20260826.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/",
+   "since_ledger_update": false
+  },
+  {
    "id": "tsm",
    "company": "TSMC",
    "form": "6-K",
@@ -4700,6 +5239,24 @@
    "accession": "0001858681-26-000048",
    "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000048/apo-20260824.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000048/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "panw",
+   "company": "Palo Alto Networks",
+   "form": "8-K",
+   "filed": "2026-08-21",
+   "period": "2026-08-20",
+   "items": [
+    "5.02",
+    "5.03",
+    "9.01"
+   ],
+   "what": "Officers or directors, Item 5.03",
+   "results": false,
+   "accession": "0001193125-26-361122",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/d180372d8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/",
    "since_ledger_update": false
   },
   {
@@ -4781,42 +5338,6 @@
    "accession": "0001193125-26-355671",
    "url": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526355671/d166284d8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526355671/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "nvda",
-   "company": "Nvidia",
-   "form": "8-K",
-   "filed": "2026-08-17",
-   "period": "2026-08-17",
-   "items": [
-    "1.01",
-    "2.03",
-    "7.01"
-   ],
-   "what": "Material agreement, New debt or obligation, Regulation FD disclosure",
-   "results": false,
-   "accession": "0001045810-26-000069",
-   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "amd",
-   "company": "AMD",
-   "form": "8-K",
-   "filed": "2026-08-17",
-   "period": "2026-08-13",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "what": "Material agreement, New debt or obligation",
-   "results": false,
-   "accession": "0001193125-26-354029",
-   "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526354029/d142696d8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/2488/000119312526354029/",
    "since_ledger_update": false
   }
  ]
