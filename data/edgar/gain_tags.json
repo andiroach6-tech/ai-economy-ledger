@@ -1,0 +1,8 @@
+{
+ "_about": "Which tagged figure scripts/edgar.py uses as a company's investment gains when the default order (EquitySecuritiesFvNiGainLoss, then GainLossOnInvestments, then EquitySecuritiesFvNiUnrealizedGainLoss) would pick the wrong one. Add a company only with a reason a reader can check.",
+ "amzn": {
+  "use": "EquitySecuritiesWithoutReadilyDeterminableFairValueUpwardPriceAdjustmentAnnualAmount",
+  "basis": "mark-ups on private stakes",
+  "why": "Amazon's tagged gain on equity securities tracks its marketable holdings only (a loss of $194M for the nine months to Sept 30 2026 while its private stakes were marked up $62.9B), so the mark-ups on private stakes are used instead. Inferred from the tagged values; the investments note itself has not been read."
+ }
+}

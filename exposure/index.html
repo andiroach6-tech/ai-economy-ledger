@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Exposure Cards — AI Economy Ledger</title>
-<meta name="description" content="One row per company with six filed figures from the AI Economy Ledger: years of operating cash flow already committed, share of obligations off the balance sheet, guarantees at maximum, largest single counterparty, debt due within two years, backlog in quarters of revenue. No score. Sort by any column; open a row for the filing sentence behind each number.">
+<meta name="description" content="One row per company with seven filed figures from the AI Economy Ledger: years of operating cash flow already committed, share of obligations off the balance sheet, guarantees at maximum, largest single counterparty, debt due within two years, backlog in quarters of revenue. No score. Sort by any column; open a row for the filing sentence behind each number.">
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
 </head>
 <body>
@@ -31,12 +31,13 @@ h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:0 0 12px}
 .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .tablewrap{overflow-x:auto;border-top:1px solid var(--rule)}
-table{border-collapse:collapse;width:100%;min-width:1100px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;min-width:1160px;font-variant-numeric:tabular-nums}
 th{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;padding:10px 8px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom;cursor:pointer;user-select:none;white-space:normal;max-width:130px}
 th:first-child,th.l{text-align:left}
 th[aria-sort="descending"]::after{content:" ▾";color:var(--fg)} th[aria-sort="ascending"]::after{content:" ▴";color:var(--fg)}
 td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px}
 td.l{text-align:left;font-family:var(--sans);font-weight:600}
+td small{display:block;font-weight:400;color:var(--muted);font-size:11px}
 td.l small{display:block;font-weight:400;color:var(--muted);font-size:12px;font-family:var(--mono);font-variant-numeric:tabular-nums}
 tr.row{cursor:pointer} tr.row:hover td{background:var(--tint)}
 tr.unfiled td{color:var(--muted)}
@@ -59,7 +60,7 @@ tr.card td{text-align:left;font-family:var(--sans);font-size:13.5px;background:v
 <div class="wrap">
 <header>
   <div><p class="kicker"><span id="asof">AI Economy Ledger · loading…</span></p><h1>Exposure Cards</h1></div>
-  <p class="lead">Six figures per company, from official filings only, no score. Sort by any column. Open a row for the filing sentence behind each number. A blank is a finding: either the company files nothing, or the ledger has not yet read that note.</p>
+  <p class="lead">Seven figures per company, from official filings only, no score. Sort by any column. Open a row for the filing sentence behind each number. A blank is a finding: either the company files nothing, or the ledger has not yet read that note.</p>
 </header>
 <div class="controls">
   <label>Show</label>
@@ -87,6 +88,7 @@ tr.card td{text-align:left;font-family:var(--sans);font-size:13.5px;background:v
   <th data-k="dep">Largest single counterparty</th>
   <th data-k="near">Debt due within 2 years ÷ cash</th>
   <th data-k="backlog">Backlog in quarters of revenue</th>
+  <th data-k="paper">Paper gains ÷ pre-tax income</th>
   <th data-k="complete">Figures filled</th>
 </tr></thead>
 <tbody id="rows"></tbody>
@@ -96,7 +98,8 @@ tr.card td{text-align:left;font-family:var(--sans);font-size:13.5px;background:v
   <h2>How the figures are built</h2>
   <p><b>Years of cash flow already committed</b> = (debt + leases not yet commenced + non-cancelable purchase commitments) ÷ operating cash flow annualized from the latest reported period (a quarter × 4, nine months × 4/3, a fiscal year × 1). The annualization is the weakest step on this page; customer prepayments inside operating cash flow (Oracle, Nebius, IREN, CoreWeave) are not stripped out here because the ledger does not yet carry them as a field. Where a company's latest figure is a contractual maximum rather than a minimum (Alphabet's $802.1B), it is drawn in the lighter color and included — the row's card says so. Where the filing gives one all-in total that already contains debt and leases (Amazon's $883.6B, Meta's $454.5B), that total is used alone and nothing is added to it; the off-balance-sheet share is then left blank rather than guessed.</p>
   <p><b>Share off balance sheet</b> = (leases not yet commenced + purchase commitments) ÷ (debt + commenced leases + leases not yet commenced + purchase commitments). Guarantees are excluded from both sides and shown on their own. <b>Largest single counterparty</b> is the largest percentage in the company's filed concentration disclosure (revenue or receivables, as the filing states it); the card shows the sentence, and where the disclosure is geographic rather than by customer (TSMC's 79% North America) the number should be read with it. <b>Debt due within 2 years</b> uses the filing's own maturity buckets where the ledger has them (Nvidia; Super Micro's 2031 bucket counts as zero; Core Scientific's bridge). <b>Backlog in quarters of revenue</b> = reported backlog or RPO ÷ latest quarterly revenue, for companies that report a backlog.</p>
-  <p><b>Prior quarter and direction</b> are not shown yet: the ledger holds one as-of date per figure. They appear once the backfill reads the prior quarter's filing for each company. <b>Paper gains on investees</b> and <b>prepayment-funded share of cash flow</b> are agreed figures the ledger does not carry as fields yet; both are on the schema list.</p>
+  <p><b>Prior quarter and direction</b> are not shown yet: the ledger holds one as-of date per figure. They appear once the backfill reads the prior quarter's filing for each company. <b>Prepayment-funded share of cash flow</b> is an agreed figure the ledger does not carry as a field yet; it is on the schema list.</p>
+  <p><b>Paper gains ÷ pre-tax income</b> = the gains on equity investments a company booked in income in its latest separately tagged quarter, divided by its pre-tax income for the same quarter. Both figures are read from the company's own filing through SEC EDGAR, as tagged, and refreshed daily; the row's card names the tag, lists earlier periods and links the filing. A gain here is mostly a change in the value of a stake the company still holds: a private stake marked up because a funding round priced it higher, or a listed stake marked to the closing price. It is income that no customer paid. The line "high" under a figure is the largest share in the periods listed on the card. The cell is blank where the company tags no such gain or where pre-tax income was not positive, and a fourth quarter is never shown alone because companies tag it only inside the fiscal year. Companies tag this line differently (some include realized gains, some tag only unrealized ones), so compare a company with its own earlier quarters before comparing it with another; for asset managers and banks, investment gains are the business and the figure means something different.</p>
   <p>Unfiled companies (muted rows) show what their counterparties have filed against them, within the largest single layer only, so nothing is stacked across layers.</p>
 </div>
 </div>
@@ -106,11 +109,13 @@ tr.card td{text-align:left;font-family:var(--sans);font-size:13.5px;background:v
 // every figure is computed from data/nodes.json, data/obligations.json and data/edges.json, and the
 // kicker date comes from data/log.json. See README.md for the rules of evidence.
 const D = {nodes:[], obligations:[], edges:[]};
+let G = {};   // investment gains by company id, newest period first (data/edgar/investment_gains.json; optional)
 let N = {}, ALL = [];
 async function loadLedger(){
   const base = '../data/';
   const [nodes, obligations, edges, log] = await Promise.all(['nodes.json','obligations.json','edges.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
   D.nodes = nodes; D.obligations = obligations; D.edges = edges;
+  try{ const g = await fetch(base+'edgar/investment_gains.json').then(r=>r.ok?r.json():null); if(g && Array.isArray(g.rows)) g.rows.forEach(r=>{ (G[r.id]=G[r.id]||[]).push(r); }); }catch(e){ /* the page works without it; the column stays blank */ }
   N = Object.fromEntries(nodes.map(n=>[n.id,n]));
   const last = log.length ? log[log.length-1] : null;
   const asofs = [...new Set(obligations.map(o=>o.as_of))].sort();
@@ -144,12 +149,15 @@ function build(n){
   else if(sched.length){ near=0; sched.forEach(o=>{ Object.entries(o.maturity_schedule).forEach(([k,v])=>{ if(/within_12m|within_1y|^2026$|^2027$|^2028$/.test(k)) near+=v; }); }); nearText='From obligations rows with a maturity schedule.'; }
   const nearRatio = (near!=null && n.cash_and_securities) ? near/n.cash_and_securities : null;
   const backlog = (n.backlog_or_rpo && n.revenue) ? n.backlog_or_rpo/n.revenue : null;
-  const figs=[carry!=null||carryCash!=null, disp!=null, guar!=null, dep!=null, nearRatio!=null, backlog!=null];
+  const gq=(G[n.id]||[]).filter(g=>g.span==='quarter'), gLatest=gq.find(g=>g.gains_usd_m!=null)||null;
+  const paper = (gLatest && gLatest.share_pct!=null) ? gLatest.share_pct/100 : null;
+  const gHigh = gq.filter(g=>g.share_pct!=null).sort((a,b)=>b.share_pct-a.share_pct)[0]||null;
+  const figs=[carry!=null||carryCash!=null, disp!=null, guar!=null, dep!=null, nearRatio!=null, backlog!=null, paper!=null];
   const complete=figs.filter(Boolean).length;
   const filed = rows.length>0;
   // counterparties' claims on an unfiled company, within the largest single layer
   let claims=null; if(!filed){ const by={}; D.edges.filter(e=>e.from===n.id && e.disclosed_in_filing==='yes' && e.amount_usd_m).forEach(e=>{ const k=e.claim_layer||'unlayered'; by[k]=(by[k]||0)+e.amount_usd_m; }); const best=Object.entries(by).sort((a,b)=>b[1]-a[1])[0]; const cnt=D.edges.filter(e=>e.from===n.id && e.disclosed_in_filing==='yes').length; if(cnt) claims={cnt, layer:best?best[0]:null, amt:best?best[1]:null}; }
-  return {n, rows, later, totalRow, debt, lnc, pc, isMax, ol, fl, committed, cfo, carry, carryCash, disp, guar, dep, depText, near, nearText, nearRatio, backlog, complete, filed, claims};
+  return {n, rows, later, totalRow, debt, lnc, pc, isMax, ol, fl, committed, cfo, carry, carryCash, disp, guar, dep, depText, near, nearText, nearRatio, backlog, paper, gLatest, gHigh, complete, filed, claims};
 }
 const state={z:'all', f:false, sortK:'carry', dir:-1, open:null};
 const num=(v)=>v==null?'<span class="na">—</span>':v;
@@ -168,11 +176,21 @@ function render(){
     tr.innerHTML=`<td class="l">${esc(r.n.company)}<small>${esc(sub)}</small>${bar(r)}</td>
       <td>${num(fmtY(r.carry))}</td><td>${num(fmtX(r.carryCash))}</td><td>${num(pct(r.disp))}</td><td>${num(r.guar!=null?fmtB(r.guar):null)}</td>
       <td>${num(r.dep!=null?r.dep+'%':null)}</td><td>${num(r.nearRatio!=null?(r.nearRatio>=1?'<span class="warn">'+fmtX(r.nearRatio)+'</span>':fmtX(r.nearRatio)):null)}</td><td>${num(r.backlog!=null?r.backlog.toFixed(0)+'q':null)}</td>
-      <td class="dots">${'<b>●</b>'.repeat(r.complete)}${'<s>●</s>'.repeat(6-r.complete)}</td>`;
+      <td>${num(pct(r.paper))}${r.gLatest&&r.paper!=null?`<small><span style="white-space:nowrap">to ${r.gLatest.end}</span>${r.gHigh&&r.gHigh!==r.gLatest&&r.gHigh.share_pct>r.gLatest.share_pct?'<br>high '+Math.round(r.gHigh.share_pct)+'%':''}</small>`:''}</td>
+      <td class="dots">${'<b>●</b>'.repeat(r.complete)}${'<s>●</s>'.repeat(7-r.complete)}</td>`;
     tr.addEventListener('click',()=>{ state.open = state.open===r.n.id?null:r.n.id; render(); });
     tb.appendChild(tr);
-    if(state.open===r.n.id){ const c=document.createElement('tr'); c.className='card'; c.innerHTML=`<td colspan="9">${card(r)}</td>`; tb.appendChild(c); }
+    if(state.open===r.n.id){ const c=document.createElement('tr'); c.className='card'; c.innerHTML=`<td colspan="10">${card(r)}</td>`; tb.appendChild(c); }
   });
+}
+const fmtS = a => a==null ? '—' : (a<0?'−':'')+fmtB(Math.abs(a));
+const SPAN = {quarter:'Quarter', year:'Fiscal year', year_to_date:'Year to date'};
+function gainsBlock(r){
+  const all=(G[r.n.id]||[]); if(!all.length) return '<p>no investment gains tagged in the company\'s filings, or the company is not on EDGAR</p>';
+  const list=all.filter(g=>g.span!=='year_to_date').slice(0,8), g0=all[0];
+  const stock = g0.private_stakes_carrying_usd_m!=null ? `<p>Private stakes carried at ${fmtB(g0.private_stakes_carrying_usd_m)} on ${g0.end}${g0.private_stakes_cumulative_markups_usd_m!=null?', of which '+fmtB(g0.private_stakes_cumulative_markups_usd_m)+' is cumulative mark-ups':''}${g0.listed_stakes_fair_value_usd_m!=null?'; listed stakes at '+fmtB(g0.listed_stakes_fair_value_usd_m):''}.</p>` : '';
+  const note = all.find(g=>g.note); 
+  return stock + list.map(g=>`<div class="q">${SPAN[g.span]||g.span} to ${g.end} · ${g.gains_usd_m!=null?fmtS(g.gains_usd_m)+' of '+esc(g.gains_basis)+' against '+fmtS(g.pretax_usd_m)+' pre-tax'+(g.share_pct!=null?' = <b>'+Math.round(g.share_pct)+'%</b>':' (no share: pre-tax income not positive)'):'no total gain tagged; pre-tax '+fmtS(g.pretax_usd_m)}${g.markups_private_usd_m!=null?' · mark-ups on private stakes '+fmtS(g.markups_private_usd_m):''}${g.equity_method_usd_m!=null?' · equity-method result '+fmtS(g.equity_method_usd_m):''}<br>${esc((g.gains_tag||'').replace('us-gaap:',''))} · ${esc(g.form)} filed ${g.filed} · <a href="${/^https:\/\/www\.sec\.gov\//.test(g.url)?g.url:'#'}" target="_blank" rel="noopener">filing</a></div>`).join('') + (note?`<p style="margin-top:6px">${esc(note.note)}</p>`:'');
 }
 function card(r){
   const q = rows => rows.map(o=>`<div class="q">${esc(o.category)} · ${fmtB(o.amount_usd_m)} · as of ${o.as_of} · ${o.confidence}${o.cancellable?' · cancellable: '+o.cancellable:''}<br>“${esc(o.filing_quote)}” <a href="${o.filing_url}" target="_blank" rel="noopener">filing</a></div>`).join('');
@@ -180,7 +198,7 @@ function card(r){
   const by=cat=>r.rows.filter(o=>o.category===cat);
   return `<div class="cardgrid">
    <div><h3>Committed</h3><p>${r.totalRow ? fmtB(r.committed)+' = the filing\'s own total commitments figure, used alone because it already contains debt and lease commitments (leases not commenced '+fmtB(r.lnc)+' and debt '+fmtB(r.debt)+' are not added); the off-balance-sheet share is left blank for the same reason' : (r.committed!=null?fmtB(r.committed)+' = debt '+fmtB(r.debt)+' + leases not commenced '+fmtB(r.lnc)+' + purchase commitments '+fmtB(r.pc)+(r.isMax?' (contractual maximum)':''):'not filled — obligations note not yet read')}</p>${q([...by('debt'),...by('lease_not_commenced'),...by('purchase_commitment')])}</div>
-   <div><h3>Denominators</h3><p>${cf}</p><h3 style="margin-top:10px">Guarantees</h3>${r.guar!=null?q(by('guarantee')):'<p>none filed or not yet read</p>'}</div>
+   <div><h3>Denominators</h3><p>${cf}</p><h3 style="margin-top:10px">Guarantees</h3>${r.guar!=null?q(by('guarantee')):'<p>none filed or not yet read</p>'}<h3 style="margin-top:10px">Paper gains in income</h3>${gainsBlock(r)}</div>
    <div><h3>Largest counterparty</h3><p>${r.depText?esc(r.depText):'no concentration disclosure read'}</p><h3 style="margin-top:10px">Debt due within two years</h3><p>${r.near!=null?fmtB(r.near)+' — '+esc(r.nearText):'no maturity schedule read'}</p><h3 style="margin-top:10px">Backlog</h3><p>${r.n.backlog_or_rpo?fmtB(r.n.backlog_or_rpo)+' against quarterly revenue '+fmtB(r.n.revenue):'no backlog reported'}</p>${[...r.rows.filter(o=>['outside_table','announced'].includes(o.category)),...r.later].length?'<h3 style="margin-top:10px">Outside the table, announced, or after the balance-sheet date (not in any figure)</h3>'+q([...r.rows.filter(o=>['outside_table','announced'].includes(o.category)),...r.later]):''}</div>
   </div>`;
 }

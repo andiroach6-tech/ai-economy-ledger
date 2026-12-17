@@ -6,6 +6,7 @@ Reads   data/edgar/companies.json   (ledger id -> SEC CIK; edit it to add a comp
 Writes  data/edgar/filings.json     recent filings, newest first
         data/edgar/facts.json       figures as each company tagged them (XBRL), never adjusted
         data/edgar/crosscheck.json  ledger figure vs. EDGAR figure where the two are the same measure
+        data/edgar/investment_gains.json  gains on equity investments booked in income, beside pre-tax income, by period
 
 EDGAR is free and needs no key. The SEC asks that requests say who is asking: set the
 EDGAR_USER_AGENT environment variable to a name and an email address. Nothing here changes
@@ -148,6 +149,73 @@ def crosscheck(co, node, facts):
         rows.append(row)
     return rows
 
+# ---- Paper gains: gains on equity investments that a company booked in income, against its pre-tax income ----
+PRETAX = ['IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest',
+          'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments']
+GAIN_ORDER = [('EquitySecuritiesFvNiGainLoss', 'gains and losses on equity securities'),
+              ('GainLossOnInvestments', 'gains and losses on investments'),
+              ('EquitySecuritiesFvNiUnrealizedGainLoss', 'unrealized gains and losses on equity securities')]
+MARKUPS = 'EquitySecuritiesWithoutReadilyDeterminableFairValueUpwardPriceAdjustmentAnnualAmount'
+ALSO = {'unrealized_usd_m': 'EquitySecuritiesFvNiUnrealizedGainLoss',
+        'markdowns_private_usd_m': 'EquitySecuritiesWithoutReadilyDeterminableFairValueDownwardPriceAdjustmentAnnualAmount',
+        'impairments_private_usd_m': 'EquitySecuritiesWithoutReadilyDeterminableFairValueImpairmentLossAnnualAmount',
+        'equity_method_usd_m': 'IncomeLossFromEquityMethodInvestments'}
+STOCKS = {'private_stakes_carrying_usd_m': 'EquitySecuritiesWithoutReadilyDeterminableFairValueAmount',
+          'private_stakes_cumulative_markups_usd_m': 'EquitySecuritiesWithoutReadilyDeterminableFairValueUpwardPriceAdjustmentCumulativeAmount',
+          'listed_stakes_fair_value_usd_m': 'EquitySecuritiesFvNi'}
+GAINS_SINCE_DAYS = 800
+
+def span(start, end):
+    d = days(start, end)
+    return 'quarter' if 80 <= d <= 100 else 'year' if 350 <= d <= 380 else 'year_to_date'
+
+def gains_for(co, cf, override, cutoff):
+    """One row per period the company tagged: the gain figure, pre-tax income for the same period from
+    the same kind of filing, and the share. Both figures are as tagged; the share is their quotient and
+    is left blank when pre-tax income is zero or negative. Fourth quarters are not tagged alone and are
+    not derived, so a fiscal year appears as a year."""
+    pool = (cf or {}).get('facts', {}).get('us-gaap', {})
+    def series(tag):   # {(start, end): fact} for durations, {end: fact} for balances; latest filing wins
+        out = {}
+        for f in pool.get(tag, {}).get('units', {}).get('USD', []):
+            k = (f['start'], f['end']) if f.get('start') else f['end']
+            if k not in out or f['filed'] > out[k]['filed']: out[k] = f
+        return out
+    pre = {}
+    for tag in PRETAX:
+        for k, f in series(tag).items():
+            if isinstance(k, tuple) and (k not in pre or f['filed'] > pre[k][1]['filed']): pre[k] = (tag, f)
+    order = list(GAIN_ORDER)
+    if override: order = [(override['use'], override.get('basis') or 'as configured')] + [o for o in order if o[0] != override['use']]
+    gains = [(tag, basis, series(tag)) for tag, basis in order]
+    markups = series(MARKUPS); also = {k: series(v) for k, v in ALSO.items()}; stocks = {k: series(v) for k, v in STOCKS.items()}
+    rows = []
+    for (start, end), (ptag, pf) in pre.items():
+        if end < cutoff: continue
+        pick = next(((tag, basis, s[(start, end)]) for tag, basis, s in gains if (start, end) in s), None)
+        mk = markups.get((start, end))
+        if not pick and not mk: continue          # the company tagged no investment gain for this period
+        pretax = pf['value'] if 'value' in pf else pf['val']
+        row = {'id': co['id'], 'company': co['company'], 'start': start, 'end': end, 'span': span(start, end),
+               'fiscal_period': (pf.get('fp') or '') + (' FY' + str(pf['fy']) if pf.get('fy') else ''),
+               'pretax_usd_m': round(pretax / 1e6, 3), 'pretax_tag': 'us-gaap:' + ptag,
+               'gains_usd_m': None, 'gains_tag': None, 'gains_basis': None, 'share_pct': None,
+               'markups_private_usd_m': round(mk['val'] / 1e6, 3) if mk else None,
+               'form': pf['form'], 'filed': pf['filed'], 'accession': pf['accn'],
+               'url': f"https://www.sec.gov/Archives/edgar/data/{co['cik']}/{pf['accn'].replace('-', '')}/"}
+        if pick:
+            tag, basis, gf = pick
+            row.update(gains_usd_m=round(gf['val'] / 1e6, 3), gains_tag='us-gaap:' + tag, gains_basis=basis)
+            if pretax > 0: row['share_pct'] = round(100 * gf['val'] / pretax, 1)
+        for k, s in also.items():
+            if (start, end) in s: row[k] = round(s[(start, end)]['val'] / 1e6, 3)
+        for k, s in stocks.items():
+            if end in s: row[k] = round(s[end]['val'] / 1e6, 3)
+        if override and pick and pick[0] == override['use']: row['note'] = override.get('why')
+        rows.append(row)
+    rows.sort(key=lambda r: (r['end'], r['start']), reverse=True)
+    return rows
+
 def write(name, payload):
     """Rewrite a file only when its content changed, so a quiet day makes no commit."""
     path = f'{OUT}/{name}'
@@ -168,7 +236,10 @@ def main():
     last_update = max((r['date'] for r in log), default=None)
     now = datetime.datetime.now(datetime.timezone.utc)
     cutoff = (now.date() - datetime.timedelta(days=WINDOW_DAYS)).isoformat()
-    filings, facts, checks, errors = [], {}, [], []
+    filings, facts, checks, errors, gains = [], {}, [], [], []
+    try: overrides = json.load(open(f'{OUT}/gain_tags.json'))
+    except Exception: overrides = {}
+    gains_cutoff = (now.date() - datetime.timedelta(days=GAINS_SINCE_DAYS)).isoformat()
     for co in companies:
         cik10 = f"{int(co['cik']):010d}"
         try:
@@ -179,6 +250,7 @@ def main():
             f = facts_for(co, cf)
             facts[co['id']] = {'company': co['company'], 'cik': co['cik'], 'sec_name': sub.get('name'), 'figures': f}
             if co['id'] in nodes: checks += crosscheck(co, nodes[co['id']], f)
+            gains += gains_for(co, cf, overrides.get(co['id']), gains_cutoff)
             print(f"{co['id']}: ok ({len(f)} figures)")
         except Exception as e:
             errors.append({'id': co['id'], 'error': str(e)[:200]}); print(f"{co['id']}: FAILED {e}", file=sys.stderr)
@@ -196,8 +268,9 @@ def main():
         write('filings.json', {'generated_at': stamp, 'source': note, 'window_days': WINDOW_DAYS, 'ledger_last_update': last_update, 'errors': errors, 'filings': filings}),
         write('facts.json', {'generated_at': stamp, 'source': note, 'companies': facts}),
         write('crosscheck.json', {'generated_at': stamp, 'source': note, 'ledger_last_update': last_update, 'rows': checks}),
+        write('investment_gains.json', {'generated_at': stamp, 'source': note + ' share_pct is gains_usd_m divided by pretax_usd_m for the same period, blank when pre-tax income is not positive.', 'rows': gains}),
     ]
-    print(f"{len(filings)} filings, {len(checks)} cross-checks, {len(errors)} companies failed; files changed: {sum(changed)}")
+    print(f"{len(filings)} filings, {len(checks)} cross-checks, {len(gains)} investment-gain rows, {len(errors)} companies failed; files changed: {sum(changed)}")
 
 if __name__ == '__main__':
     main()

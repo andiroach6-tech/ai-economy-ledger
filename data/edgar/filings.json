@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T17:12:44Z",
+ "generated_at": "2026-12-17T21:51:23Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-14",
@@ -17,6 +17,39 @@
    "accession": "0001046179-26-000878",
    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "mu",
+   "company": "Micron",
+   "form": "8-K",
+   "filed": "2026-12-17",
+   "period": "2026-12-17",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "what": "Results",
+   "results": true,
+   "accession": "0000723125-26-000042",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "corz",
+   "company": "Core Scientific",
+   "form": "8-K",
+   "filed": "2026-12-17",
+   "period": "2026-12-16",
+   "items": [
+    "7.01"
+   ],
+   "what": "Regulation FD disclosure",
+   "results": false,
+   "accession": "0001839341-26-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000035/core-20261216.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000035/",
    "since_ledger_update": true
   },
   {
