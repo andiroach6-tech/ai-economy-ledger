@@ -37,7 +37,13 @@ h1{font-weight:800;font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
 .pct{font-size:1.15em;font-weight:800}
 .tip{position:fixed;z-index:9;max-width:420px;background:#111;border:1px solid var(--dim);padding:10px 12px;font-size:12.5px;pointer-events:none;display:none}
 .tip b{font-weight:800} .tip .m{color:var(--muted)} .tip a{color:var(--cyan)}
-table{border-collapse:collapse;width:100%;margin-top:26px;font-size:12.5px}
+.scroller{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:12.5px}
+td small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.bk{font-weight:600;white-space:nowrap}.bk::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c,var(--grey))}
+.bk.q{--c:var(--cyan)}.bk.r{--c:var(--yellow)}.bk.e{--c:var(--purple)}.bk.c{--c:var(--lilac)}
+h2.sec{font-size:15px;font-weight:800;margin:30px 0 4px}
+.timing{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:12.5px;margin:6px 0 0}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--dim);vertical-align:top}
 th{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -59,7 +65,16 @@ td.q{color:var(--muted);max-width:60ch}
 </div>
 <p class="err" id="err"></p>
 <div class="grid" id="grid"></div>
-<table id="tbl"><thead><tr><th>Owner → owned</th><th>Stake</th><th>Basis</th><th>As of</th><th>What the filing says</th></tr></thead><tbody></tbody></table>
+<h2 class="sec">When a change in value reaches the owner's earnings</h2>
+<p class="lead">A stake does not reach its owner's income the same way everywhere. Some are marked to the market price at every quarter-end, some only when a funding round prices them, and some never: the owner books a share of the owned company's losses instead. The table says which, when the next mark falls, and how much a 10% move in the owned company would add to or take from the owner's pre-tax income.</p>
+<div class="timing">
+  <span class="bk q">Marked every quarter-end</span>
+  <span class="bk r">Marked when a round prices it</span>
+  <span class="bk e">No marks: share of profit or loss</span>
+  <span class="bk c">Booked when it converts</span>
+  <span class="bk">Owner does not file, or not established</span>
+</div>
+<div class="scroller"><table id="tbl"><thead><tr><th>Owner → owned</th><th>Stake</th><th>Basis</th><th>As of</th><th>Worth at the value shown</th><th>How the owner books it</th><th>A 10% move in the owned company</th><th>What the filing says</th></tr></thead><tbody></tbody></table></div>
 <p class="foot" id="foot"></p>
 <div class="tip" id="tip"></div>
 </div>
@@ -71,7 +86,7 @@ const FIXED={msft:'#00FFFF',googl:'#FF2E83',nvda:'#CC00FF',amzn:'#FFFF00'};
 const COLORS=['#E6A3FF','#A6FFFF','#B21E5B','#00B3B3','#B3B300','#8A00B3','#FFB3D1','#FFFFB3','#ffffff','#9a9a9a'];
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const fmtV=v=>v==null?'value not stated':(v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'T':v>=1000?'$'+(v/1000).toFixed(v>=1e5?0:1)+'B':'$'+Math.round(v)+'M');
-let N={}, OWNERS={};
+let N={}, OWNERS={}, BK={}, PRETAX={};
 
 function lensArea(R,r,d){ // intersection area of circles radius R and r at center distance d
   if(d>=R+r) return 0; if(d<=Math.abs(R-r)) return Math.PI*Math.min(R,r)**2;
@@ -86,6 +101,10 @@ async function load(){
   const base='../data/';
   const [nodes,edges,log]=await Promise.all(['nodes.json','edges.json','log.json'].map(f=>fetch(base+f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); })));
   N=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  // optional: how each owner books its stake, and each owner's latest quarterly pre-tax income (from EDGAR)
+  const opt=u=>fetch(base+u).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [BK0,GN]=await Promise.all([opt('ownership_booking.json'),opt('edgar/investment_gains.json')]);
+  BK=BK0||{}; if(GN&&GN.latest_quarter_pretax) PRETAX=GN.latest_quarter_pretax;
   const rows=edges.filter(e=>['equity','warrant','convertible','acquisition'].includes(e.type) && e.stake_pct!==undefined).map(e=>{
     const w=e.type==='warrant'; return {e, owner:w?e.to:e.from, owned:w?e.from:e.to};
   });
@@ -148,18 +167,44 @@ async function load(){
   const tb=document.querySelector('#tbl tbody');
   rows.sort((a,b)=>((b.e.stake_pct??-1)-(a.e.stake_pct??-1))).forEach(r=>{
     const e=r.e; const tr=document.createElement('tr');
-    tr.innerHTML=`<td><b>${esc(N[r.owner]?.company||r.owner)}</b> → ${esc(N[r.owned]?.company||r.owned)}</td><td class="n">${e.stake_pct==null?'<span class="basis">not stated</span>':e.stake_pct+'%'}</td><td><span class="basis">${esc((e.stake_basis||'—').replace(/_/g,' '))}</span></td><td class="n">${esc(e.stake_as_of||'—')}</td><td class="q">${esc(e.stake_quote||'')}${e.source_url?` <a href="${esc(e.source_url)}" target="_blank" rel="noopener" style="color:var(--cyan)">source</a>`:''}</td>`;
+    const T=timing(r);
+    tr.innerHTML=`<td><b>${esc(N[r.owner]?.company||r.owner)}</b> → ${esc(N[r.owned]?.company||r.owned)}</td><td class="n">${e.stake_pct==null?'<span class="basis">not stated</span>':e.stake_pct+'%'}</td><td><span class="basis">${esc((e.stake_basis||'—').replace(/_/g,' '))}</span></td><td class="n">${esc(e.stake_as_of||'—')}</td><td class="n">${T.worth}</td><td>${T.book}</td><td>${T.move}</td><td class="q">${esc(e.stake_quote||'')}${e.source_url?` <a href="${esc(e.source_url)}" target="_blank" rel="noopener" style="color:var(--cyan)">source</a>`:''}</td>`;
     tb.appendChild(tr);
   });
-  document.getElementById('foot').innerHTML='Stakes are the filing\'s own percentage where one is stated; "≈" marks a stake computed as shares held (per a 13F, proxy or prospectus) ÷ shares outstanding (per the issuer\'s cover page), with both figures in the row. No stake is ever derived from an investment amount divided by a valuation, which is why Nvidia\'s and Amazon\'s shares of OpenAI are shown as not stated. Valuations size the circles only: market capitalizations are from a market-data source after the close on the date in the header and are secondary; OpenAI is at the post-money valuation the company stated for its March 2026 round. Drawn from <a href="../data/edges.json">edges.json</a> and <a href="../data/nodes.json">nodes.json</a>; data CC BY 4.0 — <a href="../">The Complex Rebel AI Economy Ledger</a>.';
+  document.getElementById('foot').innerHTML='Stakes are the filing\'s own percentage where one is stated; "≈" marks a stake computed as shares held (per a 13F, proxy or prospectus) ÷ shares outstanding (per the issuer\'s cover page), with both figures in the row. No stake is ever derived from an investment amount divided by a valuation, which is why Nvidia\'s and Amazon\'s shares of OpenAI are shown as not stated. Valuations size the circles only: market capitalizations are from a market-data source after the close on the date in the header and are secondary; OpenAI is at the post-money valuation the company stated for its March 2026 round. The timing columns: <b>worth at the value shown</b> is the stake percentage times the owned company\'s value in its panel, so for a listed company it moves with the share price and is only as current as the date in the header. <b>How the owner books it</b> comes from the owner\'s filing where one has been read and otherwise from the accounting rule, and says which. <b>A 10% move</b> is one tenth of that worth, set against the owner\'s latest separately reported quarterly pre-tax income from SEC EDGAR; it is shown only for listed companies whose owner marks the stake every quarter, and it is a sensitivity, not a forecast. The gain or loss an owner will actually book also depends on the price at its own quarter-end and on what it carried the stake at before, which most owners do not disclose stake by stake. Drawn from <a href="../data/edges.json">edges.json</a>, <a href="../data/nodes.json">nodes.json</a>, <a href="../data/ownership_booking.json">ownership_booking.json</a> and <a href="../data/edgar/investment_gains.json">investment_gains.json</a>; data CC BY 4.0 — <a href="../">The Complex Rebel AI Economy Ledger</a>.';
   // tooltips
   document.querySelectorAll('.own').forEach(el=>{ el.addEventListener('mousemove',ev=>tip(ev, JSON.parse(el.dataset.ids), edges)); el.addEventListener('mouseleave',()=>{document.getElementById('tip').style.display='none';}); });
+}
+// ---- timing: how the owner books the stake, when the next mark falls, and what a 10% move does ----
+const BOOK={marked_quarterly:['q','Marked every quarter-end'],marked_on_rounds:['r','Marked when a round prices it'],equity_method:['e','No marks: share of profit or loss'],on_conversion:['c','Booked when it converts'],holder_does_not_file:['','Owner does not file'],not_established:['','Not established']};
+function nextQuarterEnd(pe){ // the first quarter-end after the owner's last reported one: the next set of results a mark can appear in
+  if(!pe) return null; const p=pe.split('-').map(Number); let y=p[0], m=p[1]-1+3; const d0=p[2]; if(m>11){ m-=12; y++; }
+  const lastDay=(yy,mm)=>new Date(Date.UTC(yy,mm+1,0)).getUTCDate(); const monthEnd=d0>=lastDay(p[0],p[1]-1)-1;
+  const dt=new Date(Date.UTC(y,m,monthEnd?lastDay(y,m):Math.min(d0,lastDay(y,m))));
+  return {date:dt.toISOString().slice(0,10), approx:!monthEnd, ended:dt<=new Date()};
+}
+function timing(r){
+  const e=r.e, b=BK[e.id], o=N[r.owner]||{}, d=N[r.owned]||{};
+  const listed=d.valuation_basis==='market_close';
+  const held=e.stake_pct>0 && e.stake_basis!=='if_converted' && e.stake_basis!=='if_paid_in_full';
+  const worthV=(e.stake_pct>0 && d.valuation_usd_m)?e.stake_pct/100*d.valuation_usd_m:null;
+  const worth=worthV==null?'<span class="basis">—</span>':fmtV(worthV)+(held?'':'<small>if converted</small>');
+  let book='<span class="basis">not recorded</span>', move='<span class="basis">—</span>';
+  if(b){ const k=BOOK[b.booking]||['',b.booking]; const nq=(b.booking==='marked_quarterly')?nextQuarterEnd(o.period_end):null;
+    book=`<span class="bk ${k[0]}">${esc(k[1])}</span>`+(nq?`<small>${nq.ended?'quarter ended ':'next quarter-end '}${nq.approx?'about ':''}${nq.date}${nq.ended?', not yet reported':''}${o.next_report_date?' · reports '+esc(o.next_report_date):''}</small>`:'')+`<small>${b.basis==='filing'?'per the owner\'s filing':b.basis==='accounting_rule'?'by accounting rule; owner\'s note not read':''}</small>`;
+    if(b.booking==='marked_quarterly' && listed && held && worthV!=null){ const ten=worthV*0.1, p=PRETAX[r.owner];
+      move=`±${fmtV(ten)}`+(p&&p.pretax_usd_m>0?`<small>${(x=>x<1?'under 1':Math.round(x))(100*ten/p.pretax_usd_m)}% of pre-tax income in the quarter to ${esc(p.end)} (${fmtV(p.pretax_usd_m)})</small>`:'<small>owner\'s quarterly pre-tax income not on EDGAR</small>'); }
+    else if(b.booking==='equity_method') move='<span class="basis">no effect: not marked</span>';
+    else if(b.booking==='marked_on_rounds') move='<span class="basis">none until a round prices it</span>';
+    else if(b.booking==='marked_quarterly' && !listed) move='<span class="basis">owner\'s own estimate, no market price</span>';
+  }
+  return {worth, book, move, note:b?b.note:null, bookText:b?(BOOK[b.booking]||['',b.booking])[1]:null};
 }
 function basisLabel(n){ return ({market_close:'market cap at the close on '+n.valuation_as_of+' (secondary)', ipo_price:'IPO price × shares', reported_round:'post-money of the round the company announced on '+n.valuation_as_of, tender_offer:'tender-offer valuation'})[n.valuation_basis] || 'valuation not stated'; }
 function tip(ev, ids, edges){
   const t=document.getElementById('tip'); const es=ids.map(id=>edges.find(e=>e.id===id)).filter(Boolean);
   t.innerHTML=es.map(e=>{ const w=e.type==='warrant'; const o=w?e.to:e.from, d=w?e.from:e.to;
-    return `<b>${esc(N[o]?.company)} → ${esc(N[d]?.company)}</b>: ${e.stake_pct==null?'not stated':e.stake_pct+'%'} <span class="m">· ${esc((e.stake_basis||'').replace(/_/g,' '))} · as of ${esc(e.stake_as_of||'—')}</span><br>${esc(e.stake_quote||'')}${e.source_url?`<br><a href="${esc(e.source_url)}" target="_blank" rel="noopener">source</a>`:''}`; }).join('<hr style="border:0;border-top:1px solid var(--dim);margin:8px 0">');
+    return `<b>${esc(N[o]?.company)} → ${esc(N[d]?.company)}</b>: ${e.stake_pct==null?'not stated':e.stake_pct+'%'} <span class="m">· ${esc((e.stake_basis||'').replace(/_/g,' '))} · as of ${esc(e.stake_as_of||'—')}</span><br>${esc(e.stake_quote||'')}${BK[e.id]?`<br><span class="m">In the owner's results:</span> ${esc((BOOK[BK[e.id].booking]||['',''])[1])}. <span class="m">${esc(BK[e.id].note||'')}</span>`:''}${e.source_url?`<br><a href="${esc(e.source_url)}" target="_blank" rel="noopener">source</a>`:''}`; }).join('<hr style="border:0;border-top:1px solid var(--dim);margin:8px 0">');
   t.style.display='block'; t.style.left=Math.min(ev.clientX+14, window.innerWidth-440)+'px'; t.style.top=Math.min(ev.clientY+14, window.innerHeight-220)+'px';
 }
 load().catch(e=>{ const el=document.getElementById('err'); el.style.display='block'; el.textContent='Could not load the ledger data files ('+e.message+'). This page reads ../data/*.json, so it must be served from the repository (GitHub Pages or a local web server), not opened as a file.'; document.getElementById('asof').textContent='AI Economy Ledger · data not loaded'; });

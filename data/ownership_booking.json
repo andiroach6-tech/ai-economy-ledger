@@ -1,0 +1,128 @@
+{
+ "_about": "How each owner on the ownership map books its stake in its own results, and so when a change in the owned company's value reaches the owner's income. Keyed by the edge id in edges.json. booking: marked_quarterly (carried at fair value, change in net income every quarter-end) | marked_on_rounds (a private stake, re-marked only when a funding round or other observable sale prices it) | equity_method (no marks; the owner takes its share of the owned company's profit or loss) | on_conversion (a note or warrant, not yet shares; the gain is booked when it converts or vests) | holder_does_not_file (the owner is private) | not_established (no filing read and the rule does not settle it). basis: filing (the owner's filing says so; see the stake's quote) | accounting_rule (applied from the standard, not yet read in the owner's filing).",
+ "msft-openai-equity": {
+  "booking": "equity_method",
+  "basis": "filing",
+  "note": "Microsoft's 10-Q calls this an equity-method investment, so OpenAI's rising valuation never appears as a gain; Microsoft books its share of OpenAI's losses instead."
+ },
+ "softbank-openai-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "SoftBank reports under IFRS, which carries investments like this at fair value with changes in income each quarter. OpenAI is private, so the value is SoftBank's own estimate, not a market price. Not yet read in SoftBank's report."
+ },
+ "nvda-openai-equity": {
+  "booking": "marked_on_rounds",
+  "basis": "accounting_rule",
+  "note": "A private stake held by a US filer is re-marked only when a priced round or sale gives an observable price. Nvidia's 10-Q does not name OpenAI."
+ },
+ "amzn-openai-equity": {
+  "booking": "marked_on_rounds",
+  "basis": "accounting_rule",
+  "note": "A private stake held by a US filer is re-marked only when a priced round or sale gives an observable price. Not yet read in Amazon's investments note."
+ },
+ "amzn-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "googl-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "nvda-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "amd-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "avgo-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "mu-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "msft-anthropic-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Anthropic's suppliers and backers hold Class N shares, a separate class from the listed one; whether each owner marks them to the listed price is for its next filing to show."
+ },
+ "tsm-anthropic-equity": {
+  "booking": "not_established",
+  "basis": null,
+  "note": "TSMC reports under Taiwan's version of IFRS, which lets an owner choose to keep gains on a stake like this out of income altogether. Which choice TSMC made for this stake has not been read."
+ },
+ "amzn-anthropic-convertible": {
+  "booking": "on_conversion",
+  "basis": "accounting_rule",
+  "note": "Convertible notes, not shares. Notes like these are usually carried at fair value with the change kept out of net income until they convert, and the gain then lands in the quarter of conversion. Amazon's own note has not been read for the current terms."
+ },
+ "nvda-xai-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Nvidia's 13F reports the holding at a market value."
+ },
+ "nvda-intc-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Nvidia's 13F reports the holding at a market value."
+ },
+ "nvda-crwv-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Nvidia's 13F reports the holding at a market value."
+ },
+ "nvda-nbis-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake. Nvidia's 13F reports the holding at a market value."
+ },
+ "tsla-xai-equity": {
+  "booking": "marked_quarterly",
+  "basis": "accounting_rule",
+  "note": "The owned company is listed, and US accounting rules carry a stake like this at the market price at each quarter-end, with the whole change in net income. Applied from the rule; the owner's own investments note has not been read for this stake."
+ },
+ "softbank-intc-equity": {
+  "booking": "not_established",
+  "basis": null,
+  "note": "SoftBank reports under IFRS, which carries a listed stake at fair value but lets the owner choose whether the change goes through income. Which choice SoftBank made for its Intel shares has not been read."
+ },
+ "amd-openai-warrant": {
+  "booking": "holder_does_not_file",
+  "basis": null,
+  "note": "OpenAI holds this warrant and publishes no financial statements. Nothing had vested at Sept 26 2026."
+ },
+ "cbrs-openai-warrant": {
+  "booking": "holder_does_not_file",
+  "basis": null,
+  "note": "OpenAI holds these shares and publishes no financial statements."
+ },
+ "amd-meta-warrant": {
+  "booking": "not_established",
+  "basis": null,
+  "note": "A warrant that vests as Meta buys chips; nothing had vested at Sept 26 2026. How Meta will carry it has not been read."
+ },
+ "cifr-googl-warrant": {
+  "booking": "not_established",
+  "basis": null,
+  "note": "A warrant over listed shares. Such warrants are often carried at fair value through income, but it depends on their terms; Alphabet's treatment has not been read."
+ },
+ "wulf-googl-warrant": {
+  "booking": "not_established",
+  "basis": null,
+  "note": "A warrant over listed shares. Such warrants are often carried at fair value through income, but it depends on their terms; Alphabet's treatment has not been read."
+ },
+ "nvda-nscale-convertible": {
+  "booking": "on_conversion",
+  "basis": "accounting_rule",
+  "note": "Convertible loan notes that turn into shares only at an IPO, now delayed to 2027."
+ }
+}
