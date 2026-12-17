@@ -1,10 +1,42 @@
 {
- "generated_at": "2026-12-16T20:16:22Z",
+ "generated_at": "2026-12-17T17:12:44Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-14",
  "errors": [],
  "filings": [
+  {
+   "id": "tsm",
+   "company": "TSMC",
+   "form": "6-K",
+   "filed": "2026-12-17",
+   "period": "2026-12-17",
+   "items": [],
+   "what": "6-K",
+   "results": false,
+   "accession": "0001046179-26-000878",
+   "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "wulf",
+   "company": "TeraWulf",
+   "form": "8-K",
+   "filed": "2026-12-16",
+   "period": "2026-12-16",
+   "items": [
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "what": "Regulation FD disclosure, Other events",
+   "results": false,
+   "accession": "0001628280-26-079803",
+   "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/",
+   "since_ledger_update": true
+  },
   {
    "id": "tsm",
    "company": "TSMC",
@@ -17,6 +49,20 @@
    "accession": "0001046179-26-000876",
    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "avgo",
+   "company": "Broadcom",
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "period": "2026-11-01",
+   "items": [],
+   "what": "10-K",
+   "results": false,
+   "accession": "0001730168-26-000094",
+   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
    "since_ledger_update": true
   },
   {
@@ -507,7 +553,7 @@
    "what": "S-3ASR",
    "results": false,
    "accession": "0001628280-26-077535",
-   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077535/crwvexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077535/coreweave-sx3asr.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077535/",
    "since_ledger_update": false
   },
@@ -1825,10 +1871,10 @@
    "filed": "2026-11-06",
    "period": null,
    "items": [],
-   "what": "EX-FILING FEES",
+   "what": "424B5",
    "results": false,
    "accession": "0001193125-26-450754",
-   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678dexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/",
    "since_ledger_update": false
   },
@@ -1987,10 +2033,10 @@
    "filed": "2026-11-05",
    "period": null,
    "items": [],
-   "what": "EX-FILING FEES",
+   "what": "424B5",
    "results": false,
    "accession": "0001193125-26-448015",
-   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326dexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326d424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/",
    "since_ledger_update": false
   },
@@ -2882,10 +2928,10 @@
    "filed": "2026-10-28",
    "period": null,
    "items": [],
-   "what": "EX-FILING FEES",
+   "what": "424B5 FORWARD PROSUPP",
    "results": false,
    "accession": "0001193125-26-436410",
-   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/d94886dexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/d94886d424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/",
    "since_ledger_update": false
   },
@@ -2896,10 +2942,10 @@
    "filed": "2026-10-28",
    "period": null,
    "items": [],
-   "what": "EX-FILING FEES",
+   "what": "424B5",
    "results": false,
    "accession": "0001193125-26-436405",
-   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631dexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631d424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/",
    "since_ledger_update": false
   },
@@ -3174,10 +3220,10 @@
    "filed": "2026-10-26",
    "period": null,
    "items": [],
-   "what": "EX-FILING FEES",
+   "what": "S-3ASR",
    "results": false,
    "accession": "0001193125-26-431009",
-   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431009/d127909dexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431009/d127909ds3asr.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431009/",
    "since_ledger_update": false
   },
@@ -4394,7 +4440,7 @@
    "what": "424B5",
    "results": false,
    "accession": "0001628280-26-062362",
-   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026062362/crwvfilingfees091526.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026062362/coreweave-424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026062362/",
    "since_ledger_update": false
   },
@@ -5333,25 +5379,6 @@
    "accession": "0000002488-26-000163",
    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000163/amd-20260817.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000163/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "blueowl",
-   "company": "Blue Owl",
-   "form": "8-K",
-   "filed": "2026-08-18",
-   "period": "2026-08-18",
-   "items": [
-    "1.01",
-    "2.03",
-    "8.01",
-    "9.01"
-   ],
-   "what": "Material agreement, New debt or obligation, Other events",
-   "results": false,
-   "accession": "0001193125-26-355671",
-   "url": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526355671/d166284d8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526355671/",
    "since_ledger_update": false
   }
  ]

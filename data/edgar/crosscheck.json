@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T05:01:51Z",
+ "generated_at": "2026-12-17T17:12:44Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "ledger_last_update": "2026-12-14",
  "rows": [
@@ -132,11 +132,11 @@
    "ledger_usd_m": 35442.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: 106,531); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "avgo",
@@ -147,11 +147,11 @@
    "ledger_usd_m": 19436.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:OperatingIncomeLoss",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: 54,742); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "avgo",
@@ -177,11 +177,11 @@
    "ledger_usd_m": 14289.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: 47,239); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "avgo",
@@ -192,11 +192,11 @@
    "ledger_usd_m": 945.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: 1,958); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "avgo",
@@ -207,11 +207,11 @@
    "ledger_usd_m": -2535.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: -3,971); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "avgo",
@@ -222,11 +222,11 @@
    "ledger_usd_m": -7105.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: -30,822); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "avgo",
@@ -237,11 +237,11 @@
    "ledger_usd_m": 3109.0,
    "edgar_usd_m": null,
    "tag": "us-gaap:PaymentsOfDividends",
-   "form": null,
-   "filed": null,
-   "accession": null,
-   "status": "not_filed_yet",
-   "note": "No tagged figure for the period ending 2026-11-01 yet (latest tagged period ends 2026-08-02). Figures from an earnings release appear here once the 10-Q or 10-K is filed."
+   "form": "10-K",
+   "filed": "2026-12-16",
+   "accession": "0001730168-26-000094",
+   "status": "no_single_quarter",
+   "note": "EDGAR has this period only as a longer span (2025-11-03 to 2026-11-01: 12,390); the quarter is not tagged on its own and is not derived here."
   },
   {
    "id": "nvda",
