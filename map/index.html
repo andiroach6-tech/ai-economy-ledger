@@ -64,7 +64,7 @@ path.flow.hi{opacity:1 !important}
   <button data-f="unfiled" aria-pressed="true"><i class="faint" style="--c:var(--fg)"></i>Fainter: not in a filing</button>
   <button data-f="unverified" aria-pressed="true"><i class="dash" style="--c:var(--fg)"></i>Dashed: unverified or terminated</button>
   <span class="sep"></span>
-  <span>Width = amount. Arrow = direction the money goes. Click a company to isolate it.</span>
+  <span>Width = amount. Arrow = direction the money goes. Click a company to isolate it. Click a line to keep its details open.</span>
 </div>
 <p class="err" id="err"></p>
 <div class="scroller"><svg id="map" role="img" aria-label="Money-flow map of the AI economy"></svg></div>
@@ -164,7 +164,7 @@ function draw(){
   }).join('')).join('');
   svg.innerHTML = `<defs>${defs}</defs>${paths}${headers}${nodes}`;
   PATHS = edges;
-  svg.querySelectorAll('path.flow').forEach(p=>{ p.addEventListener('mousemove',ev=>tip(ev, PATHS[+p.dataset.i])); p.addEventListener('mouseleave',hideTip); p.addEventListener('click',ev=>{ ev.stopPropagation(); tip(ev, PATHS[+p.dataset.i], true); }); });
+  svg.querySelectorAll('path.flow').forEach(p=>{ p.addEventListener('mousemove',ev=>{ if(!pinned) tip(ev, PATHS[+p.dataset.i]); }); p.addEventListener('mouseleave',()=>{ if(!pinned) hideTip(); }); p.addEventListener('click',ev=>{ ev.stopPropagation(); pinned=true; tip(ev, PATHS[+p.dataset.i], true); }); });
   svg.querySelectorAll('g.node').forEach(g=>g.addEventListener('click',ev=>{ ev.stopPropagation(); state.sel = state.sel===g.dataset.id ? null : g.dataset.id; apply(); }));
   document.body.addEventListener('click',()=>{ if(state.sel){ state.sel=null; apply(); } hideTip(); });
   apply();
@@ -189,7 +189,10 @@ function tip(ev, e, pin){
   t.style.display='block'; const x=Math.min(ev.clientX+14, window.innerWidth-400), y=Math.min(ev.clientY+14, window.innerHeight-160); t.style.left=x+'px'; t.style.top=y+'px';
   if(pin) t.style.pointerEvents='auto';
 }
-function hideTip(){ const t=document.getElementById('tip'); t.style.display='none'; t.style.pointerEvents='none'; }
+let pinned=false; // a clicked line keeps its box open so the source link can be reached
+function hideTip(){ pinned=false; const t=document.getElementById('tip'); t.style.display='none'; t.style.pointerEvents='none'; }
+document.getElementById('tip').addEventListener('click',ev=>ev.stopPropagation());
+document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') hideTip(); });
 
 document.querySelectorAll('#legend button').forEach(b=>b.addEventListener('click',ev=>{ ev.stopPropagation(); const f=b.dataset.f; state.on[f]=!state.on[f]; b.setAttribute('aria-pressed', state.on[f]?'true':'false'); apply(); }));
 
