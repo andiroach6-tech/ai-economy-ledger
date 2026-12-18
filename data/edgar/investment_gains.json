@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T21:58:09Z",
+ "generated_at": "2026-12-18T16:46:25Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived. share_pct is gains_usd_m divided by pretax_usd_m for the same period, blank when pre-tax income is not positive.",
  "latest_quarter_pretax": {
   "amd": {
@@ -354,13 +354,13 @@
    "accession": "0000050863-26-000191"
   },
   "mu": {
-   "start": "2026-02-27",
-   "end": "2026-05-28",
-   "pretax_usd_m": 33212.0,
-   "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+   "start": "2026-09-04",
+   "end": "2026-12-03",
+   "pretax_usd_m": 55249.0,
+   "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
    "form": "10-Q",
-   "filed": "2026-06-25",
-   "accession": "0000723125-26-000015"
+   "filed": "2026-12-18",
+   "accession": "0000723125-26-000044"
   },
   "smci": {
    "start": "2026-07-01",
