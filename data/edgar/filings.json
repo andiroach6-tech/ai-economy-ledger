@@ -1,10 +1,26 @@
 {
- "generated_at": "2026-12-18T16:46:25Z",
+ "generated_at": "2026-12-19T15:54:06Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-18",
  "errors": [],
  "filings": [
+  {
+   "id": "s",
+   "company": "SentinelOne",
+   "form": "8-K",
+   "filed": "2026-12-18",
+   "period": "2026-12-15",
+   "items": [
+    "5.02"
+   ],
+   "what": "Officers or directors",
+   "results": false,
+   "accession": "0001104659-26-139128",
+   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926139128/tm2632161d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926139128/",
+   "since_ledger_update": false
+  },
   {
    "id": "mu",
    "company": "Micron",
@@ -31,6 +47,20 @@
    "accession": "0000723125-26-000044",
    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
+   "since_ledger_update": false
+  },
+  {
+   "id": "kkr",
+   "company": "KKR",
+   "form": "S-3ASR",
+   "filed": "2026-12-18",
+   "period": null,
+   "items": [],
+   "what": "S-3ASR",
+   "results": false,
+   "accession": "0001140361-26-048859",
+   "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126048859/ny20087299x1_s3asr.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126048859/",
    "since_ledger_update": false
   },
   {
@@ -5378,20 +5408,6 @@
    "accession": "0001193125-26-361122",
    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/d180372d8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "nbis",
-   "company": "Nebius",
-   "form": "6-K",
-   "filed": "2026-08-20",
-   "period": "2026-08-20",
-   "items": [],
-   "what": "FORM 6-K",
-   "results": false,
-   "accession": "0001104659-26-098924",
-   "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926098924/tm2623617d1_6k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926098924/",
    "since_ledger_update": false
   }
  ]
