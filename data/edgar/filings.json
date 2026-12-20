@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T15:54:06Z",
+ "generated_at": "2026-12-20T16:08:06Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-18",
@@ -5390,24 +5390,6 @@
    "accession": "0001858681-26-000048",
    "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000048/apo-20260824.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000048/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "panw",
-   "company": "Palo Alto Networks",
-   "form": "8-K",
-   "filed": "2026-08-21",
-   "period": "2026-08-20",
-   "items": [
-    "5.02",
-    "5.03",
-    "9.01"
-   ],
-   "what": "Officers or directors, Item 5.03",
-   "results": false,
-   "accession": "0001193125-26-361122",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/d180372d8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/",
    "since_ledger_update": false
   }
  ]
