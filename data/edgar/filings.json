@@ -1,10 +1,43 @@
 {
- "generated_at": "2026-12-20T16:08:06Z",
+ "generated_at": "2026-12-21T20:13:51Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-18",
  "errors": [],
  "filings": [
+  {
+   "id": "vst",
+   "company": "Vistra",
+   "form": "8-K",
+   "filed": "2026-12-21",
+   "period": "2026-12-21",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "what": "Regulation FD disclosure",
+   "results": false,
+   "accession": "0001140361-26-048913",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "corz",
+   "company": "Core Scientific",
+   "form": "8-K",
+   "filed": "2026-12-21",
+   "period": "2026-12-18",
+   "items": [
+    "2.03"
+   ],
+   "what": "New debt or obligation",
+   "results": false,
+   "accession": "0001839341-26-000037",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000037/core-20261218.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000037/",
+   "since_ledger_update": true
+  },
   {
    "id": "s",
    "company": "SentinelOne",
