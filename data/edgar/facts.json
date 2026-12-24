@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T16:46:25Z",
+ "generated_at": "2026-12-24T17:42:41Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "companies": {
   "amd": {
@@ -44002,9 +44002,9 @@
        "value": 2230000000,
        "start": "2025-07-01",
        "end": "2026-06-30",
-       "form": "PRE 14A",
-       "filed": "2026-12-14",
-       "accession": "0001375365-26-000028"
+       "form": "DEF 14A",
+       "filed": "2026-12-23",
+       "accession": "0001375365-26-000029"
       },
       {
        "value": 483387000,
@@ -44050,9 +44050,9 @@
        "value": 1049000000,
        "start": "2024-07-01",
        "end": "2025-06-30",
-       "form": "PRE 14A",
-       "filed": "2026-12-14",
-       "accession": "0001375365-26-000028"
+       "form": "DEF 14A",
+       "filed": "2026-12-23",
+       "accession": "0001375365-26-000029"
       },
       {
        "value": 108777000,

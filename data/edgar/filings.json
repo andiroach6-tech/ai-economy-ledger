@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T17:53:42Z",
+ "generated_at": "2026-12-24T17:42:41Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-18",
@@ -20,6 +20,20 @@
    "since_ledger_update": true
   },
   {
+   "id": "smci",
+   "company": "Super Micro",
+   "form": "DEF 14A",
+   "filed": "2026-12-23",
+   "period": "2026-12-23",
+   "items": [],
+   "what": "DEF 14A",
+   "results": false,
+   "accession": "0001375365-26-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000029/smci-20261223.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000029/",
+   "since_ledger_update": true
+  },
+  {
    "id": "nrg",
    "company": "NRG",
    "form": "8-K",
@@ -33,6 +47,23 @@
    "accession": "0001104659-26-140294",
    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926140294/tm2632522d1_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926140294/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "crwd",
+   "company": "CrowdStrike",
+   "form": "8-K",
+   "filed": "2026-12-23",
+   "period": "2026-12-21",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "what": "Officers or directors",
+   "results": false,
+   "accession": "0001104659-26-140602",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/",
    "since_ledger_update": true
   },
   {
@@ -5441,54 +5472,6 @@
    "accession": "0001535527-26-000029",
    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/crwd-20260826.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "tsm",
-   "company": "TSMC",
-   "form": "6-K",
-   "filed": "2026-08-25",
-   "period": "2026-07-31",
-   "items": [],
-   "what": "6-K",
-   "results": false,
-   "accession": "0001046179-26-000545",
-   "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000545/tsm-monthend6kx20260825.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000545/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "nee",
-   "company": "NextEra",
-   "form": "8-K",
-   "filed": "2026-08-25",
-   "period": "2026-08-25",
-   "items": [
-    "8.01"
-   ],
-   "what": "Other events",
-   "results": false,
-   "accession": "0001104659-26-100476",
-   "url": "https://www.sec.gov/Archives/edgar/data/753308/000110465926100476/tm2623831d1_8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/753308/000110465926100476/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "exc",
-   "company": "Exelon / ComEd",
-   "form": "8-K",
-   "filed": "2026-08-25",
-   "period": "2026-08-25",
-   "items": [
-    "5.02",
-    "7.01",
-    "9.01"
-   ],
-   "what": "Officers or directors, Regulation FD disclosure",
-   "results": false,
-   "accession": "0001109357-26-000084",
-   "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000084/exc-20260825.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000084/",
    "since_ledger_update": false
   }
  ]
