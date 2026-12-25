@@ -406,7 +406,7 @@
   "on_balance_sheet": true,
   "filing_url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm",
   "filing_quote": "$1.125 billion senior secured delayed-draw bridge term loan; $925 million drawn at closing; Term SOFR + 3.50% stepping up; 364-day maturity; Morgan Stanley Senior Funding agent.",
-  "superseded_by": null,
+  "superseded_by": "corz-debt-2026-12-18-bridge",
   "confidence": "high",
   "confidence_note": "Borrowers Core Scientific Finance II/III LLC with parent guarantee; up to $200M more subject to a $3.0B market-cap test.",
   "risks": [
@@ -1366,5 +1366,28 @@
   "on_balance_sheet": false,
   "filing_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
   "filing_quote": "'In October 2026, we entered into a secured delayed draw term loan credit agreement with a customer that provides for aggregate commitments of up to $15.7 billion to facilitate the customer's AI rack purchases ... As of November 1, 2026, no loans have been drawn.'"
+ },
+ {
+  "id": "corz-debt-2026-12-18-bridge",
+  "company": "corz",
+  "category": "debt",
+  "amount_usd_m": 1125.0,
+  "as_of": "2026-12-18",
+  "maturity_schedule": {
+   "2027": 1125
+  },
+  "counterparty": null,
+  "rests_on": "ms-corz-loan",
+  "recourse": "limited",
+  "cancellable": null,
+  "on_balance_sheet": true,
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000037/core-20261218.htm",
+  "filing_quote": "'On December 18, 2026, the Borrowers borrowed $200.0 million under the Credit Agreement' ... the Borrowers 'have drawn the full $1.125 billion available.'",
+  "superseded_by": null,
+  "confidence": "high",
+  "confidence_note": "Borrowers Core Scientific Finance II/III LLC with parent guarantee; fully drawn. Rate and maturity per the Nov 30 2026 8-K (Term SOFR + 3.50% stepping up; 364 days from Nov 23 2026).",
+  "risks": [
+   "refinancing"
+  ]
  }
 ]
