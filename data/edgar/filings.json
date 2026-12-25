@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T17:42:41Z",
+ "generated_at": "2026-12-25T17:43:16Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
- "ledger_last_update": "2026-12-18",
+ "ledger_last_update": "2026-12-25",
  "errors": [],
  "filings": [
   {
@@ -17,7 +17,7 @@
    "accession": "0001046179-26-000884",
    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/tsm-monthend6kx20261223.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "smci",
@@ -31,7 +31,7 @@
    "accession": "0001375365-26-000029",
    "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000029/smci-20261223.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000029/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "nrg",
@@ -47,7 +47,7 @@
    "accession": "0001104659-26-140294",
    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926140294/tm2632522d1_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926140294/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "crwd",
@@ -64,7 +64,7 @@
    "accession": "0001104659-26-140602",
    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "vst",
@@ -80,7 +80,7 @@
    "accession": "0001140361-26-049274",
    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/ef20088413_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "ceg",
@@ -96,7 +96,7 @@
    "accession": "0001868275-26-000134",
    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/ceg-20261222.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "brookfield",
@@ -113,7 +113,7 @@
    "accession": "0001171843-26-008231",
    "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326008231/f8k_122226.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326008231/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "blackstone",
@@ -130,7 +130,7 @@
    "accession": "0001193125-26-506878",
    "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/d329735d8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "vst",
@@ -147,7 +147,7 @@
    "accession": "0001140361-26-048913",
    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "corz",
@@ -163,7 +163,7 @@
    "accession": "0001839341-26-000037",
    "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000037/core-20261218.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000037/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "s",
@@ -5393,85 +5393,6 @@
    "accession": "0001839341-26-000021",
    "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/core-20260825.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "nvda",
-   "company": "Nvidia",
-   "form": "10-Q",
-   "filed": "2026-08-26",
-   "period": "2026-07-26",
-   "items": [],
-   "what": "10-Q",
-   "results": false,
-   "accession": "0001045810-26-000075",
-   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "nvda",
-   "company": "Nvidia",
-   "form": "8-K",
-   "filed": "2026-08-26",
-   "period": "2026-08-26",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "what": "Results",
-   "results": true,
-   "accession": "0001045810-26-000073",
-   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/nvda-20260826.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "nbis",
-   "company": "Nebius",
-   "form": "6-K",
-   "filed": "2026-08-26",
-   "period": "2026-08-26",
-   "items": [],
-   "what": "FORM 6-K",
-   "results": false,
-   "accession": "0001104659-26-101076",
-   "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926101076/tm2624077d1_6k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926101076/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "mu",
-   "company": "Micron",
-   "form": "8-K",
-   "filed": "2026-08-26",
-   "period": "2026-08-24",
-   "items": [
-    "5.02",
-    "9.01"
-   ],
-   "what": "Officers or directors",
-   "results": false,
-   "accession": "0001104659-26-101067",
-   "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926101067/tm2624017d1_8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/723125/000110465926101067/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "crwd",
-   "company": "CrowdStrike",
-   "form": "8-K",
-   "filed": "2026-08-26",
-   "period": "2026-08-26",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "what": "Results",
-   "results": true,
-   "accession": "0001535527-26-000029",
-   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/crwd-20260826.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/",
    "since_ledger_update": false
   }
  ]
