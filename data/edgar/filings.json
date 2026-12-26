@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T17:43:16Z",
+ "generated_at": "2026-12-26T16:51:05Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-25",
@@ -5278,121 +5278,6 @@
    "accession": "0001583708-26-000055",
    "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/s-20260731.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "s",
-   "company": "SentinelOne",
-   "form": "8-K",
-   "filed": "2026-08-27",
-   "period": "2026-08-27",
-   "items": [
-    "2.02",
-    "7.01",
-    "9.01"
-   ],
-   "what": "Results, Regulation FD disclosure",
-   "results": true,
-   "accession": "0001583708-26-000052",
-   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000052/s-20260827.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000052/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "kkr",
-   "company": "KKR",
-   "form": "8-K",
-   "filed": "2026-08-27",
-   "period": "2026-08-26",
-   "items": [
-    "7.01",
-    "8.01"
-   ],
-   "what": "Regulation FD disclosure, Other events",
-   "results": false,
-   "accession": "0001140361-26-034520",
-   "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034520/ef20081051_8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034520/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "iren",
-   "company": "IREN",
-   "form": "10-K",
-   "filed": "2026-08-27",
-   "period": "2026-06-30",
-   "items": [],
-   "what": "10-K",
-   "results": false,
-   "accession": "0001878848-26-000052",
-   "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "iren",
-   "company": "IREN",
-   "form": "8-K",
-   "filed": "2026-08-27",
-   "period": "2026-08-27",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "what": "Results",
-   "results": true,
-   "accession": "0001878848-26-000051",
-   "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000051/iren-20260827.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000051/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "gev",
-   "company": "GE Vernova",
-   "form": "8-K",
-   "filed": "2026-08-27",
-   "period": "2026-08-25",
-   "items": [
-    "5.02"
-   ],
-   "what": "Officers or directors",
-   "results": false,
-   "accession": "0001996810-26-000153",
-   "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000153/gev-20260825.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000153/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "crwd",
-   "company": "CrowdStrike",
-   "form": "10-Q",
-   "filed": "2026-08-27",
-   "period": "2026-07-31",
-   "items": [],
-   "what": "10-Q",
-   "results": false,
-   "accession": "0001535527-26-000031",
-   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "corz",
-   "company": "Core Scientific",
-   "form": "8-K",
-   "filed": "2026-08-27",
-   "period": "2026-08-25",
-   "items": [
-    "1.01",
-    "2.03",
-    "7.01",
-    "9.01"
-   ],
-   "what": "Material agreement, New debt or obligation, Regulation FD disclosure",
-   "results": false,
-   "accession": "0001839341-26-000021",
-   "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/core-20260825.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/",
    "since_ledger_update": false
   }
  ]
