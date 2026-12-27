@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T16:51:05Z",
+ "generated_at": "2026-12-27T17:22:52Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-25",
@@ -5264,20 +5264,6 @@
    "accession": "0001140361-26-034930",
    "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034930/ef20081331_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034930/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "s",
-   "company": "SentinelOne",
-   "form": "10-Q",
-   "filed": "2026-08-28",
-   "period": "2026-07-31",
-   "items": [],
-   "what": "10-Q",
-   "results": false,
-   "accession": "0001583708-26-000055",
-   "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/s-20260731.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/",
    "since_ledger_update": false
   }
  ]
