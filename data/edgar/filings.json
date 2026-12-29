@@ -1,10 +1,44 @@
 {
- "generated_at": "2026-12-27T17:22:52Z",
+ "generated_at": "2026-12-29T18:49:46Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-25",
  "errors": [],
  "filings": [
+  {
+   "id": "googl",
+   "company": "Alphabet",
+   "form": "8-K",
+   "filed": "2026-12-29",
+   "period": "2026-12-24",
+   "items": [
+    "1.05"
+   ],
+   "what": "Item 1.05",
+   "results": false,
+   "accession": "0001652044-26-000091",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "wulf",
+   "company": "TeraWulf",
+   "form": "8-K",
+   "filed": "2026-12-28",
+   "period": "2026-12-28",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "what": "Material agreement, New debt or obligation",
+   "results": false,
+   "accession": "0001628280-26-081321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/",
+   "since_ledger_update": true
+  },
   {
    "id": "tsm",
    "company": "TSMC",
