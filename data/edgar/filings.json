@@ -1,10 +1,45 @@
 {
- "generated_at": "2026-12-29T18:49:46Z",
+ "generated_at": "2026-12-30T23:15:34Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-25",
  "errors": [],
  "filings": [
+  {
+   "id": "nrg",
+   "company": "NRG",
+   "form": "8-K",
+   "filed": "2026-12-30",
+   "period": "2026-12-29",
+   "items": [
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "what": "Regulation FD disclosure, Other events",
+   "results": false,
+   "accession": "0001104659-26-141492",
+   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/",
+   "since_ledger_update": true
+  },
+  {
+   "id": "apollo",
+   "company": "Apollo",
+   "form": "8-K",
+   "filed": "2026-12-30",
+   "period": "2026-12-30",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "what": "Material agreement",
+   "results": false,
+   "accession": "0000950142-26-003393",
+   "url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/eh260871525_8k.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/",
+   "since_ledger_update": true
+  },
   {
    "id": "googl",
    "company": "Alphabet",
@@ -5268,36 +5303,6 @@
    "accession": "0001571996-26-000039",
    "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000039/dell-20260901.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000039/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "smci",
-   "company": "Super Micro",
-   "form": "10-K",
-   "filed": "2026-08-31",
-   "period": "2026-06-30",
-   "items": [],
-   "what": "10-K",
-   "results": false,
-   "accession": "0001375365-26-000022",
-   "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "kkr",
-   "company": "KKR",
-   "form": "8-K",
-   "filed": "2026-08-31",
-   "period": "2026-08-31",
-   "items": [
-    "7.01"
-   ],
-   "what": "Regulation FD disclosure",
-   "results": false,
-   "accession": "0001140361-26-034930",
-   "url": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034930/ef20081331_8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1404912/000114036126034930/",
    "since_ledger_update": false
   }
  ]
