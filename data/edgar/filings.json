@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:15:34Z",
+ "generated_at": "2026-12-31T18:43:03Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
  "ledger_last_update": "2026-12-25",
@@ -1898,10 +1898,10 @@
    "filed": "2026-11-10",
    "period": null,
    "items": [],
-   "what": "EX-FILING FEES",
+   "what": "424B5",
    "results": false,
    "accession": "0001193125-26-455504",
-   "url": "https://www.sec.gov/Archives/edgar/data/1858681/000119312526455504/d193679dexfilingfees.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1858681/000119312526455504/d193679d424b5.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1858681/000119312526455504/",
    "since_ledger_update": false
   },
@@ -5255,54 +5255,6 @@
    "accession": "0001730168-26-000076",
    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "tsm",
-   "company": "TSMC",
-   "form": "6-K",
-   "filed": "2026-09-01",
-   "period": "2026-09-01",
-   "items": [],
-   "what": "6-K",
-   "results": false,
-   "accession": "0001046179-26-000552",
-   "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000552/tsm-dividendadjustmentx202.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000552/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "panw",
-   "company": "Palo Alto Networks",
-   "form": "8-K",
-   "filed": "2026-09-01",
-   "period": "2026-09-01",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "what": "Results",
-   "results": true,
-   "accession": "0001327567-26-000019",
-   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/panw-20260901.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "dell",
-   "company": "Dell",
-   "form": "8-K",
-   "filed": "2026-09-01",
-   "period": "2026-09-01",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "what": "Results",
-   "results": true,
-   "accession": "0001571996-26-000039",
-   "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000039/dell-20260901.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000039/",
    "since_ledger_update": false
   }
  ]
