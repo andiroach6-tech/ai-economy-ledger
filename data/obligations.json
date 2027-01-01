@@ -1389,5 +1389,29 @@
   "risks": [
    "refinancing"
   ]
+ },
+ {
+  "id": "wulf-debt-2026-12-28-raylan",
+  "company": "wulf",
+  "category": "debt",
+  "amount_usd_m": 5250.0,
+  "as_of": "2026-12-28",
+  "maturity_schedule": {
+   "2031": 5250
+  },
+  "counterparty": null,
+  "rests_on": "anthropic-wulf-lease",
+  "recourse": "limited",
+  "cancellable": null,
+  "on_balance_sheet": true,
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/0001083301/000162828026081321/wulf-20261228.htm",
+  "filing_quote": "Raylan Finance LLC, 'an indirect subsidiary of TeraWulf Inc.', issued '$5.25 billion' of 10.250% Senior Secured Notes due 2031; 'the notes are not guaranteed by TeraWulf.'",
+  "superseded_by": null,
+  "confidence": "high",
+  "confidence_note": "New issue on top of the Sept 30 2026 debt total (wulf-debt-2026-09-30), which it does not supersede; not to be added to that row without the 10-K. Recourse 'limited': no parent guarantee of the notes, but TeraWulf gives a completion guarantee and guarantees Raylan Data's payments to the credit support provider. The maturity bucket is final maturity; the notes amortize semi-annually to a target debt service coverage ratio once buildings complete, and the schedule is not printed in the 8-K. Consolidation on TeraWulf's balance sheet is expected for an indirect subsidiary but not stated in the 8-K.",
+  "risks": [
+   "refinancing",
+   "counterparty"
+  ]
  }
 ]
