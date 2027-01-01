@@ -1,10 +1,26 @@
 {
- "generated_at": "2026-12-31T18:43:03Z",
+ "generated_at": "2027-01-01T18:51:17Z",
  "source": "Pulled from SEC EDGAR (data.sec.gov). Figures are as each company tagged them; nothing is adjusted, summed or derived.",
  "window_days": 120,
- "ledger_last_update": "2026-12-25",
+ "ledger_last_update": "2027-01-01",
  "errors": [],
  "filings": [
+  {
+   "id": "intc",
+   "company": "Intel",
+   "form": "8-K",
+   "filed": "2026-12-31",
+   "period": "2026-12-24",
+   "items": [
+    "5.02"
+   ],
+   "what": "Officers or directors",
+   "results": false,
+   "accession": "0000050863-26-000199",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+   "folder": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/",
+   "since_ledger_update": false
+  },
   {
    "id": "nrg",
    "company": "NRG",
@@ -21,7 +37,7 @@
    "accession": "0001104659-26-141492",
    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "apollo",
@@ -38,7 +54,7 @@
    "accession": "0000950142-26-003393",
    "url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/eh260871525_8k.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "googl",
@@ -54,7 +70,7 @@
    "accession": "0001652044-26-000091",
    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "wulf",
@@ -72,7 +88,7 @@
    "accession": "0001628280-26-081321",
    "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/",
-   "since_ledger_update": true
+   "since_ledger_update": false
   },
   {
    "id": "tsm",
@@ -5185,76 +5201,6 @@
    "accession": "0000753308-26-000071",
    "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000071/nee-20260903.htm",
    "folder": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000071/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "vrt",
-   "company": "Vertiv",
-   "form": "8-K",
-   "filed": "2026-09-02",
-   "period": "2026-09-01",
-   "items": [
-    "1.01",
-    "7.01",
-    "9.01"
-   ],
-   "what": "Material agreement, Regulation FD disclosure",
-   "results": false,
-   "accession": "0001193125-26-379306",
-   "url": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526379306/d472406d8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526379306/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "vrt",
-   "company": "Vertiv",
-   "form": "8-K",
-   "filed": "2026-09-02",
-   "period": "2026-09-02",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "what": "Other events",
-   "results": false,
-   "accession": "0001628280-26-059961",
-   "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026059961/vrt-20260902.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026059961/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "msft",
-   "company": "Microsoft",
-   "form": "8-K",
-   "filed": "2026-09-02",
-   "period": "2026-09-02",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "what": "Regulation FD disclosure",
-   "results": false,
-   "accession": "0001193125-26-380280",
-   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526380280/d291965d8k.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526380280/",
-   "since_ledger_update": false
-  },
-  {
-   "id": "avgo",
-   "company": "Broadcom",
-   "form": "8-K",
-   "filed": "2026-09-02",
-   "period": "2026-09-02",
-   "items": [
-    "2.02",
-    "8.01",
-    "9.01"
-   ],
-   "what": "Results, Other events",
-   "results": true,
-   "accession": "0001730168-26-000076",
-   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
-   "folder": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/",
    "since_ledger_update": false
   }
  ]
